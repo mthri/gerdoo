@@ -211,11 +211,11 @@
     ],
     "sprites": [
         {
-            "md5": "Cat.svg",
-            "width": 166,
+            "md5": "Gerdoo.svg",
+            "width": 182,
             "height": 232,
             "ext": "svg",
-            "name": "Cat",
+            "name": "Gerdoo",
             "order": "characters,02 funky",
             "tags": [
                 "characters",
@@ -223,11 +223,11 @@
             ]
         },
         {
-            "md5": "Cat2.svg",
-            "width": 157,
+            "md5": "GerdooRun.svg",
+            "width": 210,
             "height": 232,
             "ext": "svg",
-            "name": "Cat Walking",
+            "name": "Gerdoo Running",
             "order": "characters,02 funky",
             "tags": [
                 "characters",

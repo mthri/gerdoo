@@ -8,6 +8,8 @@ export default defineConfig({
         VitePWA({
             registerType: 'autoUpdate',
             includeAssets: [
+                'favicon.ico',
+                'icons/favicon-32.png',
                 'icons/icon-192.png',
                 'icons/icon-512.png',
                 'icons/icon-maskable-512.png',
@@ -53,6 +55,7 @@ export default defineConfig({
                     'inapp/style/*.css',
                     'assets/*.js',
                     'css/*.css',
+                    'favicon.ico',
                     'icons/*.png',
                     'localizations/*.json',
                     'sounds/*.wav',

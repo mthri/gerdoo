@@ -15,15 +15,15 @@
         "currentPage": "page 1",
         "page 1": {
             "textstartat": 36,
-            "sprites": ["Cat 1", "Elephant 1", "Giraffe 1", "Monkey 1"],
+            "sprites": ["Gerdoo 1", "Elephant 1", "Giraffe 1", "Monkey 1"],
             "md5": "samples/AnimalRace_savannah.svg",
             "num": 1,
-            "lastSprite": "Cat 1",
-            "Cat 1": {
+            "lastSprite": "Gerdoo 1",
+            "Gerdoo 1": {
                 "shown": true,
                 "type": "sprite",
-                "md5": "Cat.svg",
-                "id": "Cat 1",
+                "md5": "Gerdoo.svg",
+                "id": "Gerdoo 1",
                 "flip": true,
                 "name": "key_character_cat",
                 "angle": 0,
@@ -150,7 +150,7 @@
                     ]
                 ]
             },
-            "layers": ["Elephant 1", "Giraffe 1", "Monkey 1", "Cat 1"]
+            "layers": ["Elephant 1", "Giraffe 1", "Monkey 1", "Gerdoo 1"]
         }
     }
 }]

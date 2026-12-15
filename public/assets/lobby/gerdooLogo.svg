@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 77" width="220px" height="77px">
+  <defs><g id="gerdoo_glyphs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 48,18 C 43,10 34,8 24,10 C 12,13 6,24 6,36 C 6,50 15,61 30,61 C 43,61 52,53 52,41 L 52,35 L 33,35" transform="translate(0,-1) rotate(-4 30 35)"/>
+      <path d="M 48,11 L 12,11 L 12,59 L 48,59 M 12,34 L 42,34" transform="translate(54,2) rotate(3 30 35)"/>
+      <path d="M 12,59 L 12,11 L 34,11 C 46,11 51,18 51,26 C 51,34 45,39 34,39 L 12,39 M 32,39 L 50,59" transform="translate(108,-1) rotate(-3 30 35)"/>
+      <path d="M 12,11 L 28,11 C 44,11 52,21 52,35 C 52,49 44,59 28,59 L 12,59 Z" transform="translate(164,2) rotate(3 30 35)"/>
+      <path d="M 31,10 C 16,10 7,21 7,35 C 7,49 16,60 31,60 C 46,60 55,49 55,35 C 55,21 46,10 31,10 Z" transform="translate(220,-1) rotate(-3 30 35)"/>
+      <path d="M 31,10 C 16,10 7,21 7,35 C 7,49 16,60 31,60 C 46,60 55,49 55,35 C 55,21 46,10 31,10 Z" transform="translate(278,2) rotate(4 30 35)"/>
+    </g></defs>
+  <g transform="translate(15,16) scale(0.56)">
+    <use href="#gerdoo_glyphs" x="3" y="5" stroke="#186C91" stroke-opacity="0.28" stroke-width="31"/>
+    <use href="#gerdoo_glyphs" stroke="#28A5DA" stroke-width="31"/>
+    <use href="#gerdoo_glyphs" stroke="#FFFFFF" stroke-width="23"/>
+    <use href="#gerdoo_glyphs" stroke="#D87E15" stroke-width="14.5"/>
+    <use href="#gerdoo_glyphs" stroke="#F9A737" stroke-width="11"/>
+    <g transform="translate(274,-6) rotate(-18 35 15)"><path d="M 35,18 C 20,18 14,7 18,2 C 28,0 40,6 35,18 Z" fill="#63B836" stroke="#2D6A14" stroke-width="3" stroke-linejoin="round"/></g>
+  </g>
+</svg>

@@ -69,7 +69,7 @@ div.frame {
     display: block;
     width: ${css_vh(28.65)};
     height: ${css_vh(10.03)};
-    background: url('../assets/lobby/scratchJrlogo.svg');
+    background: url('../assets/lobby/gerdooLogo.svg');
     background-size: 101%;
     padding: 0;
     margin: auto auto;

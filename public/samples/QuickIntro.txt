@@ -14,10 +14,10 @@
       ],
       "page 1": {
         "layers": [
-          "Cat 1",
+          "Gerdoo 1",
           "Red 1"
         ],
-        "lastSprite": "Cat 1",
+        "lastSprite": "Gerdoo 1",
         "textstartat": 36,
         "Red 1": {
           "homeflip": false,
@@ -82,7 +82,7 @@
           "defaultScale": 0.5
         },
         "num": 1,
-        "Cat 1": {
+        "Gerdoo 1": {
           "homeflip": false,
           "cy": 116,
           "cx": 83,
@@ -90,7 +90,7 @@
             "pop.mp3"
           ],
           "speed": 2,
-          "id": "Cat 1",
+          "id": "Gerdoo 1",
           "shown": true,
           "scale": 0.5,
           "angle": 0,
@@ -159,7 +159,7 @@
               ]
             ]
           ],
-          "md5": "Cat.svg",
+          "md5": "Gerdoo.svg",
           "name": "key_character_cat",
           "ycoor": 246,
           "homex": 115,
@@ -173,7 +173,7 @@
           "defaultScale": 0.5
         },
         "sprites": [
-          "Cat 1",
+          "Gerdoo 1",
           "Red 1"
         ],
         "md5": "BeachDay.svg"
@@ -181,9 +181,9 @@
       "page 2": {
         "layers": [
           "Fish 1",
-          "Cat 2"
+          "Gerdoo 2"
         ],
-        "lastSprite": "Cat 2",
+        "lastSprite": "Gerdoo 2",
         "textstartat": 36,
         "num": 2,
         "Fish 1": {
@@ -234,7 +234,7 @@
           "homeshown": true,
           "defaultScale": 0.5
         },
-        "Cat 2": {
+        "Gerdoo 2": {
           "homeflip": false,
           "cy": 116,
           "cx": 83,
@@ -243,7 +243,7 @@
             "samples/glubglub.wav"
           ],
           "speed": 2,
-          "id": "Cat 2",
+          "id": "Gerdoo 2",
           "shown": true,
           "scale": 0.5,
           "angle": 0,
@@ -270,7 +270,7 @@
               ]
             ]
           ],
-          "md5": "samples/e975f53aff72b28d2cf9827e0e2ab442.svg",
+          "md5": "Gerdoo.svg",
           "name": "key_character_cat",
           "ycoor": 194,
           "homex": 273,
@@ -284,7 +284,7 @@
           "defaultScale": 0.5
         },
         "sprites": [
-          "Cat 2",
+          "Gerdoo 2",
           "Fish 1"
         ],
         "md5": "Underwater.svg"
