@@ -1,4 +1,4 @@
-import {gn, isiOS, getUrlVars} from '../utils/lib';
+import {gn, isAndroid, getUrlVars} from '../utils/lib';
 
 let place;
 
@@ -12,8 +12,8 @@ export function gettingStartedMain () {
     image.onload = function () {
         videoObj.style.display = 'block';
     };
-    if (isiOS) {
-        // On iOS we can load from server
+    if (!isAndroid) {
+        // On Web/iOS we load directly from static assets
         videoObj.src = 'assets/lobby/intro.mp4';
     } else {
         // On Android we need to copy to a temporary directory first:

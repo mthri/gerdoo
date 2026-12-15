@@ -248,9 +248,12 @@ export default class Events {
         if (!el) {
             return;
         }
-        var mtx = new WebKitCSSMatrix(window.getComputedStyle(el).webkitTransform);
+        const style = window.getComputedStyle(el);
+        const Matrix = window.DOMMatrix || window.WebKitCSSMatrix;
+        var mtx = new Matrix(style.transform !== 'none' ? style.transform : style.webkitTransform);
         el.top = dy + mtx.m42;
         el.left = dx + mtx.m41;
+        el.style.transform = 'translate3d(' + el.left + 'px,' + el.top + 'px, 0)';
         el.style.webkitTransform = 'translate3d(' + el.left + 'px,' + el.top + 'px, 0)';
     }
 
@@ -267,7 +270,7 @@ export default class Events {
                     x: e.touches[0].pageX,
                     y: e.touches[0].pageY
                 };
-            } else if (e.changedTouches) {
+            } else if (e.changedTouches && (e.changedTouches.length > 0)) {
                 return {
                     x: e.changedTouches[0].pageX,
                     y: e.changedTouches[0].pageY

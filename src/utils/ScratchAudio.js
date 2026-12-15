@@ -1,4 +1,4 @@
-import {isAndroid} from './lib';
+import {isAndroid, isiOS} from './lib';
 import Sound from './Sound';
 import OS from '../tablet/OS';
 
@@ -39,7 +39,7 @@ export default class ScratchAudio {
         if (!prefix) {
             prefix = '';
         }
-        if (!isAndroid) {
+        if (isiOS) {
             prefix = 'HTML5/';
         }
         uiSounds = {};
@@ -84,9 +84,14 @@ export default class ScratchAudio {
             return;
         }
         var dir = '';
-        if (!isAndroid) {
+        if (isiOS) {
             if (md5.indexOf('/') > -1) dir = 'HTML5/';
             else if (md5.indexOf('wav') > -1 || md5.indexOf('mp3') > -1) dir = 'Documents';
+        } else if (!isAndroid) {
+            if (md5.indexOf('/') === -1 && (md5.indexOf('wav') > -1 || md5.indexOf('mp3') > -1 ||
+                md5.indexOf('webm') > -1 || md5.indexOf('m4a') > -1)) {
+                dir = 'Documents';
+            }
         }
         ScratchAudio.loadFromLocal(dir, md5, fcn);
     }

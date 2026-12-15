@@ -1,7 +1,8 @@
-import {isiOS, isAndroid, gn} from '../utils/lib';
+import {isiOS, isAndroid, isWeb, gn} from '../utils/lib';
 import IO from './IO';
 import iOS from './iOS';
 import Android from './Android';
+import Web from './Web';
 import Lobby from '../lobby/Lobby';
 import Alert from '../editor/ui/Alert';
 import ScratchAudio from '../utils/ScratchAudio';
@@ -37,11 +38,18 @@ export default class OS {
         return database;
     }
 
-    // Wait for the tablet interface to be injected into the webview
+    // Wait for the tablet/web interface to be ready
     static waitForInterface (fcn) {
         // Already loaded the interface
         if (tabletInterface != null) {
             fcn();
+            return;
+        }
+        if (isWeb) {
+            tabletInterface = Web;
+            if (fcn) {
+                fcn();
+            }
             return;
         }
         if ((isAndroid && typeof AndroidInterface === 'undefined') || (isiOS && typeof (window.tablet) !== 'object')) {
@@ -49,6 +57,7 @@ export default class OS {
             setTimeout(function () {
                 OS.waitForInterface(fcn);
             }, 100);
+            return;
         }
 
         tabletInterface = isiOS ? iOS : Android;

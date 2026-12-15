@@ -329,7 +329,7 @@ class Events {
                     x: e.touches[0].pageX,
                     y: e.touches[0].pageY
                 };
-            } else if (e.changedTouches) {
+            } else if (e.changedTouches && (e.changedTouches.length > 0)) {
                 return {
                     x: e.changedTouches[0].pageX,
                     y: e.changedTouches[0].pageY

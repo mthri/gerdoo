@@ -36,20 +36,14 @@ export default class IO {
     }
 
     static requestFromServer (url, whenDone) {
-        var xmlrequest = new XMLHttpRequest();
-        xmlrequest.addEventListener('error', transferFailed, false);
-        xmlrequest.onreadystatechange = function () {
-            if (xmlrequest.readyState == 4) {
-                whenDone(xmlrequest.responseText);
-            }
-        };
-        xmlrequest.open('GET', url, true);
-        xmlrequest.send(null);
-        function transferFailed (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            // Failed loading
-        }
+        fetch(url)
+            .then((resp) => (resp.ok ? resp.text() : ''))
+            .then((text) => {
+                if (whenDone) whenDone(text);
+            })
+            .catch(() => {
+                // Failed loading
+            });
     }
 
     static getThumbnail (str, w, h, destw, desth) {

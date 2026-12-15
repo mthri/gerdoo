@@ -31,4 +31,5 @@
 ios/Pods
 google-services.json
 GoogleService-Info.plist
-apk-decompile
+dist
+dev-dist

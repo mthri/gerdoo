@@ -21,7 +21,7 @@ import Events from '../../utils/Events';
 import Localization from '../../utils/Localization';
 import ScratchAudio from '../../utils/ScratchAudio';
 import {frame, gn, CSSTransition, localx, newHTML, scaleMultiplier, fullscreenScaleMultiplier,
-    getIdFor, isTablet, newDiv, newTextInput, isAndroid, getDocumentWidth, getDocumentHeight,
+    getIdFor, isTablet, newDiv, newTextInput, isAndroid, isWeb, getDocumentWidth, getDocumentHeight,
     setProps, globalx} from '../../utils/lib';
 
 let projectNameTextInput = null;
@@ -141,13 +141,13 @@ export default class UI {
                 UI.infoDoShare(e, nameField, shareLoadingGif, EMAILSHARE);
             };
 
-            if (isAndroid) {
+            if (isAndroid || isWeb) {
                 shareEmail.style.margin = 'auto';
             } else {
                 shareEmail.style.float = 'left';
             }
 
-            if (!isAndroid) {
+            if (!isAndroid && !isWeb) {
                 var shareAirdrop = newHTML('div', 'infoboxShareButton', shareButtons);
                 shareAirdrop.id = 'infoboxShareButtonAirdrop';
                 shareAirdrop.textContent = Localization.localize('SHARING_BY_AIRDROP');

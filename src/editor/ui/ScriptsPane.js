@@ -88,7 +88,9 @@ export default class ScriptsPane {
         };
         var mx = Events.dragmousex - globalx(Events.dragDiv) - lpt.x + Events.dragthumbnail.left;
         var my = Events.dragmousey - globaly(Events.dragDiv) - lpt.y + Events.dragthumbnail.top;
-        var mtx = new WebKitCSSMatrix(window.getComputedStyle(Events.dragthumbnail).webkitTransform);
+        const style = window.getComputedStyle(Events.dragthumbnail);
+        const Matrix = window.DOMMatrix || window.WebKitCSSMatrix;
+        var mtx = new Matrix(style.transform !== 'none' ? style.transform : style.webkitTransform);
         my -= sy;
         mx -= sx;
         Events.dragcanvas = Events.dragthumbnail;
@@ -110,7 +112,8 @@ export default class ScriptsPane {
         ScratchJr.getActiveScript().owner.prepareCaret(b);
         for (var i = 1; i < sc.dragList.length; i++) {
             b = sc.dragList[i];
-            var pos = new WebKitCSSMatrix(window.getComputedStyle(b.div).webkitTransform);
+            const bStyle = window.getComputedStyle(b.div);
+            var pos = new Matrix(bStyle.transform !== 'none' ? bStyle.transform : bStyle.webkitTransform);
             var dx = pos.m41 - mtx.m41;
             var dy = pos.m42 - mtx.m42;
             b.moveBlock(dx, dy);

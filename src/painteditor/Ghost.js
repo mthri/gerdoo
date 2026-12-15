@@ -1,5 +1,3 @@
-import Snap from 'snapsvg';
-
 import ScratchJr from '../editor/ScratchJr';
 import SVGTools from './SVGTools';
 import Paint from './Paint';
@@ -164,20 +162,23 @@ export default class Ghost {
 
     /**
      * Iterates all the path elements of the root and checks if 'pt'
-     * is inside the path.
-     * This method uses the SnapSVG library (Apache 2 license) to perform the hit test.
+     * is inside the path using Canvas2D Path2D.
      */
     static svgHitHelper (root, pt) {
         var matches = [];
         if (!root) {
             return matches;
         }
-
+        var hitCanvas = document.createElement('canvas');
+        var hitCtx = hitCanvas.getContext('2d');
         var paths = root.getElementsByTagName('path');
         for (var i = 0; i < paths.length; ++i) {
             var pathData = paths[i].getAttribute('d');
-            if (pathData && Snap.path.isPointInside(pathData, pt.x, pt.y)) {
-                matches.push(paths[i]);
+            if (pathData && hitCtx && typeof Path2D !== 'undefined') {
+                var p2d = new Path2D(pathData);
+                if (hitCtx.isPointInPath(p2d, pt.x, pt.y)) {
+                    matches.push(paths[i]);
+                }
             }
         }
 

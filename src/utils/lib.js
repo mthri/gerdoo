@@ -8,17 +8,43 @@ export const WINDOW_INNER_WIDTH = window.innerWidth;
 export const scaleMultiplier = WINDOW_INNER_HEIGHT / 768.0;
 export const fullscreenScaleMultiplier = 136;
 
-/* eslint-disable no-console */
-console.log('setting OS flags');
-/* eslint-enable no-console */
-export const isiOS = (typeof AndroidInterface == 'undefined');
 export const isAndroid = (typeof AndroidInterface != 'undefined');
+export const isiOS = (!isAndroid && typeof window.tablet === 'object');
+export const isWeb = (!isAndroid && !isiOS);
 
 export function libInit () {
     frame = document.getElementById('frame');
 }
 /**
- * Takes a string and evaluates all ${} as JavaScript and returns the resulting string.
+ * Evaluates ScratchJr CSS template expressions (css_vh, css_vw, scaleMultiplier, Math.max/ceil)
+ * safely without eval().
+ */
+function evaluateCssExpression (expression) {
+    const expr = expression.trim();
+    let m;
+    if ((m = expr.match(/^css_vh\(\s*([+-]?\d*\.?\d+)\s*\)$/))) {
+        return css_vh(Number(m[1]));
+    }
+    if ((m = expr.match(/^css_vw\(\s*([+-]?\d*\.?\d+)\s*\)$/))) {
+        return css_vw(Number(m[1]));
+    }
+    if (expr === 'scaleMultiplier') {
+        return scaleMultiplier;
+    }
+    if (expr === '-scaleMultiplier') {
+        return -scaleMultiplier;
+    }
+    if ((m = expr.match(/^([+-]?\d*\.?\d+)\s*\*\s*scaleMultiplier$/))) {
+        return Number(m[1]) * scaleMultiplier;
+    }
+    if ((m = expr.match(/^Math\.max\(\s*(\d+)\s*,\s*Math\.ceil\(\s*([+-]?\d*\.?\d+)\s*\*\s*scaleMultiplier\s*\)\s*\)$/))) {
+        return Math.max(Number(m[1]), Math.ceil(Number(m[2]) * scaleMultiplier));
+    }
+    return '';
+}
+
+/**
+ * Takes a string and evaluates all ${} CSS helpers safely and returns the resulting string.
  */
 export function preprocess (s) {
     var result = '';
@@ -33,7 +59,7 @@ export function preprocess (s) {
             var end = s.indexOf('}', start);
             if (end != -1) {
                 var expression = s.substring(start, end);
-                result += eval(expression);
+                result += evaluateCssExpression(expression);
                 i = end + 1;
             } else {
                 result += '$';
@@ -49,37 +75,32 @@ export function preprocess (s) {
 }
 
 /**
- * Load the URL synchronously (fine because it's file://), preprocess the result and return the string.
+ * Load the URL asynchronously via fetch() (Service Worker friendly), preprocess the result and return the string.
  */
-export function preprocessAndLoad (url) {
-    var xmlhttp = new XMLHttpRequest();
-    xmlhttp.open('GET', url, false);
-    xmlhttp.send();
-    return preprocess(xmlhttp.responseText);
+export async function preprocessAndLoad (url) {
+    const resp = await fetch(url);
+    const text = await resp.text();
+    return preprocess(text);
 }
 
 /**
- * Load a CSS file, preprocess it using preprocessAndLoad() and then returns it as a style tag.
- * Also rewrites all instances of url() with a different base
+ * Load a CSS file asynchronously, preprocess it, and populate a style tag in deterministic order.
  */
 export function preprocessAndLoadCss (baseUrl, url) {
-    var cssData = preprocessAndLoad(url);
-    // search for url("../images") pattern
-    cssData = cssData.replace(/url\("/g, 'url(\"' + baseUrl + '/');
-    // search for url('../images') pattern
-    cssData = cssData.replace(/url\('/g, 'url(\'' + baseUrl + '/');
-    // search for url(../images) pattern
-    cssData = cssData.replace(/url\(([^'"])/g, 'url(' + baseUrl + '/$1');
-
     const head = document.head;
-    let style = document.createElement('style');
+    const style = document.createElement('style');
     style.type = 'text/css';
-    if (style.styleSheet) {
-        style.styleSheet.cssText = cssData;
-    } else {
-        style.appendChild(document.createTextNode(cssData));
-    }
     head.appendChild(style);
+
+    return preprocessAndLoad(url).then((cssData) => {
+        // search for url("../images") pattern
+        cssData = cssData.replace(/url\("/g, 'url(\"' + baseUrl + '/');
+        // search for url('../images') pattern
+        cssData = cssData.replace(/url\('/g, 'url(\'' + baseUrl + '/');
+        // search for url(../images) pattern
+        cssData = cssData.replace(/url\(([^'"])/g, 'url(' + baseUrl + '/$1');
+        style.textContent = cssData;
+    });
 }
 
 export function rl () {
@@ -172,13 +193,20 @@ export function hitRect (c, pt) {
     return true;
 }
 
+function getCSSMatrix (el) {
+    const style = window.getComputedStyle(el);
+    const t = style.transform !== 'none' ? style.transform : style.webkitTransform;
+    const Matrix = window.DOMMatrix || window.WebKitCSSMatrix;
+    return new Matrix(t && t !== 'none' ? t : 'none');
+}
+
 export function hit3DRect (c, pt) {
     if (!pt) {
         return;
     }
     var x = pt.x;
     var y = pt.y;
-    var mtx = new WebKitCSSMatrix(window.getComputedStyle(c).webkitTransform);
+    var mtx = getCSSMatrix(c);
     if (mtx.m41 == undefined) {
         return false;
     }
@@ -250,7 +278,7 @@ export function localx (el, gx) {
     var lx = gx;
     while (el && el.offsetTop != undefined) {
         lx -= el.offsetLeft + el.clientLeft +
-            (new WebKitCSSMatrix(window.getComputedStyle(el).webkitTransform)).m41;
+            getCSSMatrix(el).m41;
         el = el.parentNode;
     }
     return lx;
@@ -259,7 +287,7 @@ export function localx (el, gx) {
 export function globalx (el) {
     var lx = 0;
     while (el && el.offsetLeft != undefined) {
-        var webkitTransform = new WebKitCSSMatrix(window.getComputedStyle(el).webkitTransform);
+        var webkitTransform = getCSSMatrix(el);
         var transformScale = webkitTransform.m11;
         lx += (el.clientWidth - (transformScale * el.clientWidth)) / 2;
         var transformX = webkitTransform.m41;
@@ -273,7 +301,7 @@ export function globalx (el) {
 export function localy (el, gy) {
     var ly = gy;
     while (el && el.offsetTop != undefined) {
-        ly -= el.offsetTop + el.clientTop + (new WebKitCSSMatrix(window.getComputedStyle(el).webkitTransform)).m42;
+        ly -= el.offsetTop + el.clientTop + getCSSMatrix(el).m42;
         el = el.parentNode;
     }
     return ly;
@@ -282,7 +310,7 @@ export function localy (el, gy) {
 export function globaly (el) {
     var ly = 0;
     while (el && el.offsetTop != undefined) {
-        var webkitTransform = new WebKitCSSMatrix(window.getComputedStyle(el).webkitTransform);
+        var webkitTransform = getCSSMatrix(el);
         var transformScale = webkitTransform.m22;
         ly += (el.clientHeight - (transformScale * el.clientHeight)) / 2;
         var transformY = webkitTransform.m42;
@@ -322,10 +350,13 @@ export function CSSTransition (el, obj) {
         items += key + ' ' + duration + 's ' + transition + ', ';
     }
     items = items.substring(0, items.length - 2);
+    el.style.transition = items;
     el.style.webkitTransition = items;
+    el.addEventListener('transitionend', transitionDene, true);
     el.addEventListener('webkitTransitionEnd', transitionDene, true);
     setProps(el.style, style);
     function transitionDene () {
+        el.style.transition = '';
         el.style.webkitTransition = '';
         if (obj.onComplete) {
             obj.onComplete();
@@ -352,14 +383,18 @@ export function CSSTransition3D (el, obj) {
             style[key] = obj.style[key];
         }
     }
-    var items = '-webkit-transform ' + duration + 's ' + transition;
+    var items = 'transform ' + duration + 's ' + transition;
     var translate = 'translate3d(' + style.left + ',' + style.top + ',0px)';
+    el.addEventListener('transitionend', transitionDone, true);
     el.addEventListener('webkitTransitionEnd', transitionDone, true);
-    el.style.webkitTransition = items;
+    el.style.transition = items;
+    el.style.webkitTransition = '-webkit-' + items;
+    el.style.transform = translate;
     el.style.webkitTransform = translate;
     function transitionDone () {
+        el.style.transition = '';
         el.style.webkitTransition = '';
-        var mtx = new WebKitCSSMatrix(window.getComputedStyle(el).webkitTransform);
+        var mtx = getCSSMatrix(el);
         el.left = mtx.m41;
         el.top = mtx.m42;
         if (obj.onComplete) {

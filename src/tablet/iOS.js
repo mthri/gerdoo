@@ -5,7 +5,6 @@
 //////////////////////////////////////////////////
 
 import OS from './OS';
-import '@babel/polyfill';
 
 let mediacounter = 0;
 let callbacks = {};

@@ -49,6 +49,7 @@ export default class Scripts {
         if (ScratchJr.onHold) {
             return;
         }
+        let t;
         if (window.event) {
             t = window.event.srcElement;
         } else {
@@ -88,7 +89,6 @@ export default class Scripts {
             if (!hit3DRect(ths, pt)) {
                 continue;
             }
-            var t = new WebKitCSSMatrix(window.getComputedStyle(ths).webkitTransform);
             // This line was causing repeat blocks to only drag when touched in the front and top
             // It seems to have been checking if the drag was on the invisible shadow of the repeat block
             // It's not clear to me why we would want this, and seems functional without it. -- TM
