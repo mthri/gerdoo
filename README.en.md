@@ -10,6 +10,8 @@ A simple, playful **visual block-programming studio** designed to introduce youn
 
 🔗 **Launch Online:** [mthri.github.io/gerdoo](https://mthri.github.io/gerdoo/)
 
+> **Display Tip:** For the best experience, we recommend using a **tablet or monitor (desktop/laptop)**; if you are using a **mobile phone**, please rotate it to **landscape mode**.
+
 <p align="center">
   <img src="doc/screenshots/home.png" alt="Gerdoo Start Screen" width="720" />
 </p>
