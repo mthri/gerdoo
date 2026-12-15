@@ -2,8 +2,11 @@ import {resolve} from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
+const rawBase = process.env.VITE_BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
 export default defineConfig({
-    base: '/',
+    base,
     plugins: [
         VitePWA({
             registerType: 'autoUpdate',
@@ -21,8 +24,8 @@ export default defineConfig({
                 name: 'Gerdoo',
                 short_name: 'Gerdoo',
                 description: 'Interactive visual programming studio for children',
-                start_url: '/index.html',
-                scope: '/',
+                start_url: `${base}index.html`,
+                scope: base,
                 display: 'standalone',
                 orientation: 'landscape',
                 theme_color: '#35A8E0',
