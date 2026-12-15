@@ -1,5 +1,6 @@
 {
     "MY_PROJECTS": "My Projects",
+    "IMPORT_ERROR": "<h2 class='title'>Oh no! File not working</h2><div class='content'>There might be something wrong with your file. <br>Make sure it's a working .sjr file and try again.</div>",
     "QUICK_INTRO": "Quick Intro to ScratchJr",
     "SAMPLE_PROJECTS": "Sample Projects",
     "ABOUT_SCRATCHJR": "About ScratchJr",
@@ -13,7 +14,7 @@
     "ABOUT_WHY_CREATE": "Why Did We Create ScratchJr?",
     "ABOUT_WHY_CREATE_DESCRIPTION": "Coding (or computer programming) is a new type of literacy. Just as writing helps you organize your thinking and express your ideas, the same is true for coding. In the past, coding was seen as too difficult for most people. But we think coding should be for everyone, just like writing.<br/><br/>As young children code with ScratchJr, they learn how to create and express themselves with the computer, not just to interact with it. In the process, children learn to solve problems and design projects, and they develop sequencing skills that are foundational for later academic success. They also use math and language in a meaningful and motivating context, supporting the development of early-childhood numeracy and literacy. With ScratchJr, children aren't just learning to code, they are coding to learn.",
     "ABOUT_WHO_CREATED": "Who Created ScratchJr?",
-    "ABOUT_WHO_CREATED_DESCRIPTION": "ScratchJr is a collaboration between the Developmental Technologies (DevTech) Research Group at the Eliot-Pearson Department of Child Study and Human Development at Tufts University (led by Marina Umaschi Bers, with contributions from Amanda Strawhacker, Claire Caine, Louise Flannery, Elizabeth Kazakoff, and Dylan Portelance), the Lifelong Kindergarten group at the MIT Media Lab (led by Mitchel Resnick, with contributions from Chris Garrity, Tim Mickel, Carl Bowman, Champika Fernando, Natalie Rusk, Sayamindu Dasgupta, and Chris Graves), and the Playful Invention Company (led by Paula Bont&aacute; and Brian Silverman, with contributions from Jack Geddes and Adrian Gabriel). The Android version of ScratchJr was implemented by Two Sigma (led by Mark Roth, with contributions from Kevin Hu), with input from Benesse Corp.<br/> <br/>The graphics and illustrations for ScratchJr were created by HvingtQuatre Company (led by Julien Gelifier and Adrien Valesa), Sarah Thomson, Peter Mueller, and Jillian Lombardi. Paula Aguilera of the MIT Media Lab produced the ScratchJr video. We would also like to thank everyone who participated in the beta-test communities for iPad and Android, particularly Sergio Antolinez, Vandendaele Didier, and Sjoerd Dirk Meijer.",
+    "ABOUT_WHO_CREATED_DESCRIPTION": "ScratchJr is maintained as a collaboration between the Scratch Foundation and the Developmental Technologies (DevTech) Research Group at the Lynch School of Education at Boston College. ScratchJr was originally created by DevTech – (led by Marina Umaschi Bers, with contributions from Amanda Strawhacker, Claire Caine, Louise Flannery, Elizabeth Kazakoff, and Dylan Portelance), the  Lifelong Kindergarten group at the MIT Media Lab – (led by Mitchel Resnick, with contributions from Chris Garrity, Tim Mickel, Carl Bowman, Champika Fernando, Natalie Rusk, Sayamindu Dasgupta, and Chris Graves), and the Playful Invention Company (led by Paula Bont&aacute; and Brian Silverman, with contributions from Jack Geddes and Adrian Gabriel). The Android version of ScratchJr was implemented by Two Sigma (led by Mark Roth, with contributions from Kevin Hu), with input from Benesse Corp.<br/> <br/>The graphics and illustrations for ScratchJr were created by HvingtQuatre Company (led by Julien Gelifier and Adrien Valesa), Sarah Thomson, Peter Mueller, Jillian Lombardi and Blane Asrat. Paula Aguilera of the MIT Media Lab produced the ScratchJr video. We would also like to thank everyone who participated in the beta-test communities for iPad and Android, particularly Sergio Antolinez, Vandendaele Didier, and Sjoerd Dirk Meijer.",
     "ABOUT_WHO_SUPPORTED": "Who Supported ScratchJr?",
     "ABOUT_WHO_SUPPORTED_DESCRIPTION": "The ScratchJr project has received generous financial support from the National Science Foundation (NSF DRL-1118664), Scratch Foundation, LEGO Foundation, and British Telecommunications.<br/><br/>If you enjoy using this free app, please consider making a donation to the Scratch Foundation (www.scratchfoundation.org), a nonprofit organization that provides ongoing support for ScratchJr. We appreciate donations of all sizes, large and small. <br/><br/>Platinum supporters from the ScratchJr Kickstarter campaign: Jeremy Deutsch, Kenneth Ehlert, Catherine Greenspon, Mark Loughridge, JoAnn Gantz Bendetson, and Shirley Resnick.<br/><br/>Other supporters from the ScratchJr Kickstarter campaign:",
     "BLOCKS_TRIGGERING_BLOCKS": "Triggering Blocks",
@@ -392,6 +393,16 @@
     "CHARACTER_SailBoat.svg": "Boat",
     "CHARACTER_Boat2.svg": "Boat",
     "CHARACTER_Rocket.svg": "Rocket",
+    "CHARACTER_Ben.svg": "Person",
+    "CHARACTER_Elle.svg": "Child",
+    "CHARACTER_Farrah.svg": "Person",
+    "CHARACTER_Jai.svg": "Person",
+    "CHARACTER_Joey.svg": "Child",
+    "CHARACTER_Kate.svg": "Child",
+    "CHARACTER_Nahom.svg": "Child",
+    "CHARACTER_Nia.svg": "Person",
+    "CHARACTER_Sam.svg": "Child",
+    "CHARACTER_Tom.svg": "Person",
     "BACKGROUND_Farm.svg": "Farm",
     "BACKGROUND_Park.svg": "Park",
     "BACKGROUND_Suburbs.svg": "Suburbs",
@@ -453,7 +464,7 @@
     "SHARING_BY_EMAIL": "Share by Email",
     "SHARING_BY_AIRDROP": "Share by Airdrop",
     "SHARING_EMAIL_SUBJECT": "ScratchJr Project: {PROJECT_NAME}",
-    "SHARING_EMAIL_TEXT": "Click the icon to try my ScratchJr project on your iPad or Android tablet!<br><br>If you don't have the ScratchJr app, you can <a href='http://www.scratchjr.org'>download it</a> from the Apple App store or the Google Play Store.<br><br>With ScratchJr, children can create their own interactive stories and games. To learn more, see <a href='http://www.scratchjr.org'>scratchjr.org</a>.",
+    "SHARING_EMAIL_TEXT": "Click the icon to try my ScratchJr project on your tablet device!<br><br>If you don't have the ScratchJr app, you can <a href='http://www.scratchjr.org'>download it</a> from the app store on your device.<br><br>With ScratchJr, children can create their own interactive stories and games. To learn more, see <a href='http://www.scratchjr.org'>scratchjr.org</a>.",
     "FOR_PARENTS": "For Parents",
     "PARENTAL_GATE_EXPLANATION": "Why are we asking this? An adult must approve online sharing.",
     "GRID_NUMBER": "{N, number}",
@@ -468,5 +479,5 @@
     "USAGE_SCHOOL": "School",
     "USAGE_HOME": "Home",
     "USAGE_OTHER": "Other",
-    "USAGE_NONE": "Don't ask again"
+    "USAGE_NONE": "Prefer Not to Say"
 }
