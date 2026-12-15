@@ -1,9 +1,13 @@
 html {
     color: #4c4d4f;
     direction: ltr;
-    font: 81.25% Roboto, arial, sans-serif;
+    font: 81.25% Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
     -webkit-user-select: none;
     height: 100%;
+}
+
+html[dir="rtl"] {
+    direction: rtl;
 }
 
 *.tutorial {
@@ -84,3 +88,7 @@ video::-webkit-media-controls-fullscreen-button {
 .nexticon.hide {display: none;}
 
 .nexticon:active {background: url('../assets/start/nextOn.svg');}
+
+html[dir="rtl"] .closehelp {
+    float: left;
+}

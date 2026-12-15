@@ -1,5 +1,6 @@
 import OS from './OS';
 import MediaLib from './MediaLib';
+import Localization from '../utils/Localization';
 import {setCanvasSize, drawThumbnail} from '../utils/lib';
 import SVG2Canvas from '../utils/SVG2Canvas';
 
@@ -404,10 +405,11 @@ export default class IO {
         var nameAndNumber = function (name) {
             var splitName = name.split(' ');
             var lastPart = splitName.pop();
-            if (!isNaN(lastPart)) {
+            var asciiLastPart = Localization.toAsciiDigits(lastPart);
+            if (asciiLastPart !== '' && !isNaN(asciiLastPart)) {
                 return {
                     'name': splitName.join(' '),
-                    'number': parseInt(lastPart)
+                    'number': parseInt(asciiLastPart, 10)
                 };
             } else {
                 return {
@@ -445,9 +447,9 @@ export default class IO {
 
             if (newNumber != null && (!giftProjectNameParts.number || newNumber > giftProjectNameParts.number)) {
                 // A duplicate project name exists - update it
-                jsonData.name = giftProjectNameParts.name + ' ' + newNumber;
+                jsonData.name = giftProjectNameParts.name + ' ' + Localization.formatDigits(newNumber);
             } else if (useOne) {
-                jsonData.name = giftProjectNameParts.name + ' 1';
+                jsonData.name = giftProjectNameParts.name + ' ' + Localization.formatDigits(1);
             }
             callback(jsonData);
         });

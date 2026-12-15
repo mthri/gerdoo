@@ -125,7 +125,9 @@ export default class Grid {
         num.setAttribute('class', 'circle');
         num.style.background = '#6a99c1';
         num.setAttribute('id', 'ycursor');
-        var p = newP(num, 15, {});
+        var p = newP(num, Localization.localize('GRID_NUMBER', {
+            N: 15
+        }), {});
         p.setAttribute('class', 'circlenum');
     }
 
@@ -137,7 +139,9 @@ export default class Grid {
         num.setAttribute('class', 'circle');
         num.style.background = '#6a99c1';
         num.setAttribute('id', 'xcursor');
-        var p = newP(num, 1, {});
+        var p = newP(num, Localization.localize('GRID_NUMBER', {
+            N: 1
+        }), {});
         p.setAttribute('class', 'circlenum');
     }
 

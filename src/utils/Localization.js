@@ -7,10 +7,60 @@ let localizationMessages = {};
 
 // Configuration
 const sampleKeyPrefix = 'key_';
+const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 
 export default class Localization {
     static get currentLocale () {
         return currentLocale;
+    }
+
+    static isRTL () {
+        return /^(fa|ar|he|ur)(-|$)/i.test(currentLocale || '');
+    }
+
+    static usesPersianDigits () {
+        return /^fa(-|$)/i.test(currentLocale || '');
+    }
+
+    static toPersianDigits (value) {
+        return String(value).replace(/[0-9\u0660-\u0669]/g, (ch) => {
+            const code = ch.charCodeAt(0);
+            const digit = code >= 0x0660 ? code - 0x0660 : code - 48;
+            return persianDigits[digit];
+        });
+    }
+
+    static toAsciiDigits (value) {
+        return String(value).replace(/[\u06F0-\u06F9\u0660-\u0669]/g, (ch) => {
+            const code = ch.charCodeAt(0);
+            const digit = code >= 0x06F0 ? code - 0x06F0 : code - 0x0660;
+            return String(digit);
+        });
+    }
+
+    static formatDigits (value) {
+        return Localization.usesPersianDigits() ? Localization.toPersianDigits(value) : String(value);
+    }
+
+    static parseNumber (value) {
+        return Number(Localization.toAsciiDigits(value));
+    }
+
+    static applyDocumentDirection () {
+        if (typeof document === 'undefined' || !document.documentElement) {
+            return;
+        }
+        const rtl = Localization.isRTL();
+        document.documentElement.lang = currentLocale || 'en';
+        document.documentElement.classList.toggle('rtl', rtl);
+        // The studio editor relies on physical left-to-right coordinates for blocks, stage, and drag/drop;
+        // RTL typography is applied selectively to its modals, text inputs, and tooltips via html.rtl.
+        document.documentElement.dir = (window.scratchJrPage === 'editor' || !rtl) ? 'ltr' : 'rtl';
+    }
+
+    static formatMessage (template, formatting) {
+        const message = new IntlMessageFormat(template, currentLocale, undefined, {ignoreTag: true});
+        return message.format(formatting);
     }
 
     // Take the browser's reported locale from navigator.language
@@ -62,16 +112,15 @@ export default class Localization {
         // Get messages
         IO.requestFromServer(localizationRoot + 'localizations/' + topLevel + '.json', (result) => {
             localizationMessages = JSON.parse(result);
+            Localization.applyDocumentDirection();
             whenDone();
         });
     }
 
     // Translate a particular message given the message key and info
     static localize (key, formatting) {
-        var message;
         if (key in localizationMessages) {
-            message = new IntlMessageFormat(localizationMessages[key], currentLocale);
-            return message.format(formatting);
+            return Localization.formatMessage(localizationMessages[key], formatting);
         }
         return 'String missing: ' + key;
     }
@@ -88,10 +137,8 @@ export default class Localization {
     // if key not found, assume it's just a raw text string without a translation,
     // and return that
     static localizeOptional (keyOrRawText, formatting) {
-        var message;
         if (keyOrRawText in localizationMessages) {
-            message = new IntlMessageFormat(localizationMessages[keyOrRawText], currentLocale);
-            return message.format(formatting);
+            return Localization.formatMessage(localizationMessages[keyOrRawText], formatting);
         }
         return keyOrRawText;
     }

@@ -4,10 +4,15 @@ html {
     -webkit-user-select: none;
 }
 
+html[dir="rtl"] {
+    direction: rtl;
+}
+
 body {
     background: #F7F6EE;
     margin-top: ${css_vh(6)};
     margin-bottom: ${css_vh(22.20)};
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
 }
 
 .block-category-header {
@@ -134,4 +139,40 @@ body {
     width: ${css_vh(23.85)};
     font-size: ${css_vh(2.30)};
     line-height: ${css_vh(3.62)};
+}
+
+html[dir="rtl"] .block-category-header {
+    padding-left: 0;
+    padding-right: ${css_vh(2.47)};
+    margin-left: 0;
+    margin-right: ${css_vh(15.95)};
+}
+
+html[dir="rtl"] .block-wrapper {
+    min-height: ${css_vh(23.03)};
+    height: auto;
+    overflow: hidden;
+}
+
+html[dir="rtl"] .block-wrapper-left {
+    float: right;
+}
+
+html[dir="rtl"] .block-wrapper-right {
+    float: left;
+}
+
+html[dir="rtl"] .block-image-wrapper {
+    float: right;
+}
+
+html[dir="rtl"] .block-image,
+html[dir="rtl"] .block-image-repeat {
+    margin-left: 0;
+    margin-right: ${css_vh(1.64)};
+}
+
+html[dir="rtl"] .block-description,
+html[dir="rtl"] .block-description-repeat {
+    float: left;
 }

@@ -11,6 +11,7 @@ import MediaLib from '../../tablet/MediaLib';
 import Undo from '../ui/Undo';
 import Matrix from '../../geom/Matrix';
 import Vector from '../../geom/Vector';
+import Localization from '../../utils/Localization';
 import {newHTML, newDiv, gn,
     setCanvasSizeScaledToWindowDocumentHeight,
     DEGTOR, getIdFor, setProps} from '../../utils/lib';
@@ -251,7 +252,7 @@ export default class Page {
         this.setPageThumb(c);
         var num = newHTML('div', 'pagenum', tb);
         var pq = newHTML('p', undefined, num);
-        pq.textContent = this.num;
+        pq.textContent = Localization.formatDigits(this.num);
         newHTML('div', 'deletethumb', tb);
         tb.ontouchstart = function (evt) {
             Thumbs.pageMouseDown(evt);

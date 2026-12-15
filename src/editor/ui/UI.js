@@ -208,10 +208,10 @@ export default class UI {
         var problemChoice = Math.floor(Math.random() * problems.length);
         var theProblem = problems[problemChoice];
 
-        pgProblem.textContent = theProblem[0];
-        pgChoiceA.textContent = theProblem[1];
-        pgChoiceB.textContent = theProblem[2];
-        pgChoiceC.textContent = theProblem[3];
+        pgProblem.textContent = Localization.formatDigits(theProblem[0]);
+        pgChoiceA.textContent = Localization.formatDigits(theProblem[1]);
+        pgChoiceB.textContent = Localization.formatDigits(theProblem[2]);
+        pgChoiceC.textContent = Localization.formatDigits(theProblem[3]);
 
         pgChoiceA.onclick = function () {
             parentalGateClose(theProblem[4] == 0);
@@ -300,6 +300,7 @@ export default class UI {
         var ti = newHTML('input', 'pnamefield', pname);
         projectNameTextInput = ti;
         ti.name = 'myproject';
+        ti.dir = 'auto';
         ti.maxLength = 30;
         ti.onkeypress = undefined;
         ti.autocomplete = 'off';
@@ -966,6 +967,7 @@ export default class UI {
         activetb.textsprite = null;
         var field = newTextInput(activetb, 'text');
         field.name = 'typing';
+        field.dir = 'auto';
         field.setAttribute('class', 'edittext');
         field.maxLength = 50;
         field.onkeypress = undefined;

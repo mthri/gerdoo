@@ -321,7 +321,7 @@ export default class BlockSpecs {
             }),
             'forever': Localization.localize('BLOCK_DESC_REPEAT_FOREVER'),
             'gotopage': Localization.localize('BLOCK_DESC_GO_TO_PAGE', {
-                PAGE: str
+                PAGE: Localization.formatDigits(str)
             }),
             'message': Localization.localize('BLOCK_DESC_SEND_MESSAGE', {
                 COLOR: Localization.localize('BLOCK_DESC_MESSAGE_COLOR_ORANGE')

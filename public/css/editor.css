@@ -781,8 +781,8 @@ form.projectname {
     left: ${css_vh(43.23)};
     width: ${css_vh(46.75)};
     height: ${css_vh(16.67)};
-    background: url('../assets/pinfologo.png');
-    background-size: 100%;
+    background: url('../assets/pinfologo.png') no-repeat center;
+    background-size: contain;
     margin-left: auto;
     margin-right: auto;
 }
@@ -1010,6 +1010,7 @@ Blocks text fields and input fields
 *.picokeyboard {
     position: absolute;
     display: none;
+    direction: ltr;
     padding: ${css_vh(0)};
     margin: ${css_vh(0)};
     width: ${css_vh(23.44)};
@@ -1046,9 +1047,10 @@ Blocks text fields and input fields
     line-height: ${css_vh(4.95)};
     vertical-align: middle;
     font-size: ${css_vh(2.08)};
-    font-family: Roboto;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
     font-weight: bold;
     margin: ${css_vh(0.39)};
+    text-align: center;
     text-shadow: 0 ${css_vh(0.13)} #fff;
     background: url('../assets/ui/keyup.svg');
     background-size: 100%;
@@ -1067,7 +1069,7 @@ Blocks text fields and input fields
 }
 
 .onekey>span {
-    padding: ${css_vh(0.00)} ${css_vh(2.60)} ${css_vh(0.00)};
+    padding: 0;
 }
 
 .onekey:active>span {
@@ -1107,9 +1109,11 @@ Blocks text fields and input fields
     margin: ${css_vh(0.00)};
     padding: ${css_vh(0.00)};
     float: left;
+    direction: ltr;
+    unicode-bidi: isolate;
     text-align: center;
     color: #77787b;
-    font-family: Verdana;
+    font-family: Verdana, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
     font-size:  ${css_vh(1.82)};
     font-weight: normal;
     height: ${css_vh(3.13)};
@@ -1133,8 +1137,53 @@ Blocks text fields and input fields
 p.textsprite {
     position: absolute;
     text-align: left;
-    font-family: Helvetica;
+    font-family: Helvetica, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
     font-weight: bold;
     width: auto;
     -webkit-text-size-adjust: auto;
+}
+
+/* RTL modal/text overrides inside studio editor */
+html.rtl .infobox {
+    direction: rtl;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+}
+
+html.rtl div.infoboxParentsButton,
+html.rtl div.infoboxShareButton,
+html.rtl .parentalgatechoice {
+    letter-spacing: 0;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+}
+
+html.rtl div#infoboxShareButtonEmail,
+html.rtl div#infoboxShareButtonAirdrop {
+    position: relative;
+}
+
+html.rtl div#infoboxShareButtonEmail::before,
+html.rtl div#infoboxShareButtonAirdrop::before {
+    left: -1.5vw;
+    top: -1.5vh;
+    margin-left: 0;
+    margin-top: 0;
+}
+
+html.rtl .parentalgateexplain {
+    direction: rtl;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+}
+
+html.rtl .parentalgateproblem,
+html.rtl .parentalgatechoice {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html.rtl .pnamefield,
+html.rtl .infolabel h3,
+html.rtl .infolabel.project h4,
+html.rtl .textinput,
+html.rtl p.balloon {
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
 }

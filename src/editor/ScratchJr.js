@@ -582,6 +582,7 @@ export default class ScratchJr {
         textForm.name = 'editable';
         var ti = newHTML('input', 'textinput', textForm);
         ti.name = 'field';
+        ti.dir = 'auto';
         ti.onkeypress = function (evt) {
             handleKeyPress(evt);
         };
@@ -699,11 +700,11 @@ export default class ScratchJr {
         keypad.onmousedown = ScratchJr.eatEvent;
         var pad = newHTML('div', 'insidekeyboard', keypad);
         for (var i = 1; i < 10; i++) {
-            ScratchJr.keyboardAddKey(pad, i, 'onekey');
+            ScratchJr.keyboardAddKey(pad, Localization.formatDigits(i), 'onekey', String(i));
         }
-        ScratchJr.keyboardAddKey(pad, '-', 'onekey minus');
+        ScratchJr.keyboardAddKey(pad, '-', 'onekey minus', '-');
         //  ScratchJr.keyboardAddKey (pad, undefined, 'onekey space');
-        ScratchJr.keyboardAddKey(pad, '0', 'onekey');
+        ScratchJr.keyboardAddKey(pad, Localization.formatDigits(0), 'onekey', '0');
         ScratchJr.keyboardAddKey(pad, undefined, 'onekey delete');
     //  var keym = newHTML("div", 'onkey' ,pad);
     }
@@ -713,8 +714,11 @@ export default class ScratchJr {
         e.stopPropagation();
     }
 
-    static keyboardAddKey (p, str, c) {
+    static keyboardAddKey (p, str, c, keyVal) {
         var keym = newHTML('div', c, p);
+        if (keyVal !== undefined) {
+            keym.dataset.key = keyVal;
+        }
         var mk = newHTML('span', undefined, keym);
         mk.textContent = str ? str : '';
         keym.ontouchstart = ScratchJr.numEditKey;
@@ -735,7 +739,7 @@ export default class ScratchJr {
         var b = ti.owner; // b is a BlockArg
         activeFocus = b;
         activeFocus.delta = delta;
-        b.oldvalue = ti.textContent;
+        b.oldvalue = Localization.toAsciiDigits(ti.textContent);
         activeFocus.div.className = 'numfield on';
         keypad.className = 'picokeyboard on';
         editfirst = true;
@@ -781,9 +785,14 @@ export default class ScratchJr {
         // 57 is the keyCode for 9
         // For the detail of keyCode of keyboard event
         // please refer to https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode#value_of_keycode
-        if ((evt.keyCode >= 48 && evt.keyCode <= 57) || evt.key == '-') {
-            // if the user input numbers or negative sign
-            ScratchJr.fillValueWithKey(evt.key);
+        var normalizedKey = Localization.toAsciiDigits(evt.key || '');
+        if (/^[0-9]$/.test(normalizedKey) || normalizedKey == '-') {
+            ScratchJr.fillValueWithKey(normalizedKey);
+            return;
+        }
+        if ((evt.keyCode >= 48 && evt.keyCode <= 57) && !evt.shiftKey && !evt.ctrlKey && !evt.metaKey && !evt.altKey) {
+            // if the user input numbers on physical keyboard
+            ScratchJr.fillValueWithKey(String(evt.keyCode - 48));
             return;
         }
         if (evt.key == 'Backspace') {
@@ -804,7 +813,7 @@ export default class ScratchJr {
         if (t.className != 'onekey space') {
             ScratchAudio.sndFX('keydown.wav');
         }
-        var c = t.textContent;
+        var c = (t.dataset && t.dataset.key !== undefined) ? t.dataset.key : Localization.toAsciiDigits(t.textContent);
         if (!c) {
             if ((t.parentNode.className == 'onekey delete') || (t.className == 'onekey delete')) {
                 ScratchJr.numEditDelete();
@@ -819,8 +828,9 @@ export default class ScratchJr {
      * @param c The input char, should be 0...9 or `-`
      */
     static fillValueWithKey (c) {
+        c = Localization.toAsciiDigits(c);
         var input = activeFocus.input;
-        var val = input.textContent;
+        var val = Localization.toAsciiDigits(input.textContent);
         if (editfirst) {
             editfirst = false;
             val = '0';
@@ -843,16 +853,18 @@ export default class ScratchJr {
 
     static setSpaceKey () {
         keypad.childNodes[0].childNodes[9].className = 'onekey space';
+        keypad.childNodes[0].childNodes[9].dataset.key = '';
         keypad.childNodes[0].childNodes[9].childNodes[0].textContent = '';
     }
 
     static setMinusKey () {
         keypad.childNodes[0].childNodes[9].className = 'onekey minus';
+        keypad.childNodes[0].childNodes[9].dataset.key = '-';
         keypad.childNodes[0].childNodes[9].childNodes[0].textContent = '-';
     }
 
     static validateNumber (val) {
-        return Number(val);
+        return Number(Localization.toAsciiDigits(val));
     }
 
     static revokeInput (val) {
@@ -860,7 +872,7 @@ export default class ScratchJr {
     }
 
     static numEditDelete () {
-        var val = activeFocus.input.textContent;
+        var val = Localization.toAsciiDigits(activeFocus.input.textContent);
         if (val.length != 0) {
             val = val.substring(0, val.length - 1);
         }
@@ -899,7 +911,7 @@ export default class ScratchJr {
     }
 
     static numEditDone () {
-        var val = activeFocus.input.textContent;
+        var val = Localization.toAsciiDigits(activeFocus.input.textContent);
         if (val == '-') {
             val = 0;
         }

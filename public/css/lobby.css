@@ -1,8 +1,12 @@
 html {
     color: #4c4d4f;
     direction: ltr;
-    font: 81.25% Roboto, arial, sans-serif;
+    font: 81.25% Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
     -webkit-user-select: none;
+}
+
+html[dir="rtl"] {
+    direction: rtl;
 }
 
 div.frame {
@@ -281,7 +285,7 @@ ul#settings.reference {
 
 /* Localization menu */
 h1.localizationtitle {
-    font-family: Roboto;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
     font-size: ${css_vh(4.5)};
     color: #f5a322;
     text-align: center;
@@ -304,6 +308,7 @@ div.localizationselect {
     color: #fff;
     /* font-size: ${css_vh(4.5)}; */
     /* fontsize based on device vertical height doesn't work on 16:9 aspect Android device, just set fixed size font */
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
     font-size: 34.5px;
     text-align: center;
     /* 1.68 = (87.89 * 0.9 / 3 - 23) / 2 */
@@ -518,4 +523,92 @@ div.localizationselect.selected:after {
     vertical-align: middle;
     font-size: ${18 * scaleMultiplier}px;
     font-weight: bold;
+}
+
+/* RTL layout overrides */
+html[dir="rtl"] #topbar ul.topbar-nav {
+    left: auto;
+    right: 0px;
+}
+
+html[dir="rtl"] #topbar ul.topbar-nav>li {
+    border-right: none;
+    border-left: 1px solid #ADACA6;
+}
+
+html[dir="rtl"] #topbar ul.reference {
+    right: auto;
+    left: -5px;
+    float: left;
+}
+
+html[dir="rtl"] #topbar ul.reference>li {
+    border-left: none;
+    border-right: 1px solid white;
+}
+
+html[dir="rtl"] ul#settings.reference {
+    right: auto;
+    left: ${css_vh(15.5)};
+}
+
+html[dir="rtl"] .topsection>div {
+    text-align: right;
+}
+
+html[dir="rtl"] .topsection.home > div.tabtitle,
+html[dir="rtl"] .topsection.help > div.tabtitle {
+    padding-left: 0;
+    padding-right: 2%;
+    box-sizing: border-box;
+}
+
+html[dir="rtl"] .topsection.help > div.blueband > span {
+    display: block;
+    text-align: right;
+    padding-left: 0;
+    padding-right: 2%;
+}
+
+html[dir="rtl"] div.localizationselect {
+    float: right;
+}
+
+html[dir="rtl"] div.localizationselect.selected:after {
+    right: auto;
+    left: -22.5px;
+}
+
+html[dir="rtl"] #footer ul.footer-nav>li,
+html[dir="rtl"] #footer ul.footer-nav .tab {
+    border-right: none;
+    border-left: 1px solid #ADACA6;
+}
+
+html[dir="rtl"] #abouttab     { left: auto; right: ${css_vw(0)}; }
+html[dir="rtl"] #interfacetab { left: auto; right: ${css_vw(20)}; }
+html[dir="rtl"] #painttab     { left: auto; right: ${css_vw(40)}; }
+html[dir="rtl"] #blockstab    { left: auto; right: ${css_vw(60)}; }
+html[dir="rtl"] #privacytab   { left: auto; right: ${css_vw(80)}; }
+
+html[dir="rtl"] #footer ul.footer-nav .tab>div,
+html[dir="rtl"] #footer ul.footer-nav .tab2>div {
+    left: auto;
+    right: ${css_vh(0.65)};
+}
+
+html[dir="rtl"] #footer ul.footer-nav .tab>span,
+html[dir="rtl"] #footer ul.footer-nav .tab2>span {
+    left: auto;
+    right: ${css_vw(4)};
+    text-align: right;
+}
+
+html[dir="rtl"] .htmlcontents.help .samples {
+    left: auto;
+    right: 3.6%;
+}
+
+html[dir="rtl"] .errormsg h1 {
+    text-align: right;
 }

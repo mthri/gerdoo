@@ -1,10 +1,15 @@
-html, body, {
+html, body {
     color: #4c4d4f;
     direction: ltr;
     background: #35A8E0;
-    font: 81.25% Roboto, arial, sans-serif;
+    font: 81.25% Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
     -webkit-user-select: none;
     height: 100%;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+    direction: rtl;
 }
 
 div.frame {
@@ -384,4 +389,19 @@ div.frame {
     display: block;
     padding: .25em;
     break-inside: avoid-column; /* don't allow column to break inside item */
+}
+
+html[dir="rtl"] .gear {
+    right: auto;
+    left: 25px;
+}
+
+html[dir="rtl"] .optionsList {
+    text-align: right;
+}
+
+html[dir="rtl"] .usage-text.dont-ask {
+    text-align: left;
+    right: auto;
+    left: 2%;
 }

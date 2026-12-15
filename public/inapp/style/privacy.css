@@ -12,9 +12,13 @@ html {
   -webkit-user-select: none;
 }
 
+html[dir="rtl"] {
+  direction: rtl;
+}
+
 body {
   color: #595959;
-  font-family: Roboto;
+  font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
   padding: ${css_vh(2)} 6.05vw ${css_vh(2)};
   margin: ${css_vh(2.6)} auto;
   width: ${css_vw(87.89)};
@@ -67,4 +71,9 @@ ul {
   font-size: ${css_vh(2.85)};
   line-height: ${css_vh(4.275)};
   margin-bottom: ${css_vh(1.3)};
+}
+
+html[dir="rtl"] ul {
+  padding-right: ${css_vh(4)};
+  padding-left: 0;
 }

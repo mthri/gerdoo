@@ -74,7 +74,7 @@ export default class BlockArg {
                 zoom: (block.scale * 100) + '%'
             });
             var num = newHTML('p', 'recordedNumber', this.div);
-            num.textContent = this.daddy.inpalette ? this.argValue : '?';
+            num.textContent = this.daddy.inpalette ? Localization.formatDigits(this.argValue) : (Localization.isRTL() ? '؟' : '?');
             break;
         default:
             break;
@@ -83,7 +83,7 @@ export default class BlockArg {
 
     update () {
         if (this.argType == 'r') {
-            this.div.childNodes[0].textContent = this.argValue;
+            this.div.childNodes[0].textContent = Localization.formatDigits(this.argValue);
         }
         if (this.arg && (this.argType == 'p')) {
             this.arg.updateIcon();
@@ -100,7 +100,7 @@ export default class BlockArg {
     addNumArg () {
         var str = this.argValue.toString();
         if (this.daddy.inpalette) {
-            return this.addLabel(str, false);
+            return this.addLabel(Localization.formatDigits(str), false);
         } else {
             return this.addNumArgument(str);
         }
@@ -176,7 +176,7 @@ export default class BlockArg {
         var ti = newHTML('h3', undefined, div);
         this.input = ti;
         ti.owner = this;
-        ti.textContent = str;
+        ti.textContent = Localization.formatDigits(str);
         this.arg = div;
         // Expand the parent div to incorporate the size of the button,
         // else on Android 4.2 the bottom part of the button
@@ -191,7 +191,7 @@ export default class BlockArg {
         var ti = newHTML('h3', undefined, div);
         this.input = ti;
         ti.owner = this;
-        ti.textContent = str;
+        ti.textContent = Localization.formatDigits(str);
         this.arg = div;
         // Expand the parent div to incorporate the size of the button,
         // else on Android 4.2 the bottom part of the button
@@ -205,11 +205,15 @@ export default class BlockArg {
         if (!this.input) {
             return;
         }
-        this.argValue = val;
-        if (this.argType == 'n' && isNaN(Number(val))) {
-            this.argValue = 0;
+        var displayVal = val;
+        if (this.argType == 'n') {
+            var ascii = Localization.toAsciiDigits(val);
+            this.argValue = isNaN(Number(ascii)) ? 0 : ascii;
+            displayVal = Localization.formatDigits(ascii);
+        } else {
+            this.argValue = val;
         }
-        this.input.textContent = val;
+        this.input.textContent = displayVal;
     }
 
     isText () {
@@ -449,7 +453,7 @@ export default class BlockArg {
         ictx.stroke();
         ictx.fill();
         writeText(ictx, 'bold ' + (12 * dpr) + 'px ' +
-            window.Settings.blockArgFont, 'white', page.num, 26 * dpr, 58 * dpr);
+            window.Settings.blockArgFont, 'white', Localization.formatDigits(page.num), 26 * dpr, 58 * dpr);
         return icon;
     }
 

@@ -217,6 +217,7 @@ export default class Sprite {
 
         this.drawMyImage(c, c.width, c.height);
         p = newHTML('p', 'sname', tb);
+        p.dir = 'auto';
         p.textContent = this.name;
         newHTML('div', 'brush', tb);
         this.thumbnail = tb;
@@ -607,6 +608,7 @@ export default class Sprite {
         });
         this.balloon.appendChild(bimg);
         var p = newP(this.balloon, label, {});
+        p.dir = 'auto';
         p.setAttribute('class', 'balloon');
         w = p.offsetWidth;
         if (w < 36) {
@@ -720,6 +722,7 @@ export default class Sprite {
         var page = attr.page;
         setProps(this, attr);
         this.div = newHTML('p', 'textsprite', page.div);
+        this.div.dir = 'auto';
         setProps(this.div.style, {
             fontSize: this.fontsize + 'px',
             color: this.color,
@@ -1030,6 +1033,7 @@ export default class Sprite {
         this.div.style.fontSize = this.fontsize + 'px';
         this.div.textContent = this.str;
         var ctx = this.outline.getContext('2d');
+        ctx.direction = /[\u0590-\u08FF]/.test(this.str) ? 'rtl' : 'ltr';
         ctx.font = 'bold ' + this.fontsize + 'px ' + window.Settings.textSpriteFont;
         var w = ctx.measureText(this.str).width;
         this.w = (Math.round(w) + 1);
@@ -1039,6 +1043,7 @@ export default class Sprite {
         this.cy = this.h / 2;
         setCanvasSize(this.outline, this.w, this.h);
         ctx.clearRect(0, 0, this.outline.width, this.outline.height);
+        ctx.direction = /[\u0590-\u08FF]/.test(this.str) ? 'rtl' : 'ltr';
         ctx.font = 'bold ' + this.fontsize + 'px ' + window.Settings.textSpriteFont;
         ctx.fillStyle = this.color;
         ctx.textAlign = 'left';

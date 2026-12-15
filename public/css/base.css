@@ -9,9 +9,13 @@ fieldset, legend, object, embed {
 html {
     color: #4c4d4f;
     direction: ltr;
-    font: 81.25% Roboto, arial, sans-serif;
+    font: 81.25% Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
     -webkit-user-select: none;
     height: 100%;
+}
+
+html[dir="rtl"] {
+    direction: rtl;
 }
 
 body {

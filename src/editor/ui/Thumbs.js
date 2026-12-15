@@ -11,6 +11,7 @@ import UI from './UI';
 import OS from '../../tablet/OS';
 import Events from '../../utils/Events';
 import ScratchAudio from '../../utils/ScratchAudio';
+import Localization from '../../utils/Localization';
 import {frame, gn, localx, newHTML, scaleMultiplier, getIdFor,
     isTablet, newImage, localy, setProps} from '../../utils/lib';
 
@@ -273,7 +274,7 @@ export default class Thumbs {
         Events.dragthumbnail.style.left = '';
         Events.dragthumbnail.style.top = '';
         Events.dragthumbnail.style.webkitTransform = '';
-        var oldpos = Number(Events.dragthumbnail.childNodes[1].childNodes[0].textContent) - 1;
+        var oldpos = Localization.parseNumber(Events.dragthumbnail.childNodes[1].childNodes[0].textContent) - 1;
         var oldpage = Events.dragthumbnail.owner;
         Thumbs.repositionThumb(Events.dragthumbnail, Events.dragthumbnail.top);
         var oldlist = ScratchJr.stage.getPagesID();

@@ -1,4 +1,5 @@
 import DrawPath from '../../utils/DrawPath';
+import Localization from '../../utils/Localization';
 import {globalx, globaly, scaleMultiplier, newCanvas,
     setCanvasSize, setProps, writeText, getStringSize} from '../../utils/lib';
 
@@ -36,6 +37,7 @@ export default class Alert {
         });
         balloon.icon = obj;
         var ctx = balloon.getContext('2d');
+        ctx.direction = Localization.isRTL() ? 'rtl' : 'ltr';
         w = 16 + getStringSize(ctx, 'bold 14px Verdana', label).width;
         if (w < 36) {
             w = 36;
@@ -55,6 +57,7 @@ export default class Alert {
                 'translate(' + (w / 2) + 'px, ' + (h / 2) + 'px) '
         });
         Alert.draw(balloon.getContext('2d'), 6, w, h, color);
+        ctx.direction = Localization.isRTL() ? 'rtl' : 'ltr';
         writeText(ctx, 'bold 14px Verdana', 'white', label, 20, 8);
     }
 

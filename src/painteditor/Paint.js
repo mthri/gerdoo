@@ -628,6 +628,7 @@ export default class Paint {
         var sform = newHTML('form', 'spriteform', p);
         sform.name = 'spriteform';
         var ti = newHTML('input', undefined, sform);
+        ti.dir = 'auto';
         ti.autocomplete = false;
         ti.autocorrect = false;
         ti.name = 'name';

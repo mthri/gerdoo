@@ -7,6 +7,7 @@ html {
 
 body {
     margin-top: ${css_vh(6)};
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
 }
 
 #content {
@@ -427,4 +428,27 @@ body {
     margin-left: ${css_vh(14.31)};
     width: ${css_vh(96.55)};
     float: left;
+}
+
+html[dir="rtl"] #ipad-project-view-wrapper {
+    direction: ltr;
+}
+
+html[dir="rtl"] #paint-key {
+    direction: rtl;
+    text-align: right;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+}
+
+html[dir="rtl"] #paint-key-header {
+    padding-left: ${css_vh(1.64)};
+    padding-right: ${css_vh(1.64)};
+    height: auto;
+}
+
+html[dir="rtl"] #paint-key-description {
+    padding-right: ${css_vh(2.47)};
+    padding-left: ${css_vh(2.47)};
+    margin-right: ${css_vh(1.64)};
+    margin-left: ${css_vh(1.64)};
 }

@@ -13,6 +13,7 @@ import Events from '../../utils/Events';
 import Rectangle from '../../geom/Rectangle';
 import DrawPath from '../../utils/DrawPath';
 import ScratchAudio from '../../utils/ScratchAudio';
+import Localization from '../../utils/Localization';
 import Record from './Record';
 import {frame, gn, localx, newHTML, scaleMultiplier, isTablet, newDiv,
     setProps, globalx, localy, globaly, drawScaled, newCanvas,
@@ -202,6 +203,7 @@ export default class Palette {
         });
         helpballoon.icon = obj;
         var ctx = helpballoon.getContext('2d');
+        ctx.direction = Localization.isRTL() ? 'rtl' : 'ltr';
         w = 16 * window.devicePixelRatio * scaleMultiplier +
             getStringSize(ctx, 'bold ' + fontSize + 'px ' + window.Settings.paletteBalloonFont, label).width;
         if (w < 36 * scaleMultiplier) {
@@ -215,6 +217,7 @@ export default class Palette {
                 'scale(' + (1 / window.devicePixelRatio) + ') translate(' + (dx + (w / 2)) + 'px, ' + (h / 2) + 'px)'
         });
         Palette.drawBalloon(helpballoon.getContext('2d'), w, h);
+        ctx.direction = Localization.isRTL() ? 'rtl' : 'ltr';
         writeText(ctx, 'bold ' + fontSize + 'px ' + window.Settings.paletteBalloonFont, 'white', label,
             21 * window.devicePixelRatio * scaleMultiplier, 8 * window.devicePixelRatio * scaleMultiplier);
     }

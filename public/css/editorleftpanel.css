@@ -177,7 +177,7 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    font-family: Roboto;
+    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
     font-weight: bold;
     font-size:  ${css_vh(1.69)};
     width: ${css_vh(11.97)};

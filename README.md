@@ -1,25 +1,31 @@
-# Gerdoo PWA
+<div align="center">
 
-An offline-first **Progressive Web App (PWA)** modernization of [ScratchJr](https://www.scratchjr.org/) (`gerdoo-pwa`), rewritten to run natively in modern browsers without native Android/iOS wrappers or legacy Webpack/Cordova-style build tooling.
+**فارسی** | [English](README.en.md)
+
+</div>
+
+# Gerdoo PWA (گردو)
+
+نسخه مدرن و آفلاین‌محور (**Progressive Web App / PWA**) از [ScratchJr](https://www.scratchjr.org/) (`gerdoo-pwa`) که برای اجرای بومی در مرورگرهای مدرن و بدون نیاز به بسته‌های اندروید/iOS یا ابزارهای قدیمی Webpack و Cordova بازنویسی شده است.
 
 <p align="center">
-  <img src="doc/screenshots/home.png" alt="Gerdoo PWA Start Screen" width="760" />
+  <img src="doc/screenshots/home.png" alt="صفحه شروع گردو" width="760" />
 </p>
 
-## Overview
+## معرفی
 
-The original ScratchJr repository targeted native iOS (Objective-C / Xcode) and Android (Java / Android Studio WebView) builds alongside an older Webpack 4 / Babel 6 toolchain. In this fork, the native `android/` and `ios/` targets, `editions/` symlinks, and legacy build scripts have been removed and replaced with a **Vite 6 Multi-Page Application (MPA) + PWA** architecture powered purely by Web Platform APIs.
+مخزن اصلی ScratchJr برای ساخت خروجی‌های بومی iOS (Objective-C / Xcode) و Android (Java / Android Studio WebView) به همراه ابزارهای قدیمی Webpack 4 / Babel 6 طراحی شده بود. در این انشعاب، اهداف بومی `android/` و `ios/`، لینک‌های `editions/` و اسکریپت‌های قدیمی بیلد حذف شده و با معماری **Vite 6 Multi-Page Application (MPA) + PWA** مبتنی بر APIهای استاندارد وب جایگزین شده‌اند.
 
-### What It Includes Today
-- **Installable Offline-First PWA:** Generated Service Worker (`workbox` via `vite-plugin-pwa`) and Web App Manifest (`standalone`, landscape orientation, app icons in `public/icons/`).
-- **Full Visual Programming Studio:** Splash screen, project lobby (`home.html`), sample projects library (`public/samples/`), block programming editor (`editor.html`), paint editor with camera/masking support, sound recorder, and in-app help guides (`inapp/`).
-- **Complete Media & Localization Assets:** `133` sprites, `32` legacy sprites, `28` backgrounds, `8` interactive sample projects, and `22` configured languages (`23` JSON files in `public/localizations/`).
+### امکانات فعلی
+- **PWA قابل نصب و آفلاین‌محور:** تولید خودکار Service Worker (`workbox` از طریق `vite-plugin-pwa`) و Web App Manifest (حالت `standalone`، جهت افقی و آیکون‌های برنامه در `public/icons/`).
+- **محیط کامل برنامه‌نویسی دیداری:** صفحه شروع (`index.html`)، لابی پروژه‌ها (`home.html`)، کتابخانه پروژه‌های نمونه (`public/samples/`)، ویرایشگر بلوکی (`editor.html`)، ویرایشگر نقاشی با پشتیبانی از دوربین و ماسک، ضبط صدا، راهنمای درون‌برنامه‌ای (`inapp/`) و پشتیبانی کامل از زبان فارسی، چیدمان ایمن راست‌به‌چپ (RTL) و صفحه کلید اعداد فارسی (`۰–۹`).
+- **مجموعه کامل رسانه‌ها و ترجمه‌ها:** `133` شخصیت، `32` شخصیت کلاسیک، `28` پس‌زمینه، `8` پروژه نمونه تعاملی و `23` زبان پیکربندی‌شده (`24` فایل JSON در `public/localizations/`).
 
 ---
 
-## Architecture
+## معماری
 
-Instead of calling native Objective-C or Android Java bridges, the frontend talks through the existing platform abstraction layer ([`src/tablet/OS.js`](src/tablet/OS.js)), which dispatches browser sessions (`isWeb`) directly to [`src/tablet/Web.js`](src/tablet/Web.js).
+لایه رابط کاربری به‌جای فراخوانی پل‌های بومی Objective-C یا Java، از طریق لایه انتزاع پلتفرم ([`src/tablet/OS.js`](src/tablet/OS.js)) درخواست‌های محیط وب (`isWeb`) را مستقیماً به [`src/tablet/Web.js`](src/tablet/Web.js) هدایت می‌کند.
 
 ```mermaid
 flowchart LR
@@ -34,106 +40,128 @@ flowchart LR
     SW["Workbox Service Worker\n(dist/sw.js)"] --> Cache["Precache Shell +\nCacheFirst Media Assets"]
 ```
 
-### Browser Replacements for Native Bridges
-| Capability | Legacy Native Implementation | Current PWA Web Implementation |
+### جایگزین‌های مرورگر برای قابلیت‌های بومی
+| قابلیت | پیاده‌سازی بومی قدیمی | پیاده‌سازی وب PWA فعلی |
 | --- | --- | --- |
-| **Database & Files** | Native SQLite + App sandbox filesystem | **IndexedDB** (`gerdoo_pwa_db` with `projects`, `usershapes`, `userbkgs`, `files` stores) + in-browser SQL interpreter & UTF-8 safe base64 media storage |
-| **Audio Playback & SFX** | Native AVAudioPlayer / Android SoundPool | **Web Audio API** (`AudioContext`) + HTML5 Audio fallback + `OS.soundDone` callbacks |
-| **Voice Recording** | Native microphone recorder | **`MediaRecorder`** + `AudioContext` `AnalyserNode` for live volume metering |
-| **Camera Capture** | Native iOS/Android camera overlay | **WebRTC** (`navigator.mediaDevices.getUserMedia`) video overlay + masked Canvas JPEG capture |
-| **Project Export (`.sjr`)** | Native share sheet / email intents | **`JSZip`** packaging in memory + `navigator.share` (with `<a download>` fallback) |
-| **Asset Integrity & UI** | MD5 bridge, `Snap.svg`, sync XHR, `eval()` | **Web Crypto API** SHA-256 helper (`src/utils/md5.js`), **`Path2D`**, **`DOMMatrix`**, async `fetch()`, safe CSS math evaluator |
-| **Offline Caching** | Bundled inside `.apk` / `.ipa` | **Workbox** (`vite-plugin-pwa`): shell precached (`dist/sw.js`), libraries cached runtime `CacheFirst` |
+| **پایگاه داده و فایل‌ها** | SQLite بومی + فایل‌سیستم سندباکس اپ | **IndexedDB** (`gerdoo_pwa_db` با مخازن `projects`، `usershapes`، `userbkgs` و `files`) + مفسر SQL درون‌مرورگری و ذخیره رسانه Base64 سازگار با UTF-8 |
+| **پخش صدا و افکت‌ها** | AVAudioPlayer بومی / Android SoundPool | **Web Audio API** (`AudioContext`) + جایگزین HTML5 Audio + فراخوانی `OS.soundDone` |
+| **ضبط صدا** | ضبط‌کننده بومی میکروفون | **`MediaRecorder`** + `AnalyserNode` در `AudioContext` برای نمایش زنده سطح صدا |
+| **ثبت تصویر دوربین** | لایه دوربین بومی iOS/Android | **WebRTC** (`navigator.mediaDevices.getUserMedia`) + ثبت تصویر JPEG ماسک‌شده روی Canvas |
+| **خروجی گرفتن از پروژه (`.sjr`)** | صفحه اشتراک‌گذاری / ایمیل بومی | بسته‌بندی در حافظه با **`JSZip`** + `navigator.share` (و دانلود مستقیم با `<a download>` به‌عنوان جایگزین) |
+| **اصالت فایل‌ها و رابط کاربری** | پل MD5، `Snap.svg`، XHR هم‌زمان، `eval()` | کمک‌تابع SHA-256 با **Web Crypto API** (`src/utils/md5.js`)، **`Path2D`**، **`DOMMatrix`**، `fetch()` غیرهم‌زمان و ارزیاب امن ریاضی CSS |
+| **ذخیره‌سازی آفلاین** | بسته‌بندی‌شده داخل `.apk` / `.ipa` | **Workbox** (`vite-plugin-pwa`): کش اولیه هسته برنامه (`dist/sw.js`) و کش زمان اجرا برای رسانه‌ها با راهبرد `CacheFirst` |
 
 ---
 
-## Technology Stack
+## پشته فناوری
 
-| Layer | Technology / Library | Notes |
+| لایه | فناوری / کتابخانه | توضیحات |
 | --- | --- | --- |
-| **Build & Dev Server** | [Vite](https://vite.dev/) `^6.2.0` | Multi-Page App build across 9 HTML entry points (`vite.config.js`) |
-| **PWA & Offline** | [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) `^0.21.1` | Workbox `generateSW`, Web App Manifest, auto-update registration |
-| **Project Packaging** | [JSZip](https://stuk.github.io/jszip/) `^3.10.1` | `.sjr` archive generation in `src/tablet/Web.js` |
-| **Localization (i18n)** | [intl-messageformat](https://formatjs.io/docs/intl-messageformat/) `^10.7.17` | ICU message formatting for UI strings (`src/utils/Localization.js`) |
-| **Code Quality** | [ESLint](https://eslint.org/) `^9.18.0` | Flat config (`eslint.config.js`) targeting `src/**/*.js` |
-| **Platform APIs** | ES Modules, IndexedDB, Service Workers, Web Audio API, MediaRecorder, WebRTC, Web Crypto, Fetch API | Zero native runtime dependencies |
+| **بیلد و سرور توسعه** | [Vite](https://vite.dev/) `^6.2.0` | بیلد چندصفحه‌ای (MPA) برای ۹ صفحه ورودی HTML (`vite.config.js`) |
+| **PWA و آفلاین** | [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) `^0.21.1` | تولید Service Worker با Workbox، فایل Manifest و به‌روزرسانی خودکار |
+| **بسته‌بندی پروژه** | [JSZip](https://stuk.github.io/jszip/) `^3.10.1` | ساخت فایل آرشیو `.sjr` در `src/tablet/Web.js` |
+| **بومی‌سازی (i18n)** | [intl-messageformat](https://formatjs.io/docs/intl-messageformat/) `^10.7.17` | قالب‌بندی پیام‌های ICU برای متون رابط کاربری (`src/utils/Localization.js`) |
+| **کیفیت کد** | [ESLint](https://eslint.org/) `^9.18.0` | پیکربندی Flat (`eslint.config.js`) برای پوشه `src/**/*.js` |
+| **APIهای پلتفرم وب** | ES Modules، IndexedDB، Service Workers، Web Audio API، MediaRecorder، WebRTC، Web Crypto، Fetch API | بدون هیچ وابستگی بومی زمان اجرا |
 
 ---
 
-## Directory Structure
+## ساختار پوشه‌ها
 
 ```text
 .
-├── index.html                 # Start / splash page entry
-├── home.html                  # Project lobby & samples gallery
-├── editor.html                # Visual block editor, stage & paint editor
-├── gettingstarted.html        # Intro tutorial video page
-├── inapp/                     # In-app help & privacy HTML frames (about, blocks, interface, paint, privacy)
+├── index.html                 # صفحه شروع / خوش‌آمدگویی
+├── home.html                  # لابی پروژه‌ها و گالری پروژه‌های نمونه
+├── editor.html                # ویرایشگر بلوکی، صحنه و ویرایشگر نقاشی
+├── gettingstarted.html        # صفحه ویدیوی آموزش سریع
+├── inapp/                     # صفحات راهنما و حریم خصوصی درون‌برنامه‌ای (about, blocks, interface, paint, privacy)
 ├── src/
-│   ├── entry/                 # Page bootloaders & PWA SW registration (app.js, index.js, home.js, editor.js, ...)
-│   ├── lobby/                 # Home & sample project thumbnails (Lobby.js, Home.js, Samples.js)
+│   ├── entry/                 # بارگذاری صفحات و ثبت PWA Service Worker (app.js, index.js, home.js, editor.js, ...)
+│   ├── lobby/                 # صفحه خانه و پیش‌نمایش پروژه‌های نمونه (Lobby.js, Home.js, Samples.js)
 │   ├── editor/
-│   │   ├── ScratchJr.js       # Main editor coordinator
-│   │   ├── blocks/            # Block definitions & specs
-│   │   ├── engine/            # Stage, sprites, runtime interpreter, threads
-│   │   └── ui/                # Palette, script area, project save/export UI, audio UI
-│   ├── painteditor/           # Vector/canvas sprite & background paint tools, camera tool
-│   ├── geom/                  # Matrix, Vector, Rectangle math utilities
-│   ├── tablet/                # OS abstraction layer (OS.js, IO.js, MediaLib.js, Web.js, legacy stubs)
-│   └── utils/                 # Async CSS loader, DOM helpers, Localization, ScratchAudio, Events, md5
-├── public/                    # Static assets served & cached by Vite/Workbox
-│   ├── assets/                # UI icons, block graphics, backgrounds, lobby graphics
-│   ├── css/                   # Template-evaluated stylesheets loaded asynchronously
-│   ├── icons/                 # PWA icons (192x192, 512x512, maskable)
-│   ├── inapp/                 # Help frame images & styles
-│   ├── localizations/         # Translation JSON bundles
-│   ├── pnglibrary/            # Raster thumbnails for sprites & backgrounds
-│   ├── svglibrary/            # SVG vector artwork for sprites & backgrounds
-│   ├── samples/               # Pre-built sample projects (.txt) & audio/visual assets
-│   ├── sounds/                # Core UI sound effects
-│   ├── media.json             # Media library index
-│   └── settings.json          # Edition, default sprite & supported locales config
-├── doc/                       # Documentation, test plans & screenshots (doc/screenshots/home.png)
-├── vite.config.js             # Vite MPA inputs, PWA manifest & Workbox rules
-├── eslint.config.js           # ESLint v9 configuration
-└── package.json               # Dependencies & npm scripts
+│   │   ├── ScratchJr.js       # هماهنگ‌کننده اصلی ویرایشگر
+│   │   ├── blocks/            # تعریف بلوک‌ها و مشخصات آن‌ها
+│   │   ├── engine/            # صحنه، شخصیت‌ها، مفسر اجرا و رشته‌های اجرایی
+│   │   └── ui/                # پالت، فضای کدنویسی، ذخیره/اشتراک‌گذاری و رابط صدا
+│   ├── painteditor/           # ابزارهای نقاشی برداری/بومی شخصیت و پس‌زمینه و ابزار دوربین
+│   ├── geom/                  # ابزارهای ریاضی ماتریس، بردار و مستطیل
+│   ├── tablet/                # لایه انتزاع سیستم (OS.js, IO.js, MediaLib.js, Web.js)
+│   └── utils/                 # بارگذاری غیرهم‌زمان CSS، توابع کمکی DOM، Localization، صدا، رویدادها و md5
+├── public/                    # فایل‌های ایستا برای سرو و کش شدن توسط Vite/Workbox
+│   ├── assets/                # آیکون‌های رابط کاربری، گرافیک بلوک‌ها، پس‌زمینه‌ها و تصاویر لابی
+│   ├── css/                   # فایل‌های استایل با بارگذاری غیرهم‌زمان
+│   ├── icons/                 # آیکون‌های PWA (192x192, 512x512, maskable)
+│   ├── inapp/                 # تصاویر و استایل‌های صفحات راهنما
+│   ├── localizations/         # فایل‌های JSON ترجمه زبان‌ها
+│   ├── pnglibrary/            # تصاویر پیش‌نمایش شخصیت‌ها و پس‌زمینه‌ها
+│   ├── svglibrary/            # فایل‌های برداری SVG شخصیت‌ها و پس‌زمینه‌ها
+│   ├── samples/               # پروژه‌های نمونه از پیش ساخته‌شده (.txt) و فایل‌های صوتی/تصویری
+│   ├── sounds/                # افکت‌های صوتی اصلی رابط کاربری
+│   ├── media.json             # فهرست کتابخانه رسانه‌ها
+│   └── settings.json          # تنظیمات نسخه، شخصیت پیش‌فرض و زبان‌های پشتیبانی‌شده
+├── doc/                       # مستندات، طرح‌های تست و اسکرین‌شات‌ها (doc/screenshots/home.png)
+├── vite.config.js             # تنظیمات MPA، مانیفست PWA و قوانین Workbox
+├── eslint.config.js           # پیکربندی ESLint v9
+└── package.json               # وابستگی‌ها و اسکریپت‌های npm
 ```
 
 ---
 
-## Getting Started
+## شروع به کار
 
-### Prerequisites
-- **Node.js** (`^18.0.0 || ^20.0.0 || >=22.0.0`) and **npm**
+### پیش‌نیازها
+- **Node.js** (`^18.0.0 || ^20.0.0 || >=22.0.0`) و **npm**
 
-No Xcode, Android Studio, Python, `librsvg`, `ImageMagick`, or Firebase configuration is required.
+نیازی به Xcode، Android Studio، Python، `librsvg`، `ImageMagick` یا پیکربندی Firebase نیست.
 
-### Installation & Commands
+### نصب و دستورات اجرا
 
 ```bash
-# Install dependencies
+# نصب وابستگی‌ها
 npm install
 
-# Start Vite development server (HMR)
+# اجرای سرور توسعه Vite (با HMR)
 npm run dev
 
-# Build production PWA bundle into dist/ (generates sw.js & manifest.webmanifest)
+# ساخت نسخه نهایی PWA در پوشه dist/ (تولید sw.js و manifest.webmanifest)
 npm run build
 
-# Preview production PWA build locally (recommended for testing Service Worker & offline mode)
+# پیش‌نمایش محلی نسخه نهایی PWA (پیشنهادی برای تست Service Worker و حالت آفلاین)
 npm run preview
 
-# Run ESLint across src/
+# اجرای ESLint روی پوشه src/
 npm run lint
 ```
 
-> **Note on Service Worker testing:** `devOptions.enabled` is set to `false` in `vite.config.js`, so offline Service Worker behavior (`dist/sw.js`) is active in production previews (`npm run build && npm run preview`) or when served over HTTPS/`localhost`.
+> **نکته درباره تست Service Worker:** مقدار `devOptions.enabled` در `vite.config.js` برابر `false` است؛ بنابراین رفتار آفلاین Service Worker (`dist/sw.js`) در پیش‌نمایش نسخه تولید (`npm run build && npm run preview`) یا روی HTTPS و `localhost` فعال است.
 
 ---
 
-## License, Trademarks & Credits
+## لایسنس، علائم تجاری و قدردانی‌ها
 
-- **Code License:** BSD-3-Clause (see [`LICENSE`](LICENSE)) — original work Copyright (c) 2016, Massachusetts Institute of Technology.
-- **Trademarks:** Scratch, ScratchJr, the Scratch logo, Scratch Cat, Gobo, Pico, Nano, Tera, and Giga are trademarks of MIT (see [`TRADEMARK`](TRADEMARK)). Forks or derivatives distributed publicly must comply with MIT's trademark guidelines when replacing branding and characters.
-- **Original Project & Acknowledgments:** Based on [ScratchJr](https://www.scratchjr.org/), created in collaboration between [Tufts DevTech Research Group](https://sites.tufts.edu/devtech/), [Lifelong Kindergarten Group at MIT Media Lab](https://www.media.mit.edu/groups/lifelong-kindergarten/), [Playful Invention Company](https://www.playfulinvention.com/), and Two Sigma Investments.
-- **Open-Source Libraries:** [Vite](https://vite.dev/), [vite-plugin-pwa](https://vite-pwa-org.netlify.app/), [Workbox](https://developer.chrome.com/docs/workbox), [JSZip](https://stuk.github.io/jszip/), [intl-messageformat](https://formatjs.io/docs/intl-messageformat/), and [ESLint](https://eslint.org/).
+- **لایسنس کد:** AGPL-3.0 (فایل [`LICENSE`](LICENSE) را ببینید) — مبتنی بر پروژه اصلی ScratchJr با کپی‌رایت (c) 2016 مؤسسه فناوری ماساچوست (MIT، در اصل تحت BSD-3-Clause).
+- **علائم تجاری:** نام‌ها و نشان‌های Scratch، ScratchJr، لوگوی Scratch، Scratch Cat، Gobo، Pico، Nano، Tera و Giga علائم تجاری متعلق به MIT هستند (فایل [`TRADEMARK`](TRADEMARK) را ببینید). انشعاب‌ها یا نسخه‌های مشتق‌شده عمومی باید هنگام تغییر برند و شخصیت‌ها از دستورالعمل‌های علائم تجاری MIT پیروی کنند.
+- **پروژه اصلی و همکاران:** مبتنی بر [ScratchJr](https://www.scratchjr.org/)، ساخته‌شده با همکاری [Tufts DevTech Research Group](https://sites.tufts.edu/devtech/)، [Lifelong Kindergarten Group at MIT Media Lab](https://www.media.mit.edu/groups/lifelong-kindergarten/)، [Playful Invention Company](https://www.playfulinvention.com/) و Two Sigma Investments.
+- **کتابخانه‌های متن‌باز:** [Vite](https://vite.dev/)، [vite-plugin-pwa](https://vite-pwa-org.netlify.app/)، [Workbox](https://developer.chrome.com/docs/workbox)، [JSZip](https://stuk.github.io/jszip/)، [intl-messageformat](https://formatjs.io/docs/intl-messageformat/) و [ESLint](https://eslint.org/).
+
+---
+
+## حمایت مالی (Donate)
+
+اگر این پروژه برایتان مفید بوده است، می‌توانید از طریق روش‌های زیر از توسعه آن حمایت کنید:
+
+### سراسر جهان (رمزارز)
+
+| ارز | شبکه | آدرس کیف پول |
+| --- | --- | --- |
+| **BTC** | Bitcoin | `bc1qg95dtk2enfn7075n6vnczxyynwrgvn5l80em99` |
+| **ETH** | Ethereum | `0x2157069b693E498C56EFC6A25eb492fB7Fa219DC` |
+| **USDT** | TRC20 | `TCkY8xLaxsbHVhppoAbuBCvC7aJbxGBW6J` |
+| **USDT** | ERC20 | `0x2157069b693E498C56EFC6A25eb492fB7Fa219DC` |
+| **USDT** | SPL (Solana) | `8jGh6vhKTSjypPoDDbYL7XGsmXGcEaDnEh1Y9Xizt5Vv` |
+| **USDC** | ERC20 | `0x2157069b693E498C56EFC6A25eb492fB7Fa219DC` |
+| **SOL** | Solana | `8jGh6vhKTSjypPoDDbYL7XGsmXGcEaDnEh1Y9Xizt5Vv` |
+
+### فقط در دسترس در ایران (حمایت ریالی)
+
+- **کافیته (Coffeete):** [https://www.coffeete.ir/mthri](https://www.coffeete.ir/mthri) *(فقط در ایران در دسترس است)*

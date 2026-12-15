@@ -202,3 +202,21 @@
     margin: 0px;
     width: 100%;
 }
+
+html[dir="rtl"] .projectthumb {
+    direction: ltr;
+}
+
+html[dir="rtl"] .projecttitle h4,
+html[dir="rtl"] .samplethumb > p {
+    direction: rtl;
+}
+
+html[dir="rtl"] .samplethumb#sample-0 { left: auto; right:    ${css_vw(0)}; }
+html[dir="rtl"] .samplethumb#sample-1 { left: auto; right: ${css_vw(23.2)}; }
+html[dir="rtl"] .samplethumb#sample-2 { left: auto; right: ${css_vw(46.4)}; }
+html[dir="rtl"] .samplethumb#sample-3 { left: auto; right: ${css_vw(68.6)}; }
+html[dir="rtl"] .samplethumb#sample-4 { left: auto; right:    ${css_vw(0)}; }
+html[dir="rtl"] .samplethumb#sample-5 { left: auto; right: ${css_vw(23.2)}; }
+html[dir="rtl"] .samplethumb#sample-6 { left: auto; right: ${css_vw(46.4)}; }
+html[dir="rtl"] .samplethumb#sample-7 { left: auto; right: ${css_vw(68.6)}; }

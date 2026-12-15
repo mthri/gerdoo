@@ -30,6 +30,7 @@ export default class Library {
         var as = newHTML('div', 'assetname', ascontainer);
         var myname = newHTML('p', undefined, as);
         myname.setAttribute('id', 'assetname');
+        myname.dir = 'auto';
         myname.textContent = '';
         Library.layoutHeader();
     }

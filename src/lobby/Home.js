@@ -203,10 +203,10 @@ export default class Home {
             pn.push(div.childNodes[i].childNodes[1].childNodes[0].textContent);
         }
         var n = 1;
-        while (pn.indexOf(name + ' ' + n) > -1) {
+        while (pn.indexOf(name + ' ' + Localization.formatDigits(n)) > -1) {
             n++;
         }
-        return name + ' ' + n;
+        return name + ' ' + Localization.formatDigits(n);
     }
 
     static removeProjThumb () {
