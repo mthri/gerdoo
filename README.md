@@ -1,96 +1,139 @@
+# Gerdoo PWA
+
+An offline-first **Progressive Web App (PWA)** modernization of [ScratchJr](https://www.scratchjr.org/) (`gerdoo-pwa`), rewritten to run natively in modern browsers without native Android/iOS wrappers or legacy Webpack/Cordova-style build tooling.
+
+<p align="center">
+  <img src="doc/screenshots/home.png" alt="Gerdoo PWA Start Screen" width="760" />
+</p>
+
 ## Overview
-This is the official git repository hosting the source code for the
-[ScratchJr](http://scratchjr.org/) project.
 
-ScratchJr can be built both for iOS and Android.
-A pure-web version is planned to follow at some point in the future.
+The original ScratchJr repository targeted native iOS (Objective-C / Xcode) and Android (Java / Android Studio WebView) builds alongside an older Webpack 4 / Babel 6 toolchain. In this fork, the native `android/` and `ios/` targets, `editions/` symlinks, and legacy build scripts have been removed and replaced with a **Vite 6 Multi-Page Application (MPA) + PWA** architecture powered purely by Web Platform APIs.
 
-Platform | Status
--------- | -------------
-iOS      | Released in App Store
-Android  | Released in Google Play
+### What It Includes Today
+- **Installable Offline-First PWA:** Generated Service Worker (`workbox` via `vite-plugin-pwa`) and Web App Manifest (`standalone`, landscape orientation, app icons in `public/icons/`).
+- **Full Visual Programming Studio:** Splash screen, project lobby (`home.html`), sample projects library (`public/samples/`), block programming editor (`editor.html`), paint editor with camera/masking support, sound recorder, and in-app help guides (`inapp/`).
+- **Complete Media & Localization Assets:** `133` sprites, `32` legacy sprites, `28` backgrounds, `8` interactive sample projects, and `22` configured languages (`23` JSON files in `public/localizations/`).
 
-## Architecture Overview
-The diagram below illustrates the architecture of ScratchJr and
-how the iOS (functional), Android (functional) and pure HTML5 (future)
-versions share a common client.
+---
 
-![Scratch Jr. Architecture Diagram](doc/scratchjr_architecture.png)
+## Architecture
 
+Instead of calling native Objective-C or Android Java bridges, the frontend talks through the existing platform abstraction layer ([`src/tablet/OS.js`](src/tablet/OS.js)), which dispatches browser sessions (`isWeb`) directly to [`src/tablet/Web.js`](src/tablet/Web.js).
 
-## Directory Structure and Projects
-This repository has the following directory structure:
+```mermaid
+flowchart LR
+    Pages["HTML Entry Pages\n(index, home, editor,\ngettingstarted, inapp/*)"] --> App["src/entry/app.js\n(SW Registration,\nAsync CSS & Boot)"]
+    App --> UI["UI & Engine\n(lobby, editor, painteditor)"]
+    UI --> OS["src/tablet/OS.js\n(Platform Bridge)"]
+    OS --> Web["src/tablet/Web.js\n(Browser Backend)"]
+    Web --> IDB["IndexedDB\n(gerdoo_pwa_db)"]
+    Web --> Audio["Web Audio API &\nMediaRecorder"]
+    Web --> Cam["WebRTC getUserMedia\n+ Canvas"]
+    Web --> Zip["JSZip\n(.sjr Export / Share)"]
+    SW["Workbox Service Worker\n(dist/sw.js)"] --> Cache["Precache Shell +\nCacheFirst Media Assets"]
+```
 
-* <tt>src/</tt> - Shared JavaScript code for iOS and Android common client. This is where most changes should be made for features, bug fixes, UI, etc.
-* <tt>editions/</tt> - Assembly directories for each "flavor" of ScratchJr. These symlink to src for common code, and could diverge in settings and assets.
-  * <tt>free/</tt> - Free edition JavaScript, including all shared code for all releases
-* <tt>android/</tt> - Android port of Scratch Jr. (Java, Android Studio Projects)
-  * <tt>ScratchJr/</tt> - Android Studio Project for ScratchJr Android Application
-* <tt>bin/</tt> - Build scripts and other executables
-* <tt>doc/</tt> - Developer Documentation
-* <tt>ios/</tt> - Xcode project for iOS build. (Make sure to open <tt>ScratchJr.xcworkspace</tt> not <tt>ScratchJr.xcodeproj</tt>)
+### Browser Replacements for Native Bridges
+| Capability | Legacy Native Implementation | Current PWA Web Implementation |
+| --- | --- | --- |
+| **Database & Files** | Native SQLite + App sandbox filesystem | **IndexedDB** (`gerdoo_pwa_db` with `projects`, `usershapes`, `userbkgs`, `files` stores) + in-browser SQL interpreter & UTF-8 safe base64 media storage |
+| **Audio Playback & SFX** | Native AVAudioPlayer / Android SoundPool | **Web Audio API** (`AudioContext`) + HTML5 Audio fallback + `OS.soundDone` callbacks |
+| **Voice Recording** | Native microphone recorder | **`MediaRecorder`** + `AudioContext` `AnalyserNode` for live volume metering |
+| **Camera Capture** | Native iOS/Android camera overlay | **WebRTC** (`navigator.mediaDevices.getUserMedia`) video overlay + masked Canvas JPEG capture |
+| **Project Export (`.sjr`)** | Native share sheet / email intents | **`JSZip`** packaging in memory + `navigator.share` (with `<a download>` fallback) |
+| **Asset Integrity & UI** | MD5 bridge, `Snap.svg`, sync XHR, `eval()` | **Web Crypto API** SHA-256 helper (`src/utils/md5.js`), **`Path2D`**, **`DOMMatrix`**, async `fetch()`, safe CSS math evaluator |
+| **Offline Caching** | Bundled inside `.apk` / `.ipa` | **Workbox** (`vite-plugin-pwa`): shell precached (`dist/sw.js`), libraries cached runtime `CacheFirst` |
 
-## Building ScratchJr
+---
 
-### Initial setup
+## Technology Stack
 
-Regardless of whether you are doing iOS development or Android development, you should do these steps.
+| Layer | Technology / Library | Notes |
+| --- | --- | --- |
+| **Build & Dev Server** | [Vite](https://vite.dev/) `^6.2.0` | Multi-Page App build across 9 HTML entry points (`vite.config.js`) |
+| **PWA & Offline** | [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) `^0.21.1` | Workbox `generateSW`, Web App Manifest, auto-update registration |
+| **Project Packaging** | [JSZip](https://stuk.github.io/jszip/) `^3.10.1` | `.sjr` archive generation in `src/tablet/Web.js` |
+| **Localization (i18n)** | [intl-messageformat](https://formatjs.io/docs/intl-messageformat/) `^10.7.17` | ICU message formatting for UI strings (`src/utils/Localization.js`) |
+| **Code Quality** | [ESLint](https://eslint.org/) `^9.18.0` | Flat config (`eslint.config.js`) targeting `src/**/*.js` |
+| **Platform APIs** | ES Modules, IndexedDB, Service Workers, Web Audio API, MediaRecorder, WebRTC, Web Crypto, Fetch API | Zero native runtime dependencies |
 
-*These instructions assume you are building both versions on Mac OSX, with [Homebrew](http://brew.sh) installed.*
+---
 
-1. Clone or update the code for this repo
-2. Ensure you have node and npm [installed](https://www.npmjs.com/get-npm).
-3. Run <tt>sudo easy_install pysvg</tt> to install python svg libraries
-4. Run <tt>brew install librsvg</tt> to install commandline `rsvg-convert`
-5. Run <tt>brew install imagemagick</tt> to install commandline `magick`
-6. In the top level of the scratchjr repo directory, install npm dependencies for bundling the JavaScript: <tt>npm install</tt>
+## Directory Structure
 
-### Analytics
-ScratchJr uses the Firebase SDK to record analytics for the app. Scratch Team developers should look for
-the configuration files in the Scratch Devs Vault. If you're not on the Scratch Team, then you'll need to
-set up your own [app analytics](https://firebase.google.com/products/analytics) with Google Firebase. It's free. Firebase will generate the configuration files for you to download.
+```text
+.
+├── index.html                 # Start / splash page entry
+├── home.html                  # Project lobby & samples gallery
+├── editor.html                # Visual block editor, stage & paint editor
+├── gettingstarted.html        # Intro tutorial video page
+├── inapp/                     # In-app help & privacy HTML frames (about, blocks, interface, paint, privacy)
+├── src/
+│   ├── entry/                 # Page bootloaders & PWA SW registration (app.js, index.js, home.js, editor.js, ...)
+│   ├── lobby/                 # Home & sample project thumbnails (Lobby.js, Home.js, Samples.js)
+│   ├── editor/
+│   │   ├── ScratchJr.js       # Main editor coordinator
+│   │   ├── blocks/            # Block definitions & specs
+│   │   ├── engine/            # Stage, sprites, runtime interpreter, threads
+│   │   └── ui/                # Palette, script area, project save/export UI, audio UI
+│   ├── painteditor/           # Vector/canvas sprite & background paint tools, camera tool
+│   ├── geom/                  # Matrix, Vector, Rectangle math utilities
+│   ├── tablet/                # OS abstraction layer (OS.js, IO.js, MediaLib.js, Web.js, legacy stubs)
+│   └── utils/                 # Async CSS loader, DOM helpers, Localization, ScratchAudio, Events, md5
+├── public/                    # Static assets served & cached by Vite/Workbox
+│   ├── assets/                # UI icons, block graphics, backgrounds, lobby graphics
+│   ├── css/                   # Template-evaluated stylesheets loaded asynchronously
+│   ├── icons/                 # PWA icons (192x192, 512x512, maskable)
+│   ├── inapp/                 # Help frame images & styles
+│   ├── localizations/         # Translation JSON bundles
+│   ├── pnglibrary/            # Raster thumbnails for sprites & backgrounds
+│   ├── svglibrary/            # SVG vector artwork for sprites & backgrounds
+│   ├── samples/               # Pre-built sample projects (.txt) & audio/visual assets
+│   ├── sounds/                # Core UI sound effects
+│   ├── media.json             # Media library index
+│   └── settings.json          # Edition, default sprite & supported locales config
+├── doc/                       # Documentation, test plans & screenshots (doc/screenshots/home.png)
+├── vite.config.js             # Vite MPA inputs, PWA manifest & Workbox rules
+├── eslint.config.js           # ESLint v9 configuration
+└── package.json               # Dependencies & npm scripts
+```
 
-1. Place the `google-services.json` file in `editions/free/android-resources`
-2. Place the `GoogleService-Info.plist` file in `editions/free/ios-resources`
+---
 
-### iOS
+## Getting Started
 
-1. To build the iOS version, you need to have a Mac with Xcode
-2. Run <tt>brew install cocoapods</tt> to install CocoaPods
-3. Run <tt>pod install</tt> to install the Firebase Analytics dependencies
-4. Open Xcode
-5. In Xcode, open <tt>ios/ScratchJr.xcworkspace</tt>
+### Prerequisites
+- **Node.js** (`^18.0.0 || ^20.0.0 || >=22.0.0`) and **npm**
 
-### Android
+No Xcode, Android Studio, Python, `librsvg`, `ImageMagick`, or Firebase configuration is required.
 
-1. Install or update Android Studio
-2. In Android Studio, open the project <tt>android/ScratchJr</tt>
-3. Choose the appropriate flavor/build variant in Android Studio
+### Installation & Commands
 
-*Note: you can still do Android development on Ubuntu. Instead of the install commands above, run:*
+```bash
+# Install dependencies
+npm install
 
-1. <tt>sudo easy_install pysvg</tt> to install python svg libraries
-2. <tt>sudo apt-get install librsvg2-bin</tt> to install rsvg-convert
-3. <tt>sudo apt-get install imagemagick</tt> to install ImageMagick
+# Start Vite development server (HMR)
+npm run dev
 
-## Where and how to make changes
+# Build production PWA bundle into dist/ (generates sw.js & manifest.webmanifest)
+npm run build
 
-All changes should be made in a fork. Before making a pull request, ensure all changes pass our linter:
-* <tt>npm run lint</tt>
+# Preview production PWA build locally (recommended for testing Service Worker & offline mode)
+npm run preview
 
-For more information, see [CONTRIBUTING.md](https://github.com/LLK/scratchjr/blob/develop/.github/CONTRIBUTING.md).
+# Run ESLint across src/
+npm run lint
+```
 
-## Code credits
-ScratchJr would not be possible without free and open source libraries, including:
-* [Snap.svg](https://github.com/adobe-webplatform/Snap.svg/)
-* [JSZip](https://github.com/Stuk/jszip)
-* [Intl.js](https://github.com/andyearnshaw/Intl.js)
-* [Yahoo intl-messageformat](https://github.com/yahoo/intl-messageformat)
+> **Note on Service Worker testing:** `devOptions.enabled` is set to `false` in `vite.config.js`, so offline Service Worker behavior (`dist/sw.js`) is active in production previews (`npm run build && npm run preview`) or when served over HTTPS/`localhost`.
 
-## Acknowledgments
-ScratchJr is a collaborative effort between:
+---
 
-* [Tufts DevTech Research Group](http://ase.tufts.edu/devtech/)
-* [Lifelong Kindergarten group at MIT Media Lab](http://llk.media.mit.edu/)
-* [Playful Invention Company](http://www.playfulinvention.com/)
-* [Two Sigma Investments](http://twosigma.com)
+## License, Trademarks & Credits
+
+- **Code License:** BSD-3-Clause (see [`LICENSE`](LICENSE)) — original work Copyright (c) 2016, Massachusetts Institute of Technology.
+- **Trademarks:** Scratch, ScratchJr, the Scratch logo, Scratch Cat, Gobo, Pico, Nano, Tera, and Giga are trademarks of MIT (see [`TRADEMARK`](TRADEMARK)). Forks or derivatives distributed publicly must comply with MIT's trademark guidelines when replacing branding and characters.
+- **Original Project & Acknowledgments:** Based on [ScratchJr](https://www.scratchjr.org/), created in collaboration between [Tufts DevTech Research Group](https://sites.tufts.edu/devtech/), [Lifelong Kindergarten Group at MIT Media Lab](https://www.media.mit.edu/groups/lifelong-kindergarten/), [Playful Invention Company](https://www.playfulinvention.com/), and Two Sigma Investments.
+- **Open-Source Libraries:** [Vite](https://vite.dev/), [vite-plugin-pwa](https://vite-pwa-org.netlify.app/), [Workbox](https://developer.chrome.com/docs/workbox), [JSZip](https://stuk.github.io/jszip/), [intl-messageformat](https://formatjs.io/docs/intl-messageformat/), and [ESLint](https://eslint.org/).
