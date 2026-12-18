@@ -1,54 +1,54 @@
 <div align="center">
 
-**فارسی** | [English](README.en.md)
+**English** | [فارسی](README.fa.md)
 
 </div>
 
-# گردو (Gerdoo)
+# Gerdoo (گردو)
 
-یک محیط **برنامه‌نویسی دیداری (بلوکی)** ساده، شاد و تعاملی که برای آشنایی کودکان با منطق برنامه‌نویسی، داستان‌سرایی و ساخت بازی طراحی شده است. گردو به‌صورت آنلاین و مستقیم در مرورگر در دسترس است و با هر به‌روزرسانی به‌طور خودکار ساخته و منتشر می‌شود.
+A simple, playful **visual block-programming studio** designed to introduce young children to coding logic, storytelling, and game creation. Gerdoo is available directly online in your browser, with updates built and published automatically.
 
-🔗 **اجرای آنلاین:** [mthri.github.io/gerdoo](https://mthri.github.io/gerdoo/)
+🔗 **Launch Online:** [mthri.github.io/gerdoo](https://mthri.github.io/gerdoo/)
 
-> **پیشنهاد نمایش:** برای تجربه کاربری بهتر، توصیه می‌شود از **تبلت یا مانیتور (رایانه/لپ‌تاپ)** استفاده کنید؛ اگر با **موبایل** وارد می‌شوید، گوشی را در **حالت افقی (Landscape)** قرار دهید.
+> **Display Tip:** For the best experience, we recommend using a **tablet or monitor (desktop/laptop)**; if you are using a **mobile phone**, please rotate it to **landscape mode**.
 
 <p align="center">
-  <img src="doc/screenshots/home.png" alt="صفحه شروع گردو" width="720" />
+  <img src="doc/screenshots/home.png" alt="Gerdoo Start Screen" width="720" />
 </p>
 
-## گردو چیست؟
+## What Is Gerdoo?
 
-**گردو** یک زبان برنامه‌نویسی مقدماتی و تصویری است که در آن نیازی به تایپ کد یا آشنایی با زبان انگلیسی نیست. کاربران با کشیدن و کنار هم چیدن بلوک‌های رنگی شبیه پازل، به شخصیت‌ها جان می‌دهند تا حرکت کنند، بپرند، صحبت کنند، صدا پخش کنند و داستان‌ها یا بازی‌های کوتاه خودشان را بسازند.
+**Gerdoo** is an introductory visual programming environment where children don't need to type code or memorize syntax. By snapping colorful puzzle-like blocks together, they bring characters to life — making them move, jump, speak, play sounds, and star in interactive stories and simple games.
 
-از آنجا که گردو مستقیماً در وب اجرا می‌شود، نیازی به کلون کردن مخزن، بیلد گرفتن یا نصب فایل نصبی روی موبایل و تبلت ندارید. کافی است لینک برنامه را در مرورگر گوشی، تبلت یا رایانه باز کنید و در صورت تمایل با گزینه **«افزودن به صفحه اصلی» (Install App)** آن را نصب کنید تا تمام‌صفحه و حتی بدون اینترنت هم کار کند.
+Because Gerdoo runs directly on the web, there is no need to clone the repository, build anything manually, or install native packages from app stores. Just open the link on a phone, tablet, or computer — and optionally use **Install App / Add to Home Screen** to run it full-screen and offline.
 
-## به درد چه کسانی می‌خورد؟
+## Who Is It For?
 
-- **کودکان خردسال (حدود ۵ تا ۷ سال):** برای آشنایی بازی‌محور با تفکر منطقی، توالی‌سازی، حل مسئله و پرورش خلاقیت.
-- **والدین:** به‌عنوان یک محیط رایگان، امن و بدون تبلیغات برای استفاده خلاقانه کودکان از تبلت، موبایل یا کامپیوتر.
-- **معلمان، مربیان و مدارس:** برای آموزش مفاهیم پایه برنامه‌نویسی، ریاضی و داستان‌گویی در کلاس‌ها و کارگاه‌های کودک.
+- **Young Children (ages 5–7):** Taking their first playful steps in logical thinking, sequencing, problem-solving, and creative expression.
+- **Parents:** Looking for a free, safe, ad-free creative environment for purposeful screen time at home.
+- **Teachers & Schools:** Introducing foundational coding, early math, and storytelling in classrooms and kids' workshops.
 
-## چطور کار می‌کند و چه امکاناتی دارد؟
+## How It Works & Key Features
 
-- **کدنویسی با بلوک‌های تصویری:** شامل دسته‌های شروع، حرکت، ظاهر (تغییر اندازه، پنهان/ظاهر شدن و حباب گفت‌وگو)، صدا، کنترل (تکرار، سرعت و توقف) و پایان/جابه‌جایی بین صفحه‌ها.
-- **ویرایشگر نقاشی، دوربین و ضبط صدا:** امکان رنگ‌آمیزی یا کشیدن شخصیت‌ها و پس‌زمینه‌های جدید، ثبت عکس با دوربین دستگاه و ضبط صدای کاربر برای استفاده در پروژه‌ها.
-- **کتابخانه آماده و پروژه‌های نمونه:** مجموعه‌ای از شخصیت‌ها، پس‌زمینه‌ها، پروژه‌های نمونه برای یادگیری سریع و راهنمای تصویری درون‌برنامه‌ای.
-- **پشتیبانی کامل از زبان فارسی:** رابط کاربری فارسی با چیدمان راست‌به‌چپ (RTL) و صفحه‌کلید اعداد فارسی (`۰–۹`) در کنار ۲۲ زبان دیگر.
-- **ذخیره خودکار و اشتراک‌گذاری:** پروژه‌ها به‌طور خودکار در حافظه مرورگر ذخیره می‌شوند و می‌توانید از آن‌ها با فرمت `.sjr` خروجی بگیرید و به اشتراک بگذارید.
+- **Visual Block Coding:** Color-coded blocks for triggering events, motion, looks (resizing, hiding/showing, speech bubbles), sound, control (loops, speed, stopping), and multi-page scene navigation.
+- **Paint Editor, Camera & Voice Recording:** Customize or draw characters and backgrounds, capture photos with your device camera, and record your own voice or sound effects.
+- **Built-in Media & Sample Projects:** Includes a ready-to-use library of characters and backgrounds, interactive sample projects to learn from, and visual in-app help guides.
+- **Multilingual & Full Persian Support:** Supports 23 languages, including full Persian (`fa`) localization, RTL layout, and Persian keypad numerals (`۰–۹`).
+- **Auto-Save & Project Sharing:** Projects save automatically in browser storage and can be exported or shared as `.sjr` files.
 
 ---
 
-## حمایت مالی (Donate)
+## Support / Donate
 
-اگر این پروژه برایتان مفید بوده است، می‌توانید از توسعه آن حمایت کنید:
+If you find this project useful, you can support its ongoing development:
 
-- **فقط در ایران (حمایت ریالی):** [کافیته (Coffeete)](https://www.coffeete.ir/mthri)
-- **سراسر جهان (رمزارز):**
+- **Worldwide (Cryptocurrency):**
   - **BTC (Bitcoin):** `bc1qg95dtk2enfn7075n6vnczxyynwrgvn5l80em99`
   - **ETH / USDT / USDC (ERC20):** `0x2157069b693E498C56EFC6A25eb492fB7Fa219DC`
   - **USDT (TRC20):** `TCkY8xLaxsbHVhppoAbuBCvC7aJbxGBW6J`
-  - **SOL / USDT (Solana SPL):** `8jGh6vhKTSjypPoDDbYL7XGsmXGcEaDnEh1Y9Xizt5Vv`
+  - **SOL / USDT (SPL - Solana):** `8jGh6vhKTSjypPoDDbYL7XGsmXGcEaDnEh1Y9Xizt5Vv`
+- **Iran Only (Rial):** [Coffeete](https://www.coffeete.ir/mthri)
 
 ---
 
-> **درباره این پروژه:** گردو یک فورک از [ScratchJr](https://www.scratchjr.org/) است که به‌طور کامل ریفکتور و بازنویسی شده تا به‌جای محدود شدن به نسخه‌های بومی موبایل، به‌صورت یک **PWA (Progressive Web App)** سبک در همه دستگاه‌ها و مرورگرها در دسترس باشد. کد پروژه تحت لایسنس [AGPL-3.0](LICENSE) منتشر شده است (برای راهنمای علائم تجاری ScratchJr فایل [`TRADEMARK`](TRADEMARK) را ببینید).
+> **About This Fork:** Gerdoo is a fork of [ScratchJr](https://www.scratchjr.org/) that has been completely refactored into a lightweight **PWA (Progressive Web App)** so it is accessible everywhere across browsers, phones, tablets, and desktops without relying on native mobile builds. Released under the [AGPL-3.0](LICENSE) license (see [`TRADEMARK`](TRADEMARK) for MIT ScratchJr trademark guidelines).
