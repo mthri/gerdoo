@@ -51,7 +51,7 @@ export default class Localization {
             return;
         }
         const rtl = Localization.isRTL();
-        document.documentElement.lang = currentLocale || (window.Settings && window.Settings.defaultLocale) || 'en';
+        document.documentElement.lang = currentLocale || (window.Settings && window.Settings.defaultLocale) || 'fa';
         document.documentElement.classList.toggle('rtl', rtl);
         // The studio editor relies on physical left-to-right coordinates for blocks, stage, and drag/drop;
         // RTL typography is applied selectively to its modals, text inputs, and tooltips via html.rtl.
@@ -98,8 +98,8 @@ export default class Localization {
         var localizationCookie = Cookie.get('localization');
 
         if (localizationCookie === null) {
-            // Prefer the configured default locale over navigator.language so new users start in English.
-            currentLocale = (window.Settings && window.Settings.defaultLocale) || 'en';
+            // Prefer the configured default locale over navigator.language so new users start in Persian.
+            currentLocale = (window.Settings && window.Settings.defaultLocale) || 'fa';
         } else {
             currentLocale = localizationCookie;
         }

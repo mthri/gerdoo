@@ -17,8 +17,8 @@
     "categoryStopColor": "#D62222",
     "paletteBlockShadowOpacity": 0.8,
     "autoSaveInterval": 30000,
-    "defaultLocale": "en",
-    "defaultLocaleShort": "en",
+    "defaultLocale": "fa",
+    "defaultLocaleShort": "fa",
     "supportedLocales": {
         "Català": "ca",
         "Cymraeg": "cy",
