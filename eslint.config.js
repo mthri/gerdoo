@@ -35,7 +35,10 @@ export default [
                 btoa: 'readonly',
                 atob: 'readonly',
                 devicePixelRatio: 'readonly',
-                AndroidInterface: 'readonly'
+                AndroidInterface: 'readonly',
+                caches: 'readonly',
+                URLSearchParams: 'readonly',
+                __APP_VERSION__: 'readonly'
             }
         },
         rules: {

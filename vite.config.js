@@ -4,22 +4,28 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 const rawBase = process.env.VITE_BASE_URL || '/';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const buildVersion = new Date().toISOString();
+
+const emitVersionPlugin = {
+    name: 'emit-version-json',
+    generateBundle () {
+        this.emitFile({
+            type: 'asset',
+            fileName: 'version.json',
+            source: JSON.stringify({version: buildVersion})
+        });
+    }
+};
 
 export default defineConfig({
     base,
+    define: {
+        __APP_VERSION__: JSON.stringify(buildVersion)
+    },
     plugins: [
+        emitVersionPlugin,
         VitePWA({
-            registerType: 'autoUpdate',
-            includeAssets: [
-                'favicon.ico',
-                'icons/favicon-32.png',
-                'icons/icon-192.png',
-                'icons/icon-512.png',
-                'icons/icon-maskable-512.png',
-                'media.json',
-                'settings.json',
-                'pop.mp3'
-            ],
+            registerType: 'prompt',
             manifest: {
                 name: 'Gerdoo',
                 short_name: 'Gerdoo',
@@ -50,13 +56,18 @@ export default defineConfig({
                 ]
             },
             workbox: {
+                cleanupOutdatedCaches: true,
                 navigateFallback: null,
                 ignoreURLParametersMatching: [/.*/],
+                globIgnores: ['version.json'],
                 globPatterns: [
                     '*.html',
                     'inapp/*.html',
                     'inapp/style/*.css',
+                    'inapp/images/*',
                     'assets/*.js',
+                    'assets/**/*.svg',
+                    'assets/**/*.png',
                     'assets/fonts/*.woff2',
                     'assets/fonts/*.ttf',
                     'css/*.css',
@@ -71,8 +82,12 @@ export default defineConfig({
                 maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
                 runtimeCaching: [
                     {
+                        urlPattern: /\/version\.json(\?.*)?$/i,
+                        handler: 'NetworkOnly'
+                    },
+                    {
                         urlPattern: /\/(svglibrary|pnglibrary|samples|assets|inapp\/images)\/.*/i,
-                        handler: 'CacheFirst',
+                        handler: 'StaleWhileRevalidate',
                         options: {
                             cacheName: 'app-media-assets',
                             expiration: {

@@ -1,4 +1,5 @@
-import {registerSW} from 'virtual:pwa-register';
+import {initAppUpdater} from '../utils/appUpdater';
+import ScratchJr from '../editor/ScratchJr';
 import Localization from '../utils/Localization';
 import InitialOptions from '../utils/InitialOptions';
 import OS from '../tablet/OS';
@@ -24,10 +25,26 @@ function loadSettings (settingsRoot, whenDone) {
     });
 }
 
-// Register PWA Service Worker
-if ('serviceWorker' in navigator) {
-    registerSW({immediate: true});
+// Initialize PWA Service Worker and clean update modal
+function saveBeforeUpdate () {
+    if (window.scratchJrPage !== 'editor') {
+        return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+        const timer = setTimeout(resolve, 4000);
+        try {
+            ScratchJr.saveProject(null, () => {
+                clearTimeout(timer);
+                resolve();
+            });
+        } catch {
+            clearTimeout(timer);
+            resolve();
+        }
+    });
 }
+
+initAppUpdater({beforeUpdate: saveBeforeUpdate});
 
 // App-wide entry-point
 const startApp = () => {

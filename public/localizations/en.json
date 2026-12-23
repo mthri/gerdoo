@@ -480,5 +480,14 @@
     "USAGE_SCHOOL": "School",
     "USAGE_HOME": "Home",
     "USAGE_OTHER": "Other",
-    "USAGE_NONE": "Prefer Not to Say"
+    "USAGE_NONE": "Prefer Not to Say",
+    "UPDATE_MODAL_TITLE": "New Version Available",
+    "UPDATE_MODAL_MESSAGE": "Do you want to update now? All cached files will be cleared and the new version will be freshly saved for offline use. Your projects will remain safe.",
+    "UPDATE_MODAL_CONFIRM": "Yes, update",
+    "UPDATE_MODAL_LATER": "Later",
+    "UPDATE_MODAL_SAVING": "Saving current project...",
+    "UPDATE_MODAL_CLEARING": "Clearing old cache...",
+    "UPDATE_MODAL_DOWNLOADING": "Downloading the new version for offline use...",
+    "UPDATE_MODAL_ERROR": "Update failed. Please check your internet connection and try again.",
+    "UPDATE_MODAL_RETRY": "Try again"
 }
