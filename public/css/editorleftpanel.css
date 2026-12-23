@@ -4,17 +4,27 @@
     position: absolute;
     margin: 0px;
     padding: 0px;
-    top: ${css_vh(0.13)};
-    left: ${css_vh(1.69)};
-    background:  url('../assets/ui/fliplogo.svg');
-    background-size: 100.5%; /* webview pixelates the image unless we do this */
-    width: ${css_vh(29.95)};
-    height: ${css_vh(8.20)};
+    top: calc(var(--ui-scale, 1) * 8px);
+    left: calc(var(--ui-scale, 1) * 14px);
+    background: rgba(255, 255, 255, 0.92) url('../assets/ui/fliplogo.svg') center / 92% no-repeat;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    width: calc(var(--ui-scale, 1) * 226px);
+    height: calc(var(--ui-scale, 1) * 56px);
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.flipme:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
 }
 
 .flipme:active {
-    background:  url('../assets/ui/fliplogoPressed.svg');
-    background-size: 100.5%;  /* webview pixelates the image unless we do this */
+    transform: scale(0.97);
+    background-image: url('../assets/ui/fliplogoPressed.svg');
 }
 
 .scrollbar {
@@ -23,200 +33,257 @@
     margin: 0px;
     padding: 0px;
     top: 0px;
-    left: ${css_vh(32.29)};
-    width: ${css_vh(1.04)};
-    height: ${css_vh(40.63)};
-    background: rgba(255,255,255,0.5);
+    left: calc(var(--ui-scale, 1) * 248px);
+    width: calc(var(--ui-scale, 1) * 6px);
+    height: calc(var(--ui-scale, 1) * 312px);
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-pill);
 }
 
 .scrollbar .sbthumb {
     position: absolute;
     margin: 0px;
     padding: 0px;
-    width: ${css_vh(1.04)};
+    width: calc(var(--ui-scale, 1) * 6px);
     height: 0px;
-    background: #C9C9C9;
+    background: rgba(100, 116, 139, 0.5);
+    border-radius: var(--radius-pill);
 }
 
-.scrollbar.off { display: none;}
-
-.scrollbar.on {display: inline-block;}
+.scrollbar.off { display: none; }
+.scrollbar.on { display: inline-block; }
 
 #library {
     position: absolute;
     display: inline-block;
     margin: 0px;
     padding: 0px;
-    top: ${css_vh(9.38)};
-    width: ${css_vh(33.85)};
+    top: calc(var(--ui-scale, 1) * 74px);
+    width: calc(var(--ui-scale, 1) * 260px);
     overflow-x: hidden;
 }
 
 #library .spritethumbs {
     position: relative;
     margin: 0px;
-    padding: 0px;
+    padding: 2px 0;
     display: block;
     overflow-y: scroll;
     overflow-x: hidden;
-    width: ${css_vh(33.85)};
-    max-height: ${css_vh(40.63)};
+    width: calc(var(--ui-scale, 1) * 260px);
+    max-height: calc(var(--ui-scale, 1) * 312px);
 }
 
 .spritethumbs::-webkit-scrollbar {
     width: 0 !important;
 }
 
-#library .spritethumbs .spritecc{
+#library .spritethumbs .spritecc {
     position: relative;
-    margin: 0px ${css_vh(2.34)} 0px;
+    margin: 0px calc(var(--ui-scale, 1) * 14px) 0px;
     padding: 0px;
-    width:  ${css_vh(29.95)};
+    width: calc(var(--ui-scale, 1) * 232px);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-scale, 1) * 6px);
 }
 
 #library .addsprite {
     position: relative;
-    display: inline-block;
-    background:  url('../assets/ui/newsprite2.png') no-repeat left top;
-    background-size: 100%;
-    width:  ${css_vh(23.18)};
-    height: ${css_vh(10.29)};
-    margin: 0px ${css_vh(2.34)} 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 156, 219, 0.08);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-lg);
+    width: calc(var(--ui-scale, 1) * 184px);
+    height: calc(var(--ui-scale, 1) * 64px);
+    margin: calc(var(--ui-scale, 1) * 6px) calc(var(--ui-scale, 1) * 14px) 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
+#library .addsprite:hover {
+    background: rgba(45, 156, 219, 0.16);
+    border-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+#library .addsprite:active {
+    transform: scale(0.97);
+}
+
+.newsprite-plus {
+    width: calc(var(--ui-scale, 1) * 36px);
+    height: calc(var(--ui-scale, 1) * 36px);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-size: calc(var(--ui-scale, 1) * 24px);
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(45, 156, 219, 0.35);
+    pointer-events: none;
+}
 
 /* sprites thumbnails */
 .spritethumb {
-    background: none;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
     position: relative;
-    display: inline-block;
-    word-spacing: -1;
-    width: ${css_vh(29.95)};
-    height: ${css_vh(10.16)};
+    display: block;
+    width: calc(var(--ui-scale, 1) * 184px);
+    height: calc(var(--ui-scale, 1) * 74px);
     margin: 0px;
-    margin-bottom: ${css_vh(-0.39)};
     padding: 0px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: width var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
-.spritethumb .thumbcanvas{
+.spritethumb:hover {
+    border-color: var(--color-primary);
+}
+
+.spritethumb .thumbcanvas {
     position: absolute;
-    margin: ${css_vh(0.65)} ${css_vh(0.65)} 0px;
+    margin: calc(var(--ui-scale, 1) * 4px) calc(var(--ui-scale, 1) * 5px) 0px;
     padding: 0px;
+    width: calc(var(--ui-scale, 1) * 64px) !important;
+    height: calc(var(--ui-scale, 1) * 64px) !important;
 }
 
 .spritethumb.off {
-    background: url('../assets/ui/viewOff.png') no-repeat left top;
-    background-size: ${css_vh(23.18)};
+    background: rgba(255, 255, 255, 0.84);
+    border-color: var(--color-border);
+    width: calc(var(--ui-scale, 1) * 184px);
 }
 
 .spritethumb.off.target {
-    background: url('../assets/ui/viewOffTarget.png') no-repeat left top;
-    background-size: ${css_vh(23.18)};
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
 }
 
 .spritethumb.on.target {
-    background: url('../assets/ui/viewOnTarget.png') no-repeat left top;
-    background-size: 100%;
-    width: ${css_vh(29.95)};
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    width: calc(var(--ui-scale, 1) * 230px);
+    box-shadow: var(--shadow-focus);
 }
 
 .spritethumb.on {
-    background: url('../assets/ui/viewOn.png') no-repeat left top;
-    background-size: 100%;
-    width: ${css_vh(29.95)};
+    background: #FFFFFF;
+    border-color: var(--color-accent);
+    box-shadow: 0 6px 18px rgba(249, 167, 55, 0.24);
+    width: calc(var(--ui-scale, 1) * 230px);
 }
 
 .spritethumb.noneditable {
-    background: url('../assets/ui/viewOffTarget.png') no-repeat left top;
-    background-size: 100% 100%;
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--color-border-strong);
 }
 
-.spritethumb.on .deletespritethumb {
-    position: absolute;
-    margin: 0px 0px 0px;
-    left: 0px;
-    width: ${css_vh(5.86)};
-    height: ${css_vh(5.73)};
-    background: url('../assets/ui/closeit.svg');
-    background-size: 100.5%; /* webview pixelates the image unless we do this */
-    z-index: 5;
-    -webkit-user-select: none;
-}
-
+.spritethumb.on .deletespritethumb,
 .spritethumb.off .deletespritethumb {
     position: absolute;
-    margin: 0px 0px 0px;
-    left: 0px;
-    width: ${css_vh(5.86)};
-    height: ${css_vh(5.73)};
-    background: url('../assets/ui/closeit.svg');
-    background-size: 100.5%; /* webview pixelates the image unless we do this */
+    margin: 0px;
+    left: calc(var(--ui-scale, 1) * -6px);
+    top: calc(var(--ui-scale, 1) * -6px);
+    width: calc(var(--ui-scale, 1) * 32px);
+    height: calc(var(--ui-scale, 1) * 32px);
+    background: var(--color-danger) url('../assets/ui/closeit.svg') center / 100% no-repeat;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
     z-index: 5;
-    -webkit-user-select: none;
+    user-select: none;
 }
 
-.spritethumb .icon{
+.spritethumb .icon {
     position: absolute;
-    top: ${css_vh(0.65)};
-    left: ${css_vh(1.04)};
-    width: ${css_vh(8.33)};
-    height: ${css_vh(8.33)};
-    margin: ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
+    top: calc(var(--ui-scale, 1) * 4.99px);
+    left: calc(var(--ui-scale, 1) * 7.99px);
+    width: calc(var(--ui-scale, 1) * 63.97px);
+    height: calc(var(--ui-scale, 1) * 63.97px);
+    margin: 0px;
+    padding: 0px;
     overflow: hidden;
 }
 
-.spritethumb .sname{
+.spritethumb .sname {
     position: absolute;
     text-align: center;
-    top: ${css_vh(3.52)};
-    left: ${css_vh(9.89)};
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 74px);
     margin: 0px;
-    padding: 0px;
-    line-height: ${css_vh(2.60)};
+    padding: calc(var(--ui-scale, 1) * 2px) calc(var(--ui-scale, 1) * 6px);
+    line-height: calc(var(--ui-scale, 1) * 20px);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
-    font-weight: bold;
-    font-size:  ${css_vh(1.69)};
-    width: ${css_vh(11.97)};
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: calc(var(--ui-scale, 1) * 13px);
+    width: calc(var(--ui-scale, 1) * 90px);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
     cursor: default;
-    color: #999999;
+    color: var(--color-text-secondary);
+    box-sizing: border-box;
 }
 
-.spritethumb.off .sname{
-    color: #999999;
-    top: ${css_vh(3.52)};
-    left: ${css_vh(9.89)};
-    width: ${css_vh(11.97)};
+.spritethumb.off .sname {
+    color: var(--color-text-secondary);
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 74px);
+    width: calc(var(--ui-scale, 1) * 94px);
 }
 
-.spritethumb.on .sname{
-    color: #F9A737;
-    top: ${css_vh(3.91)};
-    left: ${css_vh(9.24)};
-    width: ${css_vh(11.97)};
+.spritethumb.on .sname {
+    color: var(--color-accent-dark);
+    background: var(--color-accent-soft);
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 72px);
+    width: calc(var(--ui-scale, 1) * 92px);
 }
-.spritethumb.noneditable .sname{
-    color: #999;
-    top: ${css_vh(3.91)};
-    left: ${css_vh(9.24)};
-    width: ${css_vh(11.97)};
+
+.spritethumb.noneditable .sname {
+    color: var(--color-text-muted);
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 72px);
+    width: calc(var(--ui-scale, 1) * 92px);
 }
 
 .spritethumb .brush {
     position: absolute;
-    background:  url('../assets/paint/paintbrush.svg');
-    background-size: ${css_vh(7.03)} ${css_vh(7.03)};
-    width: ${css_vh(7.03)};
-    height: ${css_vh(7.03)};
-    top: ${css_vh(1.30)};
-    left: ${css_vh(21.75)};
+    background: var(--color-surface) url('../assets/paint/paintbrush.svg') center / 100% no-repeat;
+    width: calc(var(--ui-scale, 1) * 48px);
+    height: calc(var(--ui-scale, 1) * 48px);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-xs);
+    top: calc(var(--ui-scale, 1) * 11px);
+    left: calc(var(--ui-scale, 1) * 170px);
     margin: 0px;
     padding: 0px;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.spritethumb .brush:active { background:  url('../assets/paint/paintbrushPressed.svg'); background-size: 100%; }
-.spritethumb.off .brush{ display: none;}
-.spritethumb.noneditable .brush{ display: none;}
+.spritethumb .brush:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-sm);
+}
+
+.spritethumb .brush:active {
+    background-image: url('../assets/paint/paintbrushPressed.svg');
+    transform: scale(0.95);
+}
+
+.spritethumb.off .brush { display: none; }
+.spritethumb.noneditable .brush { display: none; }

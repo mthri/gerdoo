@@ -162,15 +162,9 @@ export default class Lobby {
         gn('subtitle').textContent = Localization.localize('SAMPLE_PROJECTS');
         gn('footer').className = 'footer off';
         gn('wrapc').scrollTop = 0;
-        gn('wrapc').className = 'contentwrap noscroll';
+        gn('wrapc').className = 'contentwrap scroll';
         var div = newHTML('div', 'htmlcontents help', p);
         div.setAttribute('id', 'htmlcontents');
-        document.ontouchmove = function (e) {
-            e.preventDefault();
-        };
-        document.onmousemove = function (e) {
-            e.preventDefault();
-        };
         Samples.init();
     }
 

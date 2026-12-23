@@ -9,7 +9,7 @@ import Scroll from './Scroll';
 import Menu from '../blocks/Menu';
 import ScratchAudio from '../../utils/ScratchAudio';
 import {gn, localx, localy, newHTML, isTablet,
-    globalx, globaly, setCanvasSize, getDocumentHeight, frame} from '../../utils/lib';
+    globalx, globaly} from '../../utils/lib';
 
 let scroll = undefined;
 let watermark;
@@ -27,10 +27,23 @@ export default class ScriptsPane {
         var div = newHTML('div', 'scripts', parent);
         div.setAttribute('id', 'scripts');
         watermark = newHTML('div', 'watermark', div);
-        var h = Math.max(getDocumentHeight(), frame.offsetHeight);
-        setCanvasSize(div, div.offsetWidth, h - div.offsetTop);
-        scroll = new Scroll(div, 'scriptscontainer', div.offsetWidth,
-            h - div.offsetTop, ScratchJr.getActiveScript, ScratchJr.getBlocks);
+        var w = Math.max(1, div.clientWidth);
+        var h = Math.max(1, div.clientHeight);
+        scroll = new Scroll(div, 'scriptscontainer', w, h, ScratchJr.getActiveScript, ScratchJr.getBlocks);
+    }
+
+    static resize () {
+        var div = gn('scripts');
+        if (!div || !scroll) {
+            return;
+        }
+        var w = Math.max(1, div.clientWidth);
+        var h = Math.max(1, div.clientHeight);
+        if (ScratchJr.stage && ScratchJr.stage.currentPage && ScratchJr.getActiveScript()) {
+            scroll.resize(w, h);
+        } else {
+            scroll.repositionArrows(h);
+        }
     }
 
     static setActiveScript (sprname) {

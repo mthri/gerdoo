@@ -22,7 +22,7 @@ import Localization from '../../utils/Localization';
 import ScratchAudio from '../../utils/ScratchAudio';
 import {frame, gn, CSSTransition, localx, newHTML, scaleMultiplier, fullscreenScaleMultiplier,
     getIdFor, isTablet, newDiv, newTextInput, isAndroid, isWeb, getDocumentWidth, getDocumentHeight,
-    setProps, globalx} from '../../utils/lib';
+    setProps, onViewportResize} from '../../utils/lib';
 
 let projectNameTextInput = null;
 let info = null;
@@ -38,6 +38,7 @@ export default class UI {
     }
 
     static layout () {
+        frame.classList.add('editor-frame');
         UI.topSection();
         UI.middleSection();
         UI.BottomSection();
@@ -45,35 +46,30 @@ export default class UI {
         UI.createFormForText(frame);
         ScratchJr.setupKeypad();
         ScratchJr.setupEditableField();
-        UI.aspectRatioAdjustment();
+        onViewportResize(UI.handleResize);
     }
 
-    // Helps debug on Android 4.2 by enabling the user to type in a
-    // JavaScript expression and evaluate the output and render to console.log.
-    /*static addDebugControl () {
-        var div = newHTML('div', 'debug', document.body);
-        setProps(div.style, {
-            position: 'absolute',
-            left: '0px',
-            top: '0px',
-            width: '64px',
-            height: '64px',
-            background: 'red',
-            zIndex: 30000
-        });
-        div.ontouchstart = function (e) {
-            console.log(eval(prompt('Enter Debug JavaScript')));
-        };
-    }*/
-
-    /** Tweak some elements depending on aspect ratio */
-    static aspectRatioAdjustment () {
-        var aspect = getDocumentWidth() / getDocumentHeight();
-        if (aspect > 1.45) {
-            // Nudge sprite list right a bit and the pages list left a bit
-            gn('library').style.left = '3vw';
-            gn('pages').style.right = '1vw';
+    static handleResize () {
+        if (ScratchJr.stage) {
+            if (ScratchJr.inFullscreen) {
+                UI.updateFullscreenStage();
+            } else {
+                ScratchJr.stage.setStageScaleAndPosition(scaleMultiplier, 46, 74);
+                Grid.handleResize();
+            }
         }
+        ScriptsPane.resize();
+        Palette.handleResize();
+        if (gn('libframe')) {
+            gn('libframe').style.minHeight = Math.max(getDocumentHeight(), frame.offsetHeight) + 'px';
+        }
+        if (gn('paintframe') && gn('paintframe').classList.contains('appear')) {
+            Paint.handleResize();
+        }
+    }
+
+    /** Tweak some elements depending on aspect ratio (handled cleanly by flexbox now) */
+    static aspectRatioAdjustment () {
     }
 
     static topSection () {
@@ -114,16 +110,17 @@ export default class UI {
         info.setAttribute('id', 'projectinfo');
         var infobox = newHTML('div', 'infobox fade', frame);
         infobox.setAttribute('id', 'infobox');
-        okclicky = newHTML('div', 'paintdone', infobox);
-        newHTML('div', 'infoboxlogo', infobox);
-        var nameField = UI.addEditableName(infobox);
-        var staticinfo = newHTML('div', 'fixedinfo', infobox);
+        var card = newHTML('div', 'infobox-card', infobox);
+        okclicky = newHTML('div', 'paintdone', card);
+        newHTML('div', 'infoboxlogo', card);
+        var nameField = UI.addEditableName(card);
+        var staticinfo = newHTML('div', 'fixedinfo', card);
         var author = newHTML('div', 'infolabel', staticinfo);
         author.setAttribute('id', 'deviceName');
 
         if (window.Settings.shareEnabled) {
             // For Parents button
-            var parentsSection = newHTML('div', 'infoboxParentsSection', infobox);
+            var parentsSection = newHTML('div', 'infoboxParentsSection', card);
             parentsSection.setAttribute('id', 'parentsection');
 
             var parentsButton = newHTML('div', 'infoboxParentsButton', parentsSection);
@@ -131,7 +128,7 @@ export default class UI {
             parentsButton.textContent = Localization.localize('FOR_PARENTS');
 
             // Sharing
-            var shareButtons = newHTML('div', 'infoboxShareButtons', infobox);
+            var shareButtons = newHTML('div', 'infoboxShareButtons', card);
             shareButtons.setAttribute('id', 'sharebuttons');
 
             var shareEmail = newHTML('div', 'infoboxShareButton', shareButtons);
@@ -141,17 +138,10 @@ export default class UI {
                 UI.infoDoShare(e, nameField, shareLoadingGif, EMAILSHARE);
             };
 
-            if (isAndroid || isWeb) {
-                shareEmail.style.margin = 'auto';
-            } else {
-                shareEmail.style.float = 'left';
-            }
-
             if (!isAndroid && !isWeb) {
                 var shareAirdrop = newHTML('div', 'infoboxShareButton', shareButtons);
                 shareAirdrop.id = 'infoboxShareButtonAirdrop';
                 shareAirdrop.textContent = Localization.localize('SHARING_BY_AIRDROP');
-                shareAirdrop.style.float = 'right';
                 shareAirdrop.onclick = function (e) {
                     UI.infoDoShare(e, nameField, shareLoadingGif, AIRDROPSHARE);
                 };
@@ -180,16 +170,18 @@ export default class UI {
     static parentalGate (evt, callback) {
         ScratchAudio.sndFX('tap.wav');
         var pgFrame = newHTML('div', 'parentalgate', gn('frame'));
+        var pgCard = newHTML('div', 'parentalgate-card', pgFrame);
 
-        var pgCloseButton = newHTML('div', 'paintdone', pgFrame);
+        var pgCloseButton = newHTML('div', 'paintdone', pgCard);
         pgCloseButton.onclick = function () {
             parentalGateClose(false);
         };
 
-        var pgProblem = newHTML('div', 'parentalgateproblem', pgFrame);
-        var pgChoiceA = newHTML('div', 'parentalgatechoice', pgFrame);
-        var pgChoiceB = newHTML('div', 'parentalgatechoice', pgFrame);
-        var pgChoiceC = newHTML('div', 'parentalgatechoice', pgFrame);
+        var pgProblem = newHTML('div', 'parentalgateproblem', pgCard);
+        var pgChoices = newHTML('div', 'parentalgatechoices', pgCard);
+        var pgChoiceA = newHTML('div', 'parentalgatechoice', pgChoices);
+        var pgChoiceB = newHTML('div', 'parentalgatechoice', pgChoices);
+        var pgChoiceC = newHTML('div', 'parentalgatechoice', pgChoices);
 
         var problems = [
             // Problem, Choice A, Choice B, Choice C, Correct choice #
@@ -224,7 +216,7 @@ export default class UI {
         };
 
 
-        var pgExplain = newHTML('div', 'parentalgateexplain', pgFrame);
+        var pgExplain = newHTML('div', 'parentalgateexplain', pgCard);
         pgExplain.textContent = Localization.localize('PARENTAL_GATE_EXPLANATION');
 
         function parentalGateClose (success) {
@@ -237,7 +229,9 @@ export default class UI {
     }
 
     static showSharing (evt, shareButtons, parentsSection) {
+        shareButtons.style.display = 'flex';
         shareButtons.style.visibility = 'visible';
+        parentsSection.style.display = 'none';
         parentsSection.style.visibility = 'hidden';
     }
 
@@ -468,7 +462,9 @@ export default class UI {
             ScratchAudio.sndFX('exittap.wav');
             gn('infobox').className = 'infobox fade';
         }
+        gn('sharebuttons').style.display = 'none';
         gn('sharebuttons').style.visibility = 'hidden';
+        gn('parentsection').style.display = 'flex';
         gn('parentsection').style.visibility = 'visible';
         infoBoxOpen = false;
     }
@@ -496,6 +492,8 @@ export default class UI {
         // new sprite
         if (ScratchJr.isEditable()) {
             var ns = newHTML('div', 'addsprite', sprites);
+            var plus = newHTML('span', 'newsprite-plus', ns);
+            plus.textContent = '+';
             ns.onclick = UI.addSprite;
         }
     }
@@ -826,14 +824,21 @@ export default class UI {
     }
 
     static enterFullScreen () {
-        var w = Math.min(getDocumentWidth(), frame.offsetWidth);
-        var h = Math.max(getDocumentHeight(), frame.offsetHeight);
         frame.appendChild(gn('stage'));
         var list = ['go', 'full'];
         for (var i = 0; i < list.length; i++) {
             gn(list[i]).className = gn(list[i]).className + ' presentationmode';
             frame.appendChild(gn(list[i]));
         }
+        UI.updateFullscreenStage();
+        document.body.parentNode.style.background = 'black';
+        gn('stage').setAttribute('class', 'stage fullscreen');
+        UI.nextpage.setAttribute('class', 'nextpage on');
+    }
+
+    static updateFullscreenStage () {
+        var w = Math.min(getDocumentWidth(), frame.offsetWidth);
+        var h = Math.max(getDocumentHeight(), frame.offsetHeight);
         var scale = Math.min(
             (w - (fullscreenScaleMultiplier * scaleMultiplier)) / gn('stage').owner.width,
             h / gn('stage').owner.height
@@ -845,9 +850,6 @@ export default class UI {
 
         gn('stage').owner.currentZoom = Math.floor(scale * 100) / 100;
         gn('stage').style.webkitTextSizeAdjust = Math.floor(gn('stage').owner.currentZoom * 100) + '%';
-        document.body.parentNode.style.background = 'black';
-        gn('stage').setAttribute('class', 'stage fullscreen');
-        UI.nextpage.setAttribute('class', 'nextpage on');
     }
 
     static quitFullScreen () {
@@ -904,10 +906,6 @@ export default class UI {
         }
         e.preventDefault();
         e.stopPropagation();
-        var pt = Events.getTargetPoint(e);
-        if (pt.x > (globalx(e.target) + 167)) {
-            return;
-        }
         ScratchAudio.sndFX('tap.wav');
         ScratchJr.stopStrips();
         ScratchJr.unfocus(e);

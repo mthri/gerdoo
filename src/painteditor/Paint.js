@@ -140,10 +140,10 @@ export default class Paint {
     //Opening and Layout
     ///////////////////////////////////////////
 
-    static init (w, h) {
+    static init () {
         paintFrame = document.getElementById('paintframe');
-        paintFrame.style.width = w + 'px';
-        paintFrame.style.height = h + 'px';
+        paintFrame.style.width = '100%';
+        paintFrame.style.height = '100%';
         BlockSpecs.loadCount++;
         IO.requestFromServer('assets/paint/splash.svg', Paint.setSplash);
         BlockSpecs.loadCount++;
@@ -378,7 +378,7 @@ export default class Paint {
         OS.analyticsEvent('paint_editor', 'paint_editor_close');
         saving = true;
         paintFrame.className = 'paintframe disappear';
-        frame.style.display = 'block';
+        frame.style.display = '';
         ScratchJr.editorEvents();
         window.ontouchmove = undefined;
         window.ontouchend = undefined;
@@ -534,6 +534,15 @@ export default class Paint {
         var my = Math.floor((gn('workspacebkg').offsetHeight - workspaceHeight) / 2);
         gn('maincanvas').dx = Paint.canvasFits() ? mx : Paint.getCoorx(20, mx);
         gn('maincanvas').dy = Paint.canvasFits() ? my : Paint.getCoory(20, my);
+    }
+
+    static handleResize () {
+        paintFrame.style.width = '100%';
+        paintFrame.style.height = '100%';
+        if (!gn('workspacebkg') || !gn('maincanvas') || !root) {
+            return;
+        }
+        Paint.scaleToFit();
     }
 
     static getCoorx (indent, val) {
@@ -1324,7 +1333,7 @@ export default class Paint {
         if (worthsaving) {
             saving = true;
             if (fcn) {
-                Alert.open(paintFrame, gn('donecheck'), 'Saving...', '#28A5DA');
+                Alert.open(paintFrame, gn('donecheck'), Localization.localize('ALERT_SAVING'), '#28A5DA');
                 Alert.balloon.style.zIndex = 12000;
             }
             svgdata = SVGTools.saveShape(gn('layer1'), workspaceWidth, workspaceHeight);

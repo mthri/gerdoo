@@ -1,8 +1,6 @@
-@import url('../../css/font.css');
-
 body {
 	margin: 0;
-	font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+	font-family: var(--font-sans);
 }
 
 #header {
@@ -31,7 +29,7 @@ body {
 }
 
 .header-nav-item {
-	font-family: Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+	font-family: var(--font-sans);
 	letter-spacing: 1px;
 	color: white;
 	float: left;

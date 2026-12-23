@@ -1,8 +1,8 @@
 html {
-    color: #4c4d4f;
+    color: var(--color-text);
     direction: ltr;
-    font: 81.25% Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
-    -webkit-user-select: none;
+    font: 81.25% var(--font-sans);
+    user-select: none;
     height: 100%;
 }
 
@@ -10,85 +10,72 @@ html[dir="rtl"] {
     direction: rtl;
 }
 
-*.tutorial {
-    position: absoulte;
+body {
+    margin: 0;
+    height: 100%;
+    background: #0F172A;
+}
+
+.tutorial {
+    position: relative;
     width: 100%;
-    height:  100%;
+    height: 100%;
     overflow: hidden;
-    background-color: #333;
-    -webkit-overflow-scrolling: none;
-    -webkit-user-select: none;
+    background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     user-select: none;
 }
 
-*.introvideo {
-    position: absolute;
-    top: ${css_vh(10.9)};
-    width: ${css_vh(104.17)};
-    height: ${css_vh(78.125)};
-    -webkit-overflow-scrolling: none;
-    -webkit-user-select: none;
+.introvideocontainer {
+    width: min(92vw, 1020px);
+    aspect-ratio: 4 / 3;
+    max-height: 84vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background: #000;
 }
 
-.introvideocontainer {
-    width: ${css_vh(104.17)};
-    height: ${css_vh(78.125)};
-    margin-left: auto;
-    margin-right: auto;
+.introvideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
 }
 
 video::-webkit-media-controls-fullscreen-button {
     display: none;
 }
 
-/* close help */
-
 .closehelp {
-    float: right;
-    position: relative;
-    display: block;
-    margin: 0px;
-    width: ${79 * scaleMultiplier}px;
-    height: ${79 * scaleMultiplier}px;
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-pill);
     z-index: 1000;
-    background: url('../assets/paint/cameraExit.svg');
-    background-size: 100%;
+    background: rgba(255, 255, 255, 0.92) url('../assets/paint/cameraExit.svg') center / 90% no-repeat;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
-/* reload help */
-
-.reloadicon {
-    position: absolute;
-    left: ${5 * scaleMultiplier}px;
-    top: ${350 * scaleMultiplier}px;
-    margin: 0px;
-    width: ${79 * scaleMultiplier}px;
-    height: ${79 * scaleMultiplier}px;
-    background: url('../assets/start/reload.svg');
+.closehelp:hover {
+    background-color: #FFFFFF;
+    transform: scale(1.08);
 }
 
-.reloadicon.show {display: block;}
-.reloadicon.hide {display: none;}
-
-.reloadicon:active {background: url('../assets/start/reloadOn.svg');}
-
-/* next help */
-
-.nexticon {
-    position: absolute;
-    right: ${5 * scaleMultiplier}px;
-    top: ${350 * scaleMultiplier}px;
-    margin: 0px;
-    width: ${79 * scaleMultiplier}px;
-    height: ${79 * scaleMultiplier}px;
-    background: url('../assets/start/next.svg');
+.closehelp:active {
+    transform: scale(0.95);
 }
-
-.nexticon.show {display: block;}
-.nexticon.hide {display: none;}
-
-.nexticon:active {background: url('../assets/start/nextOn.svg');}
 
 html[dir="rtl"] .closehelp {
-    float: left;
+    right: auto;
+    left: 22px;
 }

@@ -36,8 +36,13 @@ export default class Home {
     ////////////////////////////
 
     static emptyProjectThumbnail (parent) {
-        var tb = newHTML('div', 'projectthumb', parent);
-        newHTML('div', 'aproject empty', tb);
+        var tb = newHTML('div', 'projectthumb newproject-card', parent);
+        var card = newHTML('div', 'aproject empty', tb);
+        var plus = newHTML('div', 'newproject-plus', card);
+        plus.textContent = '+';
+        var title = newHTML('div', 'projecttitle', tb);
+        var h4 = newHTML('h4', undefined, title);
+        h4.textContent = Localization.localize('NEW_PROJECT_PREFIX');
         tb.id = 'newproject';
     }
 
@@ -220,17 +225,9 @@ export default class Home {
         if (!Home.actionTarget) {
             return 'none';
         }
-        var shown = (Home.actionTarget.childElementCount > 2) ?
-            Home.actionTarget.childNodes[Home.actionTarget.childElementCount - 1].style.visibility == 'visible' :
-            false;
-        if (e && shown) {
-            var t;
-            if (window.event) {
-                t = window.event.srcElement;
-            } else {
-                t = e.target;
-            }
-            if (t.getAttribute('class') == 'closex') {
+        if (e) {
+            var t = window.event ? window.event.srcElement : e.target;
+            if (t && t.classList && t.classList.contains('closex')) {
                 return 'delete';
             }
         }

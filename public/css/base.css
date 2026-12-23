@@ -7,11 +7,19 @@ fieldset, legend, object, embed {
 }
 
 html {
-    color: #4c4d4f;
+    color: var(--color-text);
     direction: ltr;
-    font: 81.25% Roboto, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, arial, sans-serif;
+    font: 81.25% var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-user-select: none;
+    user-select: none;
     height: 100%;
+}
+
+:focus-visible {
+    outline: 2.5px solid var(--color-primary, #4C97FF);
+    outline-offset: 2px;
 }
 
 html[dir="rtl"] {
@@ -36,8 +44,8 @@ h3 {
 
 h1, h2, h3, h4 {
     font-weight: 700;
-    line-height: 32px;
-    color: #554747;
+    line-height: 1.4;
+    color: var(--color-text);
 }
 
 h1 {

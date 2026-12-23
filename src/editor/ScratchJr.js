@@ -195,7 +195,7 @@ export default class ScratchJr {
         ScratchJr.log('starting the app');
         BlockSpecs.initBlocks();
         Project.loadIcon = document.createElement('img');
-        Project.loadIcon.src = 'assets/loading.png';
+        Project.loadIcon.src = 'assets/start/GerdooLogo.svg';
         ScratchJr.log('blocks init', ScratchJr.getTime(), 'sec', BlockSpecs.loadCount);
         currentProject = urlvars.pmd5;
         editmode = urlvars.mode;
@@ -552,7 +552,7 @@ export default class ScratchJr {
         //  time = (new Date()) - 0;
         e.preventDefault();
         e.stopPropagation();
-        ScratchJr.displayStatus('block');
+        ScratchJr.displayStatus('');
         inFullscreen = false;
         UI.quitFullScreen();
         onBackButtonCallback.pop();

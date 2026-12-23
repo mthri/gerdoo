@@ -181,8 +181,9 @@ function indexAskPlace () {
 
 function indexSetPlace (e) {
     var usageText = '';
+    var targetId = e.currentTarget ? e.currentTarget.id : e.target.parentElement.id;
 
-    switch (e.target.parentElement.id) {
+    switch (targetId) {
     case 'usageSchool':
         usageText = 'school';
         break;

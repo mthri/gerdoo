@@ -13,7 +13,7 @@ import Events from '../../utils/Events';
 import ScratchAudio from '../../utils/ScratchAudio';
 import Localization from '../../utils/Localization';
 import {frame, gn, localx, newHTML, scaleMultiplier, getIdFor,
-    isTablet, newImage, localy, setProps} from '../../utils/lib';
+    isTablet, localy, setProps} from '../../utils/lib';
 
 let caret = undefined;
 
@@ -342,17 +342,10 @@ export default class Thumbs {
     }
 
     static emptyPage (p) {
-        var tb = newHTML('div', 'pagethumb', p);
+        var tb = newHTML('div', 'pagethumb emptypage-card', p);
         var c = newHTML('div', 'empty', tb);
-        var img;
-        if (window.Settings.edition == 'PBS') {
-            img = newImage(c, 'assets/ui/newpage.svg');
-        } else {
-            img = newImage(c, 'assets/ui/newpage.png', {
-                position: 'absolute'
-            });
-        }
-        img.setAttribute('class', 'unselectable');
+        var plus = newHTML('span', 'newpage-plus', c);
+        plus.textContent = '+';
         tb.setAttribute('id', 'emptypage');
         tb.onclick = function (evt) {
             Thumbs.clickOnEmptyPage(evt);

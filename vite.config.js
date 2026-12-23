@@ -57,6 +57,8 @@ export default defineConfig({
                     'inapp/*.html',
                     'inapp/style/*.css',
                     'assets/*.js',
+                    'assets/fonts/*.woff2',
+                    'assets/fonts/*.ttf',
                     'css/*.css',
                     'favicon.ico',
                     'icons/*.png',

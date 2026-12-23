@@ -37,6 +37,31 @@ export default class Grid {
         Grid.createXcursor();
     }
 
+    static handleResize () {
+        var stageFrame = gn('stageframe');
+        if (!stageFrame) {
+            return;
+        }
+        var w = stageFrame.offsetWidth;
+        var h = stageFrame.offsetHeight;
+        var grid = gn('livegrid');
+        if (grid) {
+            Grid.setScaleAndPosition(grid, scaleMultiplier, 47, 75, width, height);
+        }
+        var row = gn('rownum');
+        if (row) {
+            var rw = Math.max(1, w - 46 - 30);
+            row.style.width = rw + 'px';
+            Grid.setScaleAndPosition(row, scaleMultiplier, 46 - 24, 75 + height, rw, 24);
+        }
+        var col = gn('colnum');
+        if (col) {
+            var ch = Math.max(1, h + 24);
+            col.style.height = ch + 'px';
+            Grid.setScaleAndPosition(col, scaleMultiplier, 46 - 24, 74 + 1, 24, ch);
+        }
+    }
+
     static setScaleAndPosition (grid, scale, x, y, w, h) {
         setProps(grid.style, {
             webkitTransform: 'translate(' + (-w / 2) + 'px, ' + (-h / 2) + 'px) ' +

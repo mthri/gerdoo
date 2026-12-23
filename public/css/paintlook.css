@@ -1,606 +1,623 @@
+/* Paint Editor — Gerdoo Modern Studio */
+
 .paintframe {
-    position: absolute;
+    position: fixed;
+    inset: 0;
     z-index: 10000;
-    background: url('../assets/pagebkg.png');
-    background-size: 100%;
+    background: var(--color-bg, #F4F7FB);
     display: none;
-    width: ${css_vw(100)};
-    height: ${css_vh(100)};
-    -moz-user-select: -moz-none;
-    -khtml-user-select: none;
+    width: 100%;
+    height: 100dvh;
     -webkit-user-select: none;
     user-select: none;
+    direction: ltr;
 }
 
-.paintframe.appear {display: block;}
-
-.paintframe.disappear {display: none;}
-
-/*name*/
-
-.spriteform {
-    margin: ${css_vh(0.65)} auto;
-    position: relative;
-    top:  ${css_vh(0.65)};
-    width: ${css_vh(31.25)};
-    height: ${css_vh(6.51)};
+.paintframe.appear {
+    display: flex;
+    flex-direction: column;
 }
 
-.spriteform input{
-    text-align: center;
-    color: #929497;
-    font-family: Verdana, 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
-    font-size: ${css_vh(2.60)};
-    cursor: default;
-    padding: ${css_vh(0.26)};
-    padding-left: ${css_vh(0.65)};
-    border: ${css_vh(0.13)} solid #808080;
-    -webkit-border-radius: ${32 * scaleMultiplier}px;
-    outline: ${css_vh(0.00)};
-    background: white;
-    width: ${css_vh(31.25)};
-    height: ${css_vh(5.21)};
+.paintframe.disappear {
+    display: none;
 }
 
-spriteform.on {visibility: hidden;};
-spriteform.off {visibility: hidden; };
-
-/* main canvas */
-
-*.maincanvas {
-    position: absolute;
-    width: 432px;
-    height: 384px;
-    z-index: 4;
-    top: ${css_vh(0.00)};
-    left: ${css_vh(0.00)};
-    cursor: default;
-    background: #F5F2F7;
-    -webkit-transform-style: preserve-3d;
-}
-
-*.active3d {
-    -webkit-transform-style: preserve-3d;
-}
+/* Topbar */
 
 *.paintop {
-    position: absolute;
-    padding: ${css_vh(0.00)};
-    margin: ${css_vh(0.00)};
-    width: ${css_vw(100)};
-    height: ${css_vh(8.33)};
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(var(--ui-scale, 1) * 18px);
+    margin: 0;
+    width: 100%;
+    height: calc(var(--ui-scale, 1) * 68px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+/* Name input */
+
+.spriteform {
+    order: 2;
+    margin: 0 auto;
+    position: relative;
+    width: calc(var(--ui-scale, 1) * 240px);
+    height: calc(var(--ui-scale, 1) * 42px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spriteform input {
+    text-align: center;
+    color: var(--color-text, #1E293B);
+    font-family: var(--font-sans);
+    font-size: calc(var(--ui-scale, 1) * 17px);
+    font-weight: 600;
+    cursor: text;
+    padding: 0 calc(var(--ui-scale, 1) * 14px);
+    border: 1.5px solid #CBD5E1;
+    border-radius: 999px;
+    outline: 0;
+    background: #F8FAFC;
+    width: 100%;
+    height: calc(var(--ui-scale, 1) * 40px);
+    box-sizing: border-box;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.spriteform input:focus {
+    background: #FFFFFF;
+    border-color: var(--color-primary, #4C97FF);
+    box-shadow: 0 0 0 3px rgba(76, 151, 255, 0.2);
+}
+
+spriteform.on { visibility: hidden; }
+spriteform.off { visibility: hidden; }
+
+/* Undo / Redo & Done */
+
+.paintundo {
+    order: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 10px);
+    margin: 0;
+    width: auto;
+    height: auto;
+}
+
+.undocircle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 48px);
+    height: calc(var(--ui-scale, 1) * 48px);
+}
+
+.undo,
+.redo {
+    position: relative;
+    width: calc(var(--ui-scale, 1) * 48px);
+    height: calc(var(--ui-scale, 1) * 48px);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.14s ease;
+    -webkit-user-select: none;
+}
+
+.undo {
+    background: url('../assets/paint/undoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo {
+    background: url('../assets/paint/redoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.undo.on {
+    background: url('../assets/paint/undoOn.svg') no-repeat center;
+    background-size: contain;
+}
+
+.undo.off {
+    background: url('../assets/paint/undoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo.on {
+    background: url('../assets/paint/redoOn.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo.off {
+    background: url('../assets/paint/redoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.undo.on:active {
+    background: url('../assets/paint/undoOnPressed.svg') no-repeat center;
+    background-size: contain;
+    transform: scale(0.95);
+}
+
+.undo.off:active {
+    background: url('../assets/paint/undoOffPressed.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo.on:active {
+    background: url('../assets/paint/redoOnPressed.svg') no-repeat center;
+    background-size: contain;
+    transform: scale(0.95);
+}
+
+.redo.off:active {
+    background: url('../assets/paint/redoOffPressed.svg') no-repeat center;
+    background-size: contain;
 }
 
 .paintdone {
-    float: right;
+    order: 3;
     display: block;
-    margin: ${css_vh(0.65)} ${css_vh(0.65)} ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(8.46)};
-    height: ${css_vh(8.46)};
-    background: url('../assets/paint/ok.svg');
-    background-size: 100%;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 52px);
+    height: calc(var(--ui-scale, 1) * 52px);
+    background: url('../assets/paint/ok.svg') no-repeat center;
+    background-size: contain;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.14s ease;
     -webkit-user-select: none;
     z-index: 1000;
 }
 
-.paintdone:active {
-    background: url('../assets/paint/okPressed.svg');
-    background-size: 100%;
+.paintdone:hover {
+    transform: translateY(-1px) scale(1.04);
 }
 
-/* camera */
+.paintdone:active {
+    background: url('../assets/paint/okPressed.svg') no-repeat center;
+    background-size: contain;
+    transform: scale(0.96);
+}
+
+/* Camera overlay */
 
 .phototopbar {
     position: fixed;
     top: 0;
     left: 0;
-    height: ${css_vh(10.29)};
-    width: ${css_vw(100)};
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    width: 100%;
     overflow: hidden;
     text-shadow: none;
     background: none;
-    border: ${css_vh(0.00)} solid black;
+    border: 0px solid black;
 }
 
 .actions .photobuttons {
     float: right;
     display: block;
-    margin: ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(10.29)};
-    height: ${css_vh(10.29)};
+    margin: 0px;
+    padding: 0px;
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
 }
 
 .flipcamera {
     float: right;
     position: relative;
     display: block;
-    margin: ${css_vh(0.00)};
-    width: ${css_vh(10.29)};
-    height: ${css_vh(10.29)};
-    margin: ${css_vh(0.65)};
-    background: url('../assets/paint/cameraFlip.svg');
-    background-size: 100%;
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    margin: calc(var(--ui-scale, 1) * 4.99px);
+    background: url('../assets/paint/cameraFlip.svg') no-repeat center;
+    background-size: contain;
 }
 
 .flipcamera:active {
-    background: url('../assets/paint/cameraFlipPressed.svg');
-    background-size: 100%;
+    background: url('../assets/paint/cameraFlipPressed.svg') no-repeat center;
+    background-size: contain;
 }
 
 .cameraclose {
     float: left;
     display: block;
-    margin: ${css_vh(0.00)};
-    width: ${css_vh(10.29)};
-    height: ${css_vh(10.29)};
-    margin: ${css_vh(0.65)};
-    background: url('../assets/paint/cameraExit.svg');
-    background-size: 100%;
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    margin: calc(var(--ui-scale, 1) * 4.99px);
+    background: url('../assets/paint/cameraExit.svg') no-repeat center;
+    background-size: contain;
 }
 
 .cameraclose:active {
-    background: url('../assets/paint/cameraExitOn.svg');
-    background-size: 100%; }
+    background: url('../assets/paint/cameraExitOn.svg') no-repeat center;
+    background-size: contain;
+}
 
 .snapshot-container {
     position: absolute;
-    bottom: ${css_vh(1.30)};
-    height: ${css_vh(10.29)};
+    bottom: calc(var(--ui-scale, 1) * 9.98px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
     width: 100%;
     pointer-events: auto;
 }
 
 .snapshot {
-    width: ${css_vh(10.29)};
-    height: ${css_vh(10.29)};
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
     margin-left: auto;
     margin-right: auto;
     padding: 0;
-    background: url('../assets/paint/cameraSnap.svg');
-    background-size: 100%;
+    background: url('../assets/paint/cameraSnap.svg') no-repeat center;
+    background-size: contain;
 }
 
 .snapshot:active {
-    background: url('../assets/paint/cameraExitOn.svg');
-    background-size: 100%;
+    background: url('../assets/paint/cameraExitOn.svg') no-repeat center;
+    background-size: contain;
 }
 
-
-/* Undo */
-
-.paintundo {
-    float: left;
-    position: relative;
-    margin:  ${css_vh(0.78)} ${css_vh(0.65)} ${css_vh(0.00)};
-    width: ${css_vh(23.44)};
-    height: ${css_vh(8.07)};
-}
-
-
-.undocircle{
-    display: inline-block;
-    position: relative;
-    margin: ${css_vh(0.00)} ${css_vh(1.30)} ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(8.46)};
-    height: ${css_vh(8.33)};
-}
-
-.undo {
-    position: relative;
-    width: ${css_vh(8.46)};
-    height: ${css_vh(8.33)};
-    background: url('../assets/paint/undoOff.svg');
-    background-size: 100%;
-    -webkit-user-select: none;
-}
-
-.redo {
-    position: relative;
-    width: ${css_vh(8.46)};
-    height: ${css_vh(8.33)};
-    background: url('../assets/paint/redoOff.svg');
-    background-size: 100%;
-    -webkit-user-select: none;
-}
-
-.undo.on {
-    background: url('../assets/paint/undoOn.svg');
-    background-size: 100%;
-}
-
-.undo.off {
-    background: url('../assets/paint/undoOff.svg');
-    background-size: 100%;
-}
-
-.redo.on {
-    background: url('../assets/paint/redoOn.svg');
-    background-size: 100%;
-}
-
-.redo.off {
-    background: url('../assets/paint/redoOff.svg');
-    background-size: 100%;
-}
-
-.undo.on:active {
-    background: url('../assets/paint/undoOnPressed.svg');
-    background-size: 100%;
-}
-
-.undo.off:active {
-    background: url('../assets/paint/undoOffPressed.svg');
-    background-size: 100%;
-}
-
-.redo.on:active {
-    background: url('../assets/paint/redoOnPressed.svg');
-    background-size: 100%;
-}
-
-.redo.off:active {
-    background: url('../assets/paint/redoOffPressed.svg');
-    background-size: 100%;
-}
-
-
-/* inner */
+/* Main workspace & side toolbars */
 
 *.innerpaint {
-    position: absolute;
-    top: ${css_vh(8.33)};
-    padding: ${css_vh(0.00)};
-    margin: ${css_vh(0.00)};
-    width: ${css_vw(100)};
-    height: ${css_vh(76.56)};
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: calc(var(--ui-scale, 1) * 14px) calc(var(--ui-scale, 1) * 18px);
+    margin: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-scale, 1) * 16px);
+    box-sizing: border-box;
 }
 
 *.side {
-    position: absolute;
-    right: ${css_vw(2)};
-    top: ${css_vh(8.25)};
-    margin: ${css_vh(1.56)} ${css_vh(0.00)} 0;
-    padding: ${css_vh(0.00)} ${css_vh(0.39)} ${css_vh(0.00)};
-    width: ${css_vh(10.42)};
-    height: ${css_vh(65.18)};
-    overflow: hidden;
+    order: 3;
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 12px);
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 76px);
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
     z-index: 100;
 }
 
+*.side::-webkit-scrollbar {
+    display: none;
+}
+
 *.side.up {
-    top: ${css_vh(3)};
-    height: ${css_vh(73.18)};
-    left: ${css_vw(2.00)};
+    order: 1;
+    position: relative;
 }
 
 *.paintpalette {
-    display: inline-block;
-    position: absolute;
-    margin: ${css_vh(0.00)};
-    margin-bottom: ${css_vh(0.65)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(10.42)};
-    overflow: hidden;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 10px);
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
 }
 
 *.paintpalette .section {
-    display: inline-block;
-    position: absolute;
-    top: ${css_vh(0)};
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 6px);
+    position: relative;
+    width: 100%;
+    padding: calc(var(--ui-scale, 1) * 8px) calc(var(--ui-scale, 1) * 6px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E2E8F0;
+    border-radius: calc(var(--ui-scale, 1) * 18px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 *.paintpalette .section.space {
-    margin-top: ${css_vh(3.13)};
-    top: ${css_vh(33)};
+    margin-top: 0;
+    gap: calc(var(--ui-scale, 1) * 4px);
 }
 
-*.paintpalette.short {
-    display: inline-block;
-    position: absolute;
-    margin: ${css_vh(0.65)} ${css_vh(0.00)} ${css_vh(0.65)};
-    height: ${css_vh(16.67)};
-}
-
-*.paintpalette.short#selectortools {
-    top: ${css_vh(0)};
-}
-
-*.paintpalette.short#edittools {
-    top: ${css_vh(19.4)};
-}
-
-*.paintpalette.short#filltools {
-    top: ${css_vh(38.7)};
-}
-
-*.paintpalette.medium {
-    display: inline-block;
-    position: relative;
-    margin: ${css_vh(0.65)} ${css_vh(0.00)} ${css_vh(0.65)};
-    height: ${css_vh(25.00)};
-}
-
+*.paintpalette.short,
+*.paintpalette.medium,
 *.paintpalette.single {
-    display: inline-block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 6px);
     position: relative;
-    margin: ${css_vh(0.65)} ${css_vh(0.00)} ${css_vh(0.65)};
-    height: ${css_vh(8.33)};
+    margin: 0;
+    padding: calc(var(--ui-scale, 1) * 8px) calc(var(--ui-scale, 1) * 6px);
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E2E8F0;
+    border-radius: calc(var(--ui-scale, 1) * 18px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
-/* left tools */
+/* Tool items */
 
-*.paintpalette .element{
-    margin: ${css_vh(0.00)} ${css_vh(1.30)} ${css_vh(1.0)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(7.81)};
-    height: ${css_vh(7.16)};
+*.paintpalette .element {
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 52px);
+    height: calc(var(--ui-scale, 1) * 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--ui-scale, 1) * 12px);
+    cursor: pointer;
+    transition: background-color 0.14s ease, transform 0.12s ease;
 }
 
-*.paintpalette .element.first{}
+*.paintpalette .element:hover {
+    background: #F1F5F9;
+}
 
-*.paintpalette .element.last{}
-
-*.paintpalette .element.single{}
-
-*.paintpalette .element.off{}
-
-*.paintpalette .element.on {}
+*.paintpalette .element.on {
+    background: #EFF6FF;
+}
 
 *.tool {
-    position: absolute;
-    width: ${css_vh(8.33)};
-    height: ${css_vh(8.33)};
-}
-
-*.tool.path.on {
-    background: url('../assets/paint/pathOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.path.off {
-    background: url('../assets/paint/pathOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.tri.on {
-    background: url('../assets/paint/triOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.tri.off {
-    background: url('../assets/paint/triOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.rect.on {
-    background: url('../assets/paint/rectOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.rect.off {
-    background: url('../assets/paint/rectOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.ellipse.on {
-    background: url('../assets/paint/ellipseOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.ellipse.off {
-    background: url('../assets/paint/ellipseOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-
-*.tool.paintbucket.off {
-    background: url('../assets/paint/paintbucketOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.paintbucket.on {
-    background: url('../assets/paint/paintbucketOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.select.on {
-    background: url('../assets/paint/selectOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.select.off {
-    background: url('../assets/paint/selectOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.rotate.on {
-    background: url('../assets/paint/rotateOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.rotate.off {
-    background: url('../assets/paint/rotateOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.stamper.on {
-    background: url('../assets/paint/stamperOn.svg')no-repeat center top;
-    background-size: 100%;
-}
-*.tool.stamper.off {
-    background: url('../assets/paint/stamperOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.scissors.off {
-    background: url('../assets/paint/scissorsOff.svg')no-repeat center top;
-    background-size: 100%;
-}
-*.tool.scissors.on {
-    background: url('../assets/paint/scissorsOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.camera.off {
-    background: url('../assets/paint/snapOff.svg') no-repeat center top;
-    background-size: 100%;
-}
-*.tool.camera.on {
-    background: url('../assets/paint/snapOn.svg') no-repeat center top;
-    background-size: 100%;
-}
-
-
-*.paintpalette   hr{
     position: relative;
-    margin: 0 auto;
-    height: ${css_vh(0.26)};
-    border: 0;
-    box-shadow: inset 0 ${4 * scaleMultiplier}px ${4 * scaleMultiplier}px -${4 * scaleMultiplier}px rgba(166, 168, 171, 0.7);
+    width: calc(var(--ui-scale, 1) * 46px);
+    height: calc(var(--ui-scale, 1) * 46px);
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
 }
+
+*.tool.path.on { background-image: url('../assets/paint/pathOn.svg'); }
+*.tool.path.off { background-image: url('../assets/paint/pathOff.svg'); }
+*.tool.tri.on { background-image: url('../assets/paint/triOn.svg'); }
+*.tool.tri.off { background-image: url('../assets/paint/triOff.svg'); }
+*.tool.rect.on { background-image: url('../assets/paint/rectOn.svg'); }
+*.tool.rect.off { background-image: url('../assets/paint/rectOff.svg'); }
+*.tool.ellipse.on { background-image: url('../assets/paint/ellipseOn.svg'); }
+*.tool.ellipse.off { background-image: url('../assets/paint/ellipseOff.svg'); }
+*.tool.paintbucket.off { background-image: url('../assets/paint/paintbucketOff.svg'); }
+*.tool.paintbucket.on { background-image: url('../assets/paint/paintbucketOn.svg'); }
+*.tool.select.on { background-image: url('../assets/paint/selectOn.svg'); }
+*.tool.select.off { background-image: url('../assets/paint/selectOff.svg'); }
+*.tool.rotate.on { background-image: url('../assets/paint/rotateOn.svg'); }
+*.tool.rotate.off { background-image: url('../assets/paint/rotateOff.svg'); }
+*.tool.stamper.on { background-image: url('../assets/paint/stamperOn.svg'); }
+*.tool.stamper.off { background-image: url('../assets/paint/stamperOff.svg'); }
+*.tool.scissors.off { background-image: url('../assets/paint/scissorsOff.svg'); }
+*.tool.scissors.on { background-image: url('../assets/paint/scissorsOn.svg'); }
+*.tool.camera.off { background-image: url('../assets/paint/snapOff.svg'); }
+*.tool.camera.on { background-image: url('../assets/paint/snapOn.svg'); }
+
+/* Pen thickness selector */
 
 *.paintpalette .pensizeholder {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    margin: ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(10.42)};
-    height: ${css_vh(5.86)};
+    margin: 0;
+    padding: 0 calc(var(--ui-scale, 1) * 8px);
+    width: calc(var(--ui-scale, 1) * 60px);
+    height: calc(var(--ui-scale, 1) * 36px);
+    box-sizing: border-box;
+    border-radius: calc(var(--ui-scale, 1) * 10px);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-*.paintpalette .pensizeholder.off {background: none;}
+*.paintpalette .pensizeholder.off {
+    background: transparent;
+}
+
+*.paintpalette .pensizeholder.off:hover {
+    background: #F1F5F9;
+}
 
 *.paintpalette .pensizeholder.on {
-    background:  url('../assets/paint/pensizeselect.svg');
-    background-size: 100%;
+    background: #EFF6FF;
+    border-color: var(--color-primary, #4C97FF);
 }
 
 *.paintpalette .pensizeholder .line {
-    position: absoulte;
-    margin: ${css_vh(2.60)} ${css_vh(1.56)} ${css_vh(0.00)};
-    width: ${css_vh(7.03)};
-    height: ${css_vh(0.13)};
-    background: #080808;
-    -webkit-box-shadow: ${2 * scaleMultiplier}px ${2 * scaleMultiplier}px ${5 * scaleMultiplier}px rgba(0, 0, 0, 0.3);
+    position: relative;
+    margin: 0;
+    width: 100%;
+    border-radius: 999px;
+    background: #1E293B;
+    box-shadow: none;
 }
 
-*.paintpalette .pensizeholder .line.t0 {
-    margin: ${css_vh(2.60)} ${css_vh(1.56)} ${css_vh(0.00)};
-    height: ${css_vh(0.26)};
-}
+*.paintpalette .pensizeholder .line.t0 { height: calc(var(--ui-scale, 1) * 1.5px); }
+*.paintpalette .pensizeholder .line.t1 { height: calc(var(--ui-scale, 1) * 2.5px); }
+*.paintpalette .pensizeholder .line.t2 { height: calc(var(--ui-scale, 1) * 4.5px); }
+*.paintpalette .pensizeholder .line.t3 { height: calc(var(--ui-scale, 1) * 8px); }
+*.paintpalette .pensizeholder .line.t4 { height: calc(var(--ui-scale, 1) * 14px); }
 
-*.paintpalette .pensizeholder .line.t1 {
-    margin: ${css_vh(2.60)} ${css_vh(1.56)} ${css_vh(0.00)};
-    height: ${css_vh(0.26)};
-}
-
-*.paintpalette .pensizeholder .line.t2 {
-    margin: ${css_vh(2.47)} ${css_vh(1.56)} ${css_vh(0.00)};
-    height: ${css_vh(0.52)};
-}
-
-*.paintpalette .pensizeholder .line.t3 {
-    margin: ${css_vh(2.08)} ${css_vh(1.56)} ${css_vh(0.00)};
-    height: ${css_vh(1.04)};
-}
-
-*.paintpalette .pensizeholder .line.t4 {
-    margin: ${css_vh(1.82)} ${css_vh(1.56)} ${css_vh(0.00)};
-    height: ${css_vh(2.08)};
-}
+/* Color swatches tray */
 
 .swatchpalette-container {
-    position: absolute;
-    top: ${css_vh(84.90)};
+    position: relative;
+    flex: 0 0 auto;
     width: 100%;
+    padding: 0 calc(var(--ui-scale, 1) * 18px) calc(var(--ui-scale, 1) * 14px);
+    box-sizing: border-box;
     pointer-events: auto;
 }
 
 *.swatchpalette {
-    margin-left: auto;
-    margin-right: auto;
-    width: ${css_vh(130.21)};
-    height: ${css_vh(13.54)};
+    margin: 0 auto;
+    width: min(100%, calc(var(--ui-scale, 1) * 930px));
+    height: auto;
+    padding: calc(var(--ui-scale, 1) * 8px) calc(var(--ui-scale, 1) * 14px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E2E8F0;
+    border-radius: calc(var(--ui-scale, 1) * 22px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-scale, 1) * 3px);
 }
 
-/*swatches */
-
 *.swatchbucket {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    margin: ${css_vh(-0.52)} ${css_vh(0.00)} ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(6.51)};
-    height: ${css_vh(7.03)};
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 40px);
+    height: calc(var(--ui-scale, 1) * 40px);
+    cursor: pointer;
     -webkit-user-select: none;
 }
 
 *.swatchframe {
-    position: absolute;
-    margin: ${5 * scaleMultiplier}px ${5 * scaleMultiplier}px 0px;
-    padding: 0px;
-    width: ${css_vh(5.21)};
-    height: ${css_vh(5.21)};
-    background-image: -webkit-linear-gradient(top,#666,#fff);
-    -webkit-box-shadow: 0px ${3 * scaleMultiplier}px ${5 * scaleMultiplier}px #333;
-    -webkit-border-radius: ${css_vh(3.13)};
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 32px);
+    height: calc(var(--ui-scale, 1) * 32px);
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     -webkit-user-select: none;
+}
+
+*.swatchbucket:hover .swatchframe {
+    transform: scale(1.1);
+}
+
+*.swatchbucket:has(.splasharea.on) .swatchframe {
+    transform: scale(1.16);
+    border-color: var(--color-primary, #4C97FF);
+    box-shadow: 0 0 0 3px rgba(76, 151, 255, 0.28);
+}
+
+.swatchcolor {
+    position: static;
+    width: calc(var(--ui-scale, 1) * 24px);
+    height: calc(var(--ui-scale, 1) * 24px);
+    background: yellow;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 *.splasharea {
     position: absolute;
-    margin:  ${css_vh(0.00)};
-    padding: ${css_vh(0.00)};
-    width: ${css_vh(6.51)};
-    height: ${css_vh(7.03)};
+    inset: calc(var(--ui-scale, 1) * -2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
 }
 
 *.splasharea img {
-    height: ${css_vh(7.03)};
+    height: calc(var(--ui-scale, 1) * 36px);
 }
 
-*.splasharea.off {display: none;}
-*.splasharea.on {display: block;}
-
-.swatchcolor {
-    position: absolute;
-    top: ${css_vh(0.26)};
-    left: ${css_vh(0.26)};
-    width: ${css_vh(4.69)};
-    height: ${css_vh(4.69)};
-    background: yellow;
-    -webkit-border-radius: ${css_vh(3.13)};
-}
+*.splasharea.off { display: none; }
+*.splasharea.on { display: block; }
 
 /* Workspace */
 
 .workspacebkg-container {
-    position: absolute;
-    top: ${css_vh(0.65)};
-    left: ${css_vh(0)};
-    width: 100%;
+    order: 2;
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: auto;
 }
 
 .workspacebkg {
-    margin-left: auto;
-    margin-right: auto;
-    background: #ffffff;
-    border: ${css_vh(0.13)} solid #b0b1b1;
-    width: 78%;
-    height: ${css_vh(74.48)};
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #FAFBFD;
+    border: 1.5px solid #DCE5F0;
     overflow: hidden;
-    -webkit-border-radius: ${4 * scaleMultiplier}px;
-    -webkit-box-shadow: inset 0 0 ${4 * scaleMultiplier}px #b0b1b1;
+    border-radius: calc(var(--ui-scale, 1) * 18px);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+}
+
+*.maincanvas {
+    position: absolute;
+    width: 432px;
+    height: 384px;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    cursor: default;
+    background: #F5F2F7;
+    border-radius: calc(var(--ui-scale, 1) * 6px);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.1);
+    transform-style: preserve-3d;
+}
+
+*.active3d {
+    transform-style: preserve-3d;
 }
 
 .canvasbkg {
-    width: ${css_vh(62.50)};
-    height: ${css_vh(46.88)};
+    width: calc(var(--ui-scale, 1) * 480px);
+    height: calc(var(--ui-scale, 1) * 360.04px);
     background-color: #F5F2F7;
     position: absolute;
-    border: ${css_vh(0.13)} solid #b0b1b1;
+    border: 1px solid #CBD5E1;
 }
 
-div.toolbox{
+div.toolbox {
     position: absolute;
     background: #f1f1f2;
-    border: ${css_vh(0.26)} groove #B9BBBD;
+    border: 2px groove #B9BBBD;
     opacity: 0.5;
 }
 
-div.boxbkg{
+div.boxbkg {
     background-color: #f1f1f2;
     display: inline-block;
     vertical-align: top;
-    margin: ${css_vh(0.13)};
-    padding: ${css_vh(0.00)};
-};
+    margin: 1px;
+    padding: 0;
+}

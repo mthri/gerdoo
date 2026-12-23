@@ -29,6 +29,14 @@ export default class Scroll {
         this.bounceBack();
     }
 
+    resize (w, h) {
+        setCanvasSize(this.contents, w, h);
+        this.repositionArrows(h);
+        if (this.getContent()) {
+            this.update();
+        }
+    }
+
     /////////////////////////////////////////////////////////////
     // Arrows
     ////////////////////////////////////////////////////////////

@@ -3,17 +3,58 @@ export var frame;
 // There are references to it throughout the codebase, should possibly be removed at some point
 export const isTablet = ('ontouchstart' in document.documentElement);
 export const DEGTOR = Math.PI / 180;
-export const WINDOW_INNER_HEIGHT = window.innerHeight;
-export const WINDOW_INNER_WIDTH = window.innerWidth;
-export const scaleMultiplier = WINDOW_INNER_HEIGHT / 768.0;
+export let WINDOW_INNER_HEIGHT = window.innerHeight;
+export let WINDOW_INNER_WIDTH = window.innerWidth;
+export let scaleMultiplier = computeScaleMultiplier();
 export const fullscreenScaleMultiplier = 136;
 
 export const isAndroid = (typeof AndroidInterface != 'undefined');
 export const isiOS = (!isAndroid && typeof window.tablet === 'object');
 export const isWeb = (!isAndroid && !isiOS);
 
+const resizeListeners = new Set();
+let resizeBound = false;
+
+function computeScaleMultiplier () {
+    const hScale = WINDOW_INNER_HEIGHT / 768.0;
+    const wScale = WINDOW_INNER_WIDTH / 1024.0;
+    return Math.max(0.45, Math.min(hScale, wScale));
+}
+
+export function updateViewportMetrics () {
+    WINDOW_INNER_HEIGHT = window.innerHeight;
+    WINDOW_INNER_WIDTH = window.innerWidth;
+    scaleMultiplier = computeScaleMultiplier();
+    if (typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.style.setProperty('--ui-scale', String(scaleMultiplier));
+    }
+    return scaleMultiplier;
+}
+
+export function onViewportResize (fn) {
+    resizeListeners.add(fn);
+    return () => resizeListeners.delete(fn);
+}
+
+updateViewportMetrics();
+
 export function libInit () {
     frame = document.getElementById('frame');
+    updateViewportMetrics();
+    if (!resizeBound) {
+        resizeBound = true;
+        let rafId = 0;
+        window.addEventListener('resize', () => {
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+            }
+            rafId = window.requestAnimationFrame(() => {
+                rafId = 0;
+                updateViewportMetrics();
+                resizeListeners.forEach((fn) => fn());
+            });
+        });
+    }
 }
 /**
  * Evaluates ScratchJr CSS template expressions (css_vh, css_vw, scaleMultiplier, Math.max/ceil)
@@ -269,9 +310,8 @@ export function setCanvasSizeScaledToWindowDocumentHeight (c, w, h) {
     var scaledHeight = Math.floor(h * multiplier);
     c.width = scaledWidth;
     c.height = scaledHeight;
-    c.style.width = scaledWidth + 'px';
-    c.style.height = scaledHeight + 'px';
-    c.style.zoom = scaleMultiplier / multiplier;
+    c.style.width = Math.round(w * scaleMultiplier) + 'px';
+    c.style.height = Math.round(h * scaleMultiplier) + 'px';
 }
 
 export function localx (el, gx) {

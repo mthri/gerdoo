@@ -9,7 +9,8 @@ import OS from '../../tablet/OS';
 import IO from '../../tablet/IO';
 import Paint from '../../painteditor/Paint';
 import SVG2Canvas from '../../utils/SVG2Canvas';
-import {frame, gn, newHTML, scaleMultiplier, getIdFor,
+import Localization from '../../utils/Localization';
+import {frame, gn, newHTML, getIdFor,
     isAndroid, setProps, setCanvasSize} from '../../utils/lib';
 
 let metadata = undefined;
@@ -19,7 +20,6 @@ let interval = undefined;
 let pageid;
 let loadIcon = undefined;
 let error = false;
-let projectbarsize = 66;
 let mediaCountBase = 1;
 
 export default class Project {
@@ -143,9 +143,6 @@ export default class Project {
         setProps(gn('modaldialog').style, {});
         var body = newHTML('div', 'modal-body', modal);
         body.setAttribute('id', 'modalbody');
-        setProps(body.style, {
-            zoom: scaleMultiplier
-        });
         if (loadIcon.complete) {
             Project.addFeedback();
         } else {
@@ -158,30 +155,21 @@ export default class Project {
 
     static addFeedback () {
         var body = gn('modalbody');
-        newHTML('div', 'loadscreenfill', body);
-        newHTML('div', 'topfill', body);
-        var cover = newHTML('div', 'loadscreencover', body);
-        cover.setAttribute('id', 'progressbar');
-        var topcover = newHTML('div', 'topcover', body);
-        topcover.setAttribute('id', 'topcover');
-        var cover2 = newHTML('div', 'progressbar2', body);
-        cover2.setAttribute('id', 'progressbar2');
-        var li = newHTML('div', 'loadicon', body);
+        var card = newHTML('div', 'loadcard', body);
+        var li = newHTML('div', 'loadicon', card);
         li.appendChild(loadIcon);
+        var track = newHTML('div', 'loadbar-track', card);
+        var fill = newHTML('div', 'loadbar-fill', track);
+        fill.setAttribute('id', 'progressbar');
     }
 
     static setProgress (perc) {
         if (!gn('progressbar')) {
             return;
         }
-        var h = projectbarsize - Math.round(projectbarsize * perc / 100);
-        ScratchJr.log('setProgress', perc, h, mediaCount, mediaCountBase);
-        gn('progressbar').style.height = h + 'px';
-        if (h == 0) {
-            gn('progressbar2').style.height = '0px';
-            gn('topcover').style.background = '#F9A737';
-        }
-
+        const clamped = Math.max(0, Math.min(100, perc));
+        ScratchJr.log('setProgress', clamped, mediaCount, mediaCountBase);
+        gn('progressbar').style.width = clamped + '%';
     }
 
     static drawBlind () {
@@ -391,11 +379,12 @@ export default class Project {
     //////////////////////////////////////////////////
 
     static prepareToSave (id, whenDone) {
+        const msg = Localization.localize('ALERT_SAVING');
         if (saving) {
-            Alert.open(frame, gn('flip'), 'Waiting', '#28A5DA');
+            Alert.open(frame, gn('flip'), msg, '#2D9CDB');
             Project.waitUntilSaved(id, whenDone);
         } else {
-            Alert.open(frame, gn('flip'), 'Saving', '#28A5DA');
+            Alert.open(frame, gn('flip'), msg, '#2D9CDB');
             Project.save(id, whenDone);
         }
     }

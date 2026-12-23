@@ -17,7 +17,7 @@ import Localization from '../../utils/Localization';
 import Record from './Record';
 import {frame, gn, localx, newHTML, scaleMultiplier, isTablet, newDiv,
     setProps, globalx, localy, globaly, drawScaled, newCanvas,
-    setCanvasSize, hitRect, writeText, getStringSize} from '../../utils/lib';
+    hitRect} from '../../utils/lib';
 
 
 let blockscale = 0.75;
@@ -41,11 +41,15 @@ export default class Palette {
         helpballoon = newHelpballoon;
     }
 
-    static setup (parent) {
-        blockscale *= scaleMultiplier;
-        blockdy *= scaleMultiplier;
-        Palette.blockdx *= scaleMultiplier; // XXX
+    static updateMetrics () {
+        blockscale = 0.75 * scaleMultiplier;
+        blockdy = 5 * scaleMultiplier;
         betweenblocks = 90 * blockscale;
+        dxblocks = 10 * scaleMultiplier;
+    }
+
+    static setup (parent) {
+        Palette.updateMetrics();
         Palette.createCategorySelectors(parent);
         var div = newHTML('div', 'palette', parent);
         div.setAttribute('id', 'palette');
@@ -57,6 +61,33 @@ export default class Palette {
         };
         var pc = newHTML('div', 'papercut', parent);
         newHTML('div', 'withstyle', pc);
+    }
+
+    static handleResize () {
+        Palette.updateMetrics();
+        var sel = gn('selectors');
+        if (sel) {
+            var leftPx = 15 * scaleMultiplier;
+            var widthPx = 54 * scaleMultiplier;
+            var pxWidth = 51 * scaleMultiplier;
+            var pxHeight = 57 * scaleMultiplier;
+            for (var i = 1; i < sel.childElementCount; i++) {
+                var item = sel.childNodes[i];
+                var idx = item.index;
+                setProps(item.style, {
+                    left: (leftPx + idx * widthPx) + 'px',
+                    width: pxWidth + 'px',
+                    height: pxHeight + 'px'
+                });
+                for (var c = 0; c < item.childElementCount; c++) {
+                    item.childNodes[c].width = pxWidth;
+                    item.childNodes[c].height = pxHeight;
+                }
+            }
+        }
+        if (ScratchJr.stage && ScratchJr.stage.currentPage && ScratchJr.getSprite()) {
+            Palette.selectCategory(numcat);
+        }
     }
 
     static createCategorySelectors (parent) {
@@ -119,7 +150,7 @@ export default class Palette {
         if (indx >= sounds.length) {
             return;
         }
-        sounds.splice(indx, 1);
+        var removedSound = sounds.splice(indx, 1)[0];
         spr.sounds = sounds;
         // recreate the sprite scripts to make sure deleted sound is properly treated
         var sprdata = spr.getData();
@@ -136,7 +167,7 @@ export default class Palette {
             action: 'deletesound',
             who: spr.id,
             where: page.id,
-            sound: name
+            sound: removedSound
         });
         ScratchJr.storyStart('Palette.removeSound'); // Record a change for sample projects in story-starter mode
 
@@ -193,33 +224,16 @@ export default class Palette {
         if (helpballoon) {
             Palette.closeHelpBalloon();
         }
-        var fontSize = Math.floor(14 * window.devicePixelRatio * scaleMultiplier);
-        var w = window.devicePixelRatio * 80 * scaleMultiplier;
-        var h = window.devicePixelRatio * 36 * scaleMultiplier;
-        var dy = globaly(obj) - 36 * scaleMultiplier;
-        helpballoon = newCanvas(frame, 0, dy, w, h, {
-            position: 'absolute',
-            zIndex: 1000
-        });
+        helpballoon = newHTML('div', 'palette-tooltip', frame);
         helpballoon.icon = obj;
-        var ctx = helpballoon.getContext('2d');
-        ctx.direction = Localization.isRTL() ? 'rtl' : 'ltr';
-        w = 16 * window.devicePixelRatio * scaleMultiplier +
-            getStringSize(ctx, 'bold ' + fontSize + 'px ' + window.Settings.paletteBalloonFont, label).width;
-        if (w < 36 * scaleMultiplier) {
-            w = 36 * scaleMultiplier;
-        }
-        var dx = (globalx(obj) + (obj.offsetWidth / 2)) * window.devicePixelRatio - (w / 2);
-        setCanvasSize(helpballoon, w, h);
+        helpballoon.dir = Localization.isRTL() ? 'rtl' : 'ltr';
+        helpballoon.textContent = label;
+        const left = globalx(obj) + (obj.offsetWidth / 2);
+        const top = Math.max(8, globaly(obj) - 10);
         setProps(helpballoon.style, {
-            position: 'absolute',
-            webkitTransform: 'translate(' + (-w / 2) + 'px, ' + (-h / 2) + 'px) ' +
-                'scale(' + (1 / window.devicePixelRatio) + ') translate(' + (dx + (w / 2)) + 'px, ' + (h / 2) + 'px)'
+            left: left + 'px',
+            top: top + 'px'
         });
-        Palette.drawBalloon(helpballoon.getContext('2d'), w, h);
-        ctx.direction = Localization.isRTL() ? 'rtl' : 'ltr';
-        writeText(ctx, 'bold ' + fontSize + 'px ' + window.Settings.paletteBalloonFont, 'white', label,
-            21 * window.devicePixelRatio * scaleMultiplier, 8 * window.devicePixelRatio * scaleMultiplier);
     }
 
     static hide () {

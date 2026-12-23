@@ -471,6 +471,7 @@
     "NEW_PROJECT_PREFIX": "Project",
     "LIBRARY_CHARACTER": "Character",
     "LIBRARY_BACKGROUND": "Background",
+    "LIBRARY_SEARCH": "Search library...",
     "SAY_BLOCK_DEFAULT_ARGUMENT": "hi",
     "ALERT_BACK": "Back",
     "ALERT_SAVING": "Saving...",

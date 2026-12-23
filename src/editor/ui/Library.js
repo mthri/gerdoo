@@ -24,14 +24,31 @@ export default class Library {
         libFrame.style.minHeight = Math.max(getDocumentHeight(), frame.offsetHeight) + 'px';
         var topbar = newHTML('div', 'topbar', libFrame);
         topbar.setAttribute('id', 'topbar');
-        var actions = newHTML('div', 'actions', topbar);
-        actions.setAttribute('id', 'libactions');
+        var searchWrap = newHTML('div', 'libsearch-wrap', topbar);
+        var searchInput = newHTML('input', 'libsearch-input', searchWrap);
+        searchInput.setAttribute('id', 'libsearch');
+        searchInput.type = 'search';
+        searchInput.dir = 'auto';
+        searchInput.autocomplete = 'off';
+        var searchLabel = Localization.localizeOptional('LIBRARY_SEARCH');
+        searchInput.placeholder = (searchLabel === 'LIBRARY_SEARCH') ? 'Search...' : searchLabel;
+        searchInput.onmousedown = function (e) {
+            e.stopPropagation();
+        };
+        searchInput.ontouchstart = function (e) {
+            e.stopPropagation();
+        };
+        searchInput.oninput = function () {
+            Library.filterAssets(searchInput.value);
+        };
         var ascontainer = newHTML('div', 'assetname-container', topbar);
         var as = newHTML('div', 'assetname', ascontainer);
-        var myname = newHTML('p', undefined, as);
+        var myname = newHTML('p', 'is-placeholder', as);
         myname.setAttribute('id', 'assetname');
         myname.dir = 'auto';
         myname.textContent = '';
+        var actions = newHTML('div', 'actions', topbar);
+        actions.setAttribute('id', 'libactions');
         Library.layoutHeader();
     }
 
@@ -44,7 +61,16 @@ export default class Library {
 
     static open (libType) {
         type = libType;
-        gn('assetname').textContent = '';
+        var assetNameEl = gn('assetname');
+        assetNameEl.textContent = (type == 'costumes') ?
+            Localization.localize('LIBRARY_CHARACTER') : Localization.localize('LIBRARY_BACKGROUND');
+        assetNameEl.classList.add('is-placeholder');
+        var searchInput = gn('libsearch');
+        if (searchInput) {
+            searchInput.value = '';
+            var searchLabel = Localization.localizeOptional('LIBRARY_SEARCH');
+            searchInput.placeholder = (searchLabel === 'LIBRARY_SEARCH') ? 'Search...' : searchLabel;
+        }
         nativeJr = true;
         frame.style.display = 'none';
         libFrame.className = 'libframe appear';
@@ -87,7 +113,7 @@ export default class Library {
         ScratchJr.blur();
         libFrame.className = 'libframe disappear';
         document.body.scrollTop = 0;
-        frame.style.display = 'block';
+        frame.style.display = '';
         ScratchJr.editorEvents();
         ScratchJr.onBackButtonCallback.pop();
     }
@@ -184,6 +210,23 @@ export default class Library {
         }
     }
 
+    static filterAssets (query) {
+        var area = gn('scrollarea');
+        if (!area) {
+            return;
+        }
+        var q = (query || '').trim().toLowerCase();
+        for (var i = 0; i < area.childNodes.length; i++) {
+            var node = area.childNodes[i];
+            if (node.nodeName === 'HR') {
+                node.style.display = q ? 'none' : '';
+            } else if (node.nodeName === 'DIV') {
+                var matches = !q || (node.fieldname && node.fieldname.toLowerCase().indexOf(q) > -1);
+                node.style.display = matches ? 'flex' : 'none';
+            }
+        }
+    }
+
     static addAssetThumbChoose (parent, aa, w, h, fcn) {
         var data = Library.parseAssetData(aa);
         var tb = document.createElement('div');
@@ -194,13 +237,11 @@ export default class Library {
         tb.setAttribute('id', md5);
         tb.scale = (!data.scale) ? 0.5 : data.scale;
         tb.fieldname = data.name;
+        tb.title = data.name || '';
         tb.w = Number(data.width);
         tb.h = Number(data.height);
         var scale = Math.min(w / tb.w, h / tb.h);
         var img = newHTML('img', undefined, tb);
-        img.style.left = (9 * scaleMultiplier) + 'px';
-        img.style.top = (7 * scaleMultiplier) + 'px';
-        img.style.position = 'relative';
         img.style.height = (data.height * scale) + 'px';
         img.ondragstart = function () {
             return false;
@@ -227,6 +268,7 @@ export default class Library {
         tb.setAttribute('id', md5);
         tb.scale = (!data.scale) ? 0.5 : data.scale;
         tb.fieldname = data.name;
+        tb.title = data.name || '';
         tb.w = Number(data.width);
         tb.h = Number(data.height);
 
@@ -234,10 +276,6 @@ export default class Library {
         var scale = Math.min(w / tb.w, h / tb.h);
         img.style.height = tb.h * scale + 'px';
         img.style.width = tb.w * scale + 'px';
-
-        img.style.left = Math.floor(((w - (scale * tb.w)) / 2) + (9 * scaleMultiplier)) + 'px';
-        img.style.top = Math.floor(((h - (scale * tb.h)) / 2) + (9 * scaleMultiplier)) + 'px';
-        img.style.position = 'relative';
 
         // Cached downsized-thumbnails are in pnglibrary
         var pngPath = MediaLib.path.replace('svg', 'png');
@@ -268,10 +306,12 @@ export default class Library {
         tb.setAttribute('id', 'none');
         tb.fieldname = ((type == 'costumes') ?
             Localization.localize('LIBRARY_CHARACTER') : Localization.localize('LIBRARY_BACKGROUND'));
+        tb.title = tb.fieldname;
         tb.byme = 1;
-        var cnv = newCanvas(tb, 9 * scaleMultiplier, 7 * scaleMultiplier, w, h, {
+        var cnv = newCanvas(tb, 0, 0, w, h, {
             position: 'relative'
         });
+        cnv.className = 'assetbox-empty-canvas';
         var ctx = cnv.getContext('2d');
         ctx.fillStyle = ScratchJr.stagecolor;
         ctx.fillRect(0, 0, w, h);
@@ -465,6 +505,7 @@ export default class Library {
             clickThumb = tb;
             if (tb.fieldname) {
                 gn('assetname').textContent = tb.fieldname;
+                gn('assetname').classList.remove('is-placeholder');
             }
         }
     }
@@ -479,7 +520,10 @@ export default class Library {
     }
 
     static unSelect (tb) {
-        gn('assetname').textContent = '';
+        var assetNameEl = gn('assetname');
+        assetNameEl.textContent = (type == 'costumes') ?
+            Localization.localize('LIBRARY_CHARACTER') : Localization.localize('LIBRARY_BACKGROUND');
+        assetNameEl.classList.add('is-placeholder');
         tb.className = 'assetbox off';
         selectedOne = undefined;
         if (clickThumb) {
