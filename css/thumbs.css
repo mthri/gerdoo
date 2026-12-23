@@ -1,0 +1,280 @@
+.inner {
+    padding: 0 28px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1240px;
+    box-sizing: border-box;
+}
+
+.scrollarea {
+    position: relative;
+    padding: 12px 0 28px;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.projectthumb {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.projectthumb:hover {
+    transform: translateY(-4px);
+}
+
+.projectthumb:active {
+    transform: scale(0.98);
+}
+
+.aproject {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    box-sizing: border-box;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.projectthumb:hover .aproject {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.aproject img {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.aproject.empty {
+    background: linear-gradient(145deg, rgba(45, 156, 219, 0.06), rgba(45, 156, 219, 0.14));
+    border: 2.5px dashed var(--color-primary);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.projectthumb.newproject-card:hover .aproject.empty {
+    background: linear-gradient(145deg, rgba(45, 156, 219, 0.12), rgba(45, 156, 219, 0.2));
+    border-color: var(--color-primary-hover);
+}
+
+.newproject-plus {
+    width: 58px;
+    height: 58px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(45, 156, 219, 0.35);
+    transition: transform var(--transition-fast);
+}
+
+.projectthumb.newproject-card:hover .newproject-plus {
+    transform: scale(1.08);
+}
+
+/* Multi-page indicator badges replacing p1..p4 torn-paper PNGs */
+.aproject.p2::after,
+.aproject.p3::after,
+.aproject.p4::after {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(15, 23, 42, 0.72);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+}
+
+.aproject.p2::after { content: '2'; }
+.aproject.p3::after { content: '3'; }
+.aproject.p4::after { content: '4'; }
+
+.projecttitle {
+    width: 100%;
+    padding: 10px 6px 2px;
+    box-sizing: border-box;
+}
+
+.projecttitle h4 {
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.4;
+    width: 100%;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Delete button (shows on long press or hover) */
+.closex {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    z-index: 8;
+    visibility: hidden;
+    opacity: 0;
+    width: 34px;
+    height: 34px;
+    background: var(--color-danger) url('../assets/ui/closeit.svg') center / 100% no-repeat;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.projectthumb:hover .closex {
+    visibility: visible;
+    opacity: 0.92;
+}
+
+.closex:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.closex[style*="visible"] {
+    opacity: 1;
+}
+
+/* Gift Ribbon */
+.share {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    background: url('../assets/ui/share-bow.svg') center / contain no-repeat;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ribbonHorizontal,
+.ribbonVertical {
+    display: none;
+}
+
+/* Sample Projects Grid */
+
+.samples.on {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.samplethumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: static;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.samplethumb:hover {
+    transform: translateY(-4px);
+}
+
+.samplethumb:active {
+    transform: scale(0.98);
+}
+
+.samplethumb .thumb {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transform: none !important;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.samplethumb:hover .thumb {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.samplethumb .thumb > div.woodframe {
+    display: none;
+}
+
+.samplethumb .thumb > div.sampleicon {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+    background-color: var(--color-bg-warm);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.samplethumb > p {
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text);
+    width: 100%;
+    margin: 10px 0 0;
+    overflow: hidden;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[dir="rtl"] .aproject.p2::after,
+html[dir="rtl"] .aproject.p3::after,
+html[dir="rtl"] .aproject.p4::after {
+    left: auto;
+    right: 8px;
+}
+
+html[dir="rtl"] .projecttitle h4,
+html[dir="rtl"] .samplethumb > p {
+    direction: rtl;
+}

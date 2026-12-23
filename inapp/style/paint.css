@@ -1,0 +1,470 @@
+html {
+    -webkit-user-select: none;
+    user-select: none;
+    height: 100%;
+    background: var(--color-bg, #F4F7FB);
+}
+
+body {
+    margin-top: 6vh;
+    background: var(--color-bg, #F4F7FB);
+    font-family: var(--font-sans);
+}
+
+#content {
+    width: min(100%, 156vh);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#content-buffer {
+    color: #808080;
+    margin-left: 14.31vh;
+    height: 7.24vh;
+    font-size: 2.30vh;
+}
+
+.paint-button {
+    font-family: var(--font-sans);
+    border-radius: 50%;
+    position: absolute;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: #334155;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    width: 5.26vh;
+    height: 5.26vh;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+.paint-button:hover {
+    border-color: #4C97FF;
+    transform: scale(1.06);
+}
+
+.paint-dot {
+    height: 0.82vh;
+    width: 0.82vh;
+    border-radius: 50%;
+    background-color: #334155;
+    position: absolute;
+}
+
+.paint-vertical-line {
+    border-left: 1px solid #64748B;
+    position: absolute;
+}
+
+.paint-horizontal-line {
+    border-top: 1px solid #64748B;
+    position: absolute;
+}
+
+.paint-button-text {
+    padding: 1.05vh;
+    font-size: 2.2vh;
+}
+
+.paint-button-selected {
+    background: #4C97FF;
+    border-color: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(76, 151, 255, 0.35);
+}
+
+/* 1. Undo */
+
+#paint-button-undo {
+    left: 15.79vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-undo {
+    height: 1.97vh;
+    top: -0.66vh;
+    left: 18.42vh;
+}
+
+#paint-dot-undo {
+    top: 1.15vh;
+    left: 18.09vh;
+}
+
+/* 2. Redo */
+
+#paint-button-redo {
+    left: 23.68vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-redo {
+    height: 1.97vh;
+    top: -0.66vh;
+    left: 26.32vh;
+}
+
+#paint-dot-redo {
+    top: 1.15vh;
+    left: 25.99vh;
+}
+
+/* 3. Select Shape */
+
+#paint-button-select-shape {
+    left: 31.58vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-select-shape-1 {
+    height: 24.9vh;
+    top: -0.66vh;
+    left: 34.21vh;
+}
+
+#paint-horizontal-line-select-shape-1 {
+    width: 12.34vh;
+    top: 23.85vh;
+    left: 22.04vh;
+}
+
+#paint-vertical-line-select-shape-2 {
+    height: 23.5vh;
+    top: 10.20vh;
+    left: 22.04vh;
+}
+
+#paint-horizontal-line-select-shape-2 {
+    width: 1.64vh;
+    top: 10.20vh;
+    left: 20.39vh;
+}
+
+#paint-horizontal-line-select-shape-3 {
+    width: 1.81vh;
+    top: 33.55vh;
+    left: 20.39vh;
+}
+
+/* 4. Character Name */
+
+#paint-button-character-name {
+    top: -6.25vh;
+    left: 60.20vh;
+}
+
+#paint-vertical-line-character-name {
+    height: 1.97vh;
+    top: -0.66vh;
+    left: 62.83vh;
+}
+
+#paint-dot-character-name {
+    top: 1.15vh;
+    left: 62.50vh;
+}
+
+/* 5. Cut */
+
+#paint-button-cut {
+    left: 75.33vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-cut {
+    height: 45.23vh;
+    top: -0.66vh;
+    left: 77.96vh;
+}
+
+#paint-horizontal-line-cut {
+    width: 25.16vh;
+    top: 44.41vh;
+    left: 77.96vh;
+}
+
+#paint-dot-cut {
+    left: 102.96vh;
+    top: 44.08vh;
+}
+
+/* 6. Duplicate */
+
+#paint-button-duplicate {
+    left: 82.57vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-duplicate {
+    height: 38.98vh;
+    top: -0.66vh;
+    left: 85.20vh;
+}
+
+#paint-horizontal-line-duplicate {
+    width: 17.76vh;
+    top: 38.16vh;
+    left: 85.20vh;
+}
+
+#paint-dot-duplicate {
+    left: 102.96vh;
+    top: 37.83vh;
+}
+
+/* 7. Rotate */
+
+#paint-button-rotate {
+    left: 89.80vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-rotate {
+    height: 31.8vh;
+    top: -0.66vh;
+    left: 92.43vh;
+}
+
+#paint-horizontal-line-rotate {
+    width: 11.02vh;
+    top: 30.92vh;
+    left: 92.60vh;
+}
+
+#paint-dot-rotate {
+    left: 102.96vh;
+    top: 30.59vh;
+}
+
+/* 8. Drag */
+
+#paint-button-drag {
+    left: 97.04vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-drag {
+    height: 25.66vh;
+    top: -0.66vh;
+    left: 99.67vh;
+}
+
+#paint-horizontal-line-drag {
+    width: 3.62vh;
+    top: 25.00vh;
+    left: 99.67vh;
+}
+
+#paint-dot-drag {
+    left: 102.96vh;
+    top: 24.67vh;
+}
+
+/* 9. Save */
+
+#paint-button-save {
+    left: 104.28vh;
+    top: -6.25vh;
+}
+
+#paint-vertical-line-save {
+    height: 1.97vh;
+    top: -0.66vh;
+    left: 107.07vh;
+}
+
+#paint-dot-save {
+    top: 1.15vh;
+    left: 106.74vh;
+}
+
+/* 10. Fill */
+
+#paint-button-fill {
+    left: 97.53vh;
+    top: 73.03vh;
+}
+
+#paint-vertical-line-fill {
+    height: 15.30vh;
+    top: 57.89vh;
+    left: 100.16vh;
+}
+
+#paint-horizontal-line-fill {
+    width: 2.80vh;
+    top: 57.89vh;
+    left: 100.16vh;
+}
+
+#paint-dot-fill {
+    left: 102.96vh;
+    top: 57.57vh;
+}
+
+/* 11. Camera */
+
+#paint-button-camera {
+    left: 90.46vh;
+    top: 73.03vh;
+}
+
+#paint-vertical-line-camera {
+    height: 20.72vh;
+    top: 52.30vh;
+    left: 93.09vh;
+}
+
+#paint-horizontal-line-camera {
+    width: 9.87vh;
+    top: 52.30vh;
+    left: 93.09vh;
+}
+
+#paint-dot-camera {
+    left: 102.96vh;
+    top: 51.81vh;
+}
+
+/* 12. Select Color */
+
+#paint-button-select-color {
+    left: 59.70vh;
+    top: 73.03vh;
+}
+
+#paint-vertical-line-select-color-1 {
+    height: 1.64vh;
+    top: 71.38vh;
+    left: 62.34vh;
+}
+
+#paint-horizontal-line-select-color-1 {
+    width: 95vh;
+    top: 71.38vh;
+    left: 14.97vh;
+}
+
+#paint-vertical-line-select-color-2 {
+    height: 1.81vh;
+    top: 69.57vh;
+    left: 14.97vh;
+}
+
+#paint-vertical-line-select-color-3 {
+    height: 1.81vh;
+    top: 69.57vh;
+    left: 109.70vh;
+}
+
+/* 13. Line Size */
+
+#paint-button-select-line-size {
+    left: 32.89vh;
+    top: 73.03vh;
+}
+
+#paint-vertical-line-select-line-size-1 {
+    height: 24.34vh;
+    top: 48.68vh;
+    left: 35.53vh;
+}
+
+#paint-horizontal-line-select-line-size-1 {
+    width: 13.32vh;
+    top: 48.68vh;
+    left: 22.37vh;
+}
+
+#paint-vertical-line-select-line-size-2 {
+    height: 21.38vh;
+    top: 37.01vh;
+    left: 22.20vh;
+}
+
+#paint-horizontal-line-select-line-size-2 {
+    width: 1.64vh;
+    top: 37.01vh;
+    left: 20.56vh;
+}
+
+#paint-horizontal-line-select-line-size-3 {
+    width: 1.81vh;
+    top: 58.39vh;
+    left: 20.56vh;
+}
+
+#paint-key {
+    width: 36.35vh;
+    min-height: 54vh;
+    height: auto;
+    float: left;
+    margin-left: 4.5vh;
+    background: #FFFFFF;
+    border: 1px solid #DCE5F0;
+    border-radius: 2vh;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    box-sizing: border-box;
+    padding: 2vh 2.2vh;
+}
+
+#paint-key-header {
+    font-size: 2.8vh;
+    font-weight: 700;
+    padding: 0 0 1.2vh;
+    border-bottom: 1px solid #F1F5F9;
+    height: auto;
+    color: #2563EB;
+}
+
+#paint-key-description {
+    color: #475569;
+    line-height: 1.75;
+    padding: 1.4vh 0 0;
+    font-size: 2.2vh;
+    margin: 0;
+}
+
+#ipad-project-view-wrapper {
+    position: relative;
+}
+
+.learn-tab {
+    display: none;
+}
+
+.learn-tab-selected {
+    display: inline;
+}
+
+.ipad-project-view {
+    margin-left: 14.31vh;
+    width: 96.55vh;
+    float: left;
+}
+
+html[dir="rtl"] #ipad-project-view-wrapper {
+    direction: ltr;
+}
+
+html[dir="rtl"] #paint-key {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-sans);
+}
+
+html[dir="rtl"] #paint-key-header {
+    padding-left: 1.64vh;
+    padding-right: 1.64vh;
+    height: auto;
+}
+
+html[dir="rtl"] #paint-key-description {
+    padding-right: 2.47vh;
+    padding-left: 2.47vh;
+    margin-right: 1.64vh;
+    margin-left: 1.64vh;
+}

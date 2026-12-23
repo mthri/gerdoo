@@ -1,0 +1,289 @@
+/* sprite library panel */
+
+.flipme {
+    position: absolute;
+    margin: 0px;
+    padding: 0px;
+    top: calc(var(--ui-scale, 1) * 8px);
+    left: calc(var(--ui-scale, 1) * 14px);
+    background: rgba(255, 255, 255, 0.92) url('../assets/ui/fliplogo.svg') center / 92% no-repeat;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    width: calc(var(--ui-scale, 1) * 226px);
+    height: calc(var(--ui-scale, 1) * 56px);
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.flipme:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.flipme:active {
+    transform: scale(0.97);
+    background-image: url('../assets/ui/fliplogoPressed.svg');
+}
+
+.scrollbar {
+    position: absolute;
+    display: inline-block;
+    margin: 0px;
+    padding: 0px;
+    top: 0px;
+    left: calc(var(--ui-scale, 1) * 248px);
+    width: calc(var(--ui-scale, 1) * 6px);
+    height: calc(var(--ui-scale, 1) * 312px);
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-pill);
+}
+
+.scrollbar .sbthumb {
+    position: absolute;
+    margin: 0px;
+    padding: 0px;
+    width: calc(var(--ui-scale, 1) * 6px);
+    height: 0px;
+    background: rgba(100, 116, 139, 0.5);
+    border-radius: var(--radius-pill);
+}
+
+.scrollbar.off { display: none; }
+.scrollbar.on { display: inline-block; }
+
+#library {
+    position: absolute;
+    display: inline-block;
+    margin: 0px;
+    padding: 0px;
+    top: calc(var(--ui-scale, 1) * 74px);
+    width: calc(var(--ui-scale, 1) * 260px);
+    overflow-x: hidden;
+}
+
+#library .spritethumbs {
+    position: relative;
+    margin: 0px;
+    padding: 2px 0;
+    display: block;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    width: calc(var(--ui-scale, 1) * 260px);
+    max-height: calc(var(--ui-scale, 1) * 312px);
+}
+
+.spritethumbs::-webkit-scrollbar {
+    width: 0 !important;
+}
+
+#library .spritethumbs .spritecc {
+    position: relative;
+    margin: 0px calc(var(--ui-scale, 1) * 14px) 0px;
+    padding: 0px;
+    width: calc(var(--ui-scale, 1) * 232px);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-scale, 1) * 6px);
+}
+
+#library .addsprite {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 156, 219, 0.08);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-lg);
+    width: calc(var(--ui-scale, 1) * 184px);
+    height: calc(var(--ui-scale, 1) * 64px);
+    margin: calc(var(--ui-scale, 1) * 6px) calc(var(--ui-scale, 1) * 14px) 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+#library .addsprite:hover {
+    background: rgba(45, 156, 219, 0.16);
+    border-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+#library .addsprite:active {
+    transform: scale(0.97);
+}
+
+.newsprite-plus {
+    width: calc(var(--ui-scale, 1) * 36px);
+    height: calc(var(--ui-scale, 1) * 36px);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-size: calc(var(--ui-scale, 1) * 24px);
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(45, 156, 219, 0.35);
+    pointer-events: none;
+}
+
+/* sprites thumbnails */
+.spritethumb {
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    position: relative;
+    display: block;
+    width: calc(var(--ui-scale, 1) * 184px);
+    height: calc(var(--ui-scale, 1) * 74px);
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: width var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.spritethumb:hover {
+    border-color: var(--color-primary);
+}
+
+.spritethumb .thumbcanvas {
+    position: absolute;
+    margin: calc(var(--ui-scale, 1) * 4px) calc(var(--ui-scale, 1) * 5px) 0px;
+    padding: 0px;
+    width: calc(var(--ui-scale, 1) * 64px) !important;
+    height: calc(var(--ui-scale, 1) * 64px) !important;
+}
+
+.spritethumb.off {
+    background: rgba(255, 255, 255, 0.84);
+    border-color: var(--color-border);
+    width: calc(var(--ui-scale, 1) * 184px);
+}
+
+.spritethumb.off.target {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+.spritethumb.on.target {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    width: calc(var(--ui-scale, 1) * 230px);
+    box-shadow: var(--shadow-focus);
+}
+
+.spritethumb.on {
+    background: #FFFFFF;
+    border-color: var(--color-accent);
+    box-shadow: 0 6px 18px rgba(249, 167, 55, 0.24);
+    width: calc(var(--ui-scale, 1) * 230px);
+}
+
+.spritethumb.noneditable {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--color-border-strong);
+}
+
+.spritethumb.on .deletespritethumb,
+.spritethumb.off .deletespritethumb {
+    position: absolute;
+    margin: 0px;
+    left: calc(var(--ui-scale, 1) * -6px);
+    top: calc(var(--ui-scale, 1) * -6px);
+    width: calc(var(--ui-scale, 1) * 32px);
+    height: calc(var(--ui-scale, 1) * 32px);
+    background: var(--color-danger) url('../assets/ui/closeit.svg') center / 100% no-repeat;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    z-index: 5;
+    user-select: none;
+}
+
+.spritethumb .icon {
+    position: absolute;
+    top: calc(var(--ui-scale, 1) * 4.99px);
+    left: calc(var(--ui-scale, 1) * 7.99px);
+    width: calc(var(--ui-scale, 1) * 63.97px);
+    height: calc(var(--ui-scale, 1) * 63.97px);
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+}
+
+.spritethumb .sname {
+    position: absolute;
+    text-align: center;
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 74px);
+    margin: 0px;
+    padding: calc(var(--ui-scale, 1) * 2px) calc(var(--ui-scale, 1) * 6px);
+    line-height: calc(var(--ui-scale, 1) * 20px);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: calc(var(--ui-scale, 1) * 13px);
+    width: calc(var(--ui-scale, 1) * 90px);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    cursor: default;
+    color: var(--color-text-secondary);
+    box-sizing: border-box;
+}
+
+.spritethumb.off .sname {
+    color: var(--color-text-secondary);
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 74px);
+    width: calc(var(--ui-scale, 1) * 94px);
+}
+
+.spritethumb.on .sname {
+    color: var(--color-accent-dark);
+    background: var(--color-accent-soft);
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 72px);
+    width: calc(var(--ui-scale, 1) * 92px);
+}
+
+.spritethumb.noneditable .sname {
+    color: var(--color-text-muted);
+    top: calc(var(--ui-scale, 1) * 24px);
+    left: calc(var(--ui-scale, 1) * 72px);
+    width: calc(var(--ui-scale, 1) * 92px);
+}
+
+.spritethumb .brush {
+    position: absolute;
+    background: var(--color-surface) url('../assets/paint/paintbrush.svg') center / 100% no-repeat;
+    width: calc(var(--ui-scale, 1) * 48px);
+    height: calc(var(--ui-scale, 1) * 48px);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-xs);
+    top: calc(var(--ui-scale, 1) * 11px);
+    left: calc(var(--ui-scale, 1) * 170px);
+    margin: 0px;
+    padding: 0px;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.spritethumb .brush:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-sm);
+}
+
+.spritethumb .brush:active {
+    background-image: url('../assets/paint/paintbrushPressed.svg');
+    transform: scale(0.95);
+}
+
+.spritethumb.off .brush { display: none; }
+.spritethumb.noneditable .brush { display: none; }

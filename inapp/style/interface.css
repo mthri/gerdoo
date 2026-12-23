@@ -1,0 +1,539 @@
+html {
+	-webkit-user-select: none;
+	user-select: none;
+	height: 100%;
+	background: var(--color-bg, #F4F7FB);
+}
+
+body {
+    margin-top: 6vh;
+    background: var(--color-bg, #F4F7FB);
+    font-family: var(--font-sans);
+}
+
+#content {
+    width: min(100%, 158vh);
+    min-width: 152vh;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#content-buffer {
+	color: #808080;
+	margin-left: 14.31vh;
+	height: 7.24vh;
+	font-size: 2.3vh;
+}
+
+/* Guide Elements */
+
+.interface-dot {
+	height: 0.82vh;
+	width: 0.82vh;
+	border-radius: 50%;
+	background-color: #334155;
+	position: absolute;
+}
+
+.interface-vertical-line {
+	border-left: 1px solid #64748B;
+	position: absolute;
+}
+
+.interface-horizontal-line {
+	border-top: 1px solid #64748B;
+	position: absolute;
+}
+
+.interface-button {
+	font-family: var(--font-sans);
+	border-radius: 50%;
+	position: absolute;
+	background: #FFFFFF;
+	border: 2px solid #CBD5E1;
+	color: #334155;
+	font-weight: 700;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+	width: 5.26vh;
+	height: 5.26vh;
+	text-align: center;
+	cursor: pointer;
+	transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+	-webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+.interface-button:hover {
+	border-color: #4C97FF;
+	transform: scale(1.06);
+}
+
+.interface-button-text {
+	padding: 1.05vh;
+    font-size: 2.2vh;
+}
+
+.interface-button-selected {
+	background: #4C97FF;
+	border-color: #2563EB;
+	color: #FFFFFF;
+	box-shadow: 0 4px 12px rgba(76, 151, 255, 0.35);
+}
+
+/* Guide 1 - Interface Guide */
+
+/* 1. Save */
+
+#interface-button-save {
+	left: 30.59vh;
+	top: -6.25vh;
+}
+
+#interface-vertical-line-save {
+	height: 2.47vh;
+	top: -0.82vh;
+	left: 33.55vh;
+}
+
+#interface-dot-save {
+	top: 1.15vh;
+	left: 33.22vh;
+}
+
+/* 2. Stage */
+
+#interface-button-stage {
+	left: 37.34vh;
+	top: -6.25vh;
+}
+
+#interface-vertical-line-stage-1 {
+	height: 26.4vh;
+	top: -0.82vh;
+	left: 39.97vh;
+}
+
+#interface-horizontal-line-stage-1 {
+	width: 1.81vh;
+	top: 25.59vh;
+	left: 39.97vh;
+}
+
+#interface-vertical-line-stage-2 {
+	height: 34.05vh;
+	top: 7.07vh;
+	left: 41.61vh;
+}
+
+#interface-horizontal-line-stage-2 {
+	width: 1.32vh;
+	top: 7.07vh;
+	left: 41.61vh;
+}
+
+#interface-horizontal-line-stage-3 {
+	width: 1.32vh;
+	top: 41.12vh;
+	left: 41.61vh;
+}
+
+/* 3. Presentation Mode */
+
+#interface-button-presentation-mode {
+    left: 43.09vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-presentation-mode {
+    height: 2.47vh;
+    top: -0.82vh;
+    left: 45.72vh;
+}
+
+#interface-dot-presentation-mode {
+    top: 1.32vh;
+    left: 45.39vh;
+}
+
+/* 4. Grid */
+
+#interface-button-grid {
+    left: 48.85vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-grid {
+    height: 2.14vh;
+    top: -0.82vh;
+    left: 51.64vh;
+}
+
+#interface-dot-grid {
+    top: 1.32vh;
+    left: 51.32vh;
+}
+
+/* 5. Change Background */
+
+#interface-button-add-text {
+    left: 60.69vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-add-text {
+    height: 1.97vh;
+    top: -0.82vh;
+    left: 63.32vh;
+}
+
+#interface-dot-add-text {
+    top: 1.15vh;
+    left: 62.99vh;
+}
+
+/* 6. Add Text */
+
+#interface-button-change-background {
+    left: 66.78vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-change-background {
+    height: 2.14vh;
+    top: -0.82vh;
+    left: 69.41vh;
+}
+
+#interface-dot-change-background {
+    top: 1.32vh;
+    left: 69.08vh;
+}
+
+/* 7. Reset Characters */
+
+#interface-button-reset-characters {
+    left: 77.47vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-reset-characters {
+    height: 1.81vh;
+    top: -0.82vh;
+    left: 80.10vh;
+}
+
+#interface-dot-reset-characters {
+    top: 0.99vh;
+    left: 79.77vh;
+}
+
+/* 8. Green Flag */
+
+#interface-button-green-flag {
+    left: 83.39vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-green-flag {
+    height: 1.81vh;
+    top: -0.82vh;
+    left: 86.18vh;
+}
+
+#interface-dot-green-flag {
+    top: 0.99vh;
+    left: 85.86vh;
+}
+
+/* 9. Pages */
+
+#interface-button-pages {
+    left: 96.22vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-pages {
+    height: 2.47vh;
+    top: -0.82vh;
+    left: 99.01vh;
+}
+
+#interface-dot-pages {
+    top: 1.64vh;
+    left: 98.68vh;
+}
+
+/* 10. Project Information */
+
+#interface-button-project-information {
+    left: 106.09vh;
+    top: -6.25vh;
+}
+
+#interface-vertical-line-project-information {
+    height: 2.14vh;
+    top: -0.82vh;
+    left: 108.88vh;
+}
+
+#interface-dot-project-information {
+    top: 1.32vh;
+    left: 108.55vh;
+}
+
+/* 16. Characters */
+
+#interface-button-characters {
+    left: 18.91vh;
+    top: 73.68vh;
+}
+
+#interface-vertical-line-characters-1 {
+    height: 1.32vh;
+    top: 36.18vh;
+    left: 15.95vh;
+}
+
+#interface-vertical-line-characters-3 {
+    height: 1.32vh;
+    top: 36.18vh;
+    left: 37.17vh;
+}
+
+#interface-horizontal-line-characters {
+    width: 21.5vh;
+    top: 37.50vh;
+    left: 15.95vh;
+}
+
+#interface-vertical-line-characters-2 {
+    height: 36.18vh;
+    top: 37.50vh;
+    left: 21.71vh;
+}
+
+/* 15. Block Categories */
+
+#interface-button-block-categories {
+    left: 29.61vh;
+    top: 73.68vh;
+}
+
+#interface-vertical-line-block-categories-1 {
+    height: 0.99vh;
+    top: 50.00vh;
+    left: 15.63vh;
+}
+
+#interface-vertical-line-block-categories-3 {
+    height: 0.99vh;
+    top: 50.00vh;
+    left: 46.05vh;
+}
+
+#interface-horizontal-line-block-categories {
+    width: 30.59vh;
+    top: 50.99vh;
+    left: 15.63vh;
+}
+
+#interface-vertical-line-block-categories-2 {
+    height: 22.70vh;
+    top: 50.99vh;
+    left: 32.40vh;
+}
+
+/* 14. Block Palette */
+
+#interface-button-block-palette {
+    left: 59.70vh;
+    top: 73.68vh;
+}
+
+#interface-vertical-line-blocks-palette-1 {
+    height: 1.32vh;
+    top: 50.66vh;
+    left: 48.36vh;
+}
+
+#interface-vertical-line-blocks-palette-3 {
+    height: 1.32vh;
+    top: 50.66vh;
+    left: 98.1vh;
+}
+
+#interface-horizontal-line-blocks-palette {
+    width: 50.16vh;
+    top: 51.97vh;
+    left: 48.36vh;
+}
+
+#interface-vertical-line-blocks-palette-2 {
+    height: 21.71vh;
+    top: 51.97vh;
+    left: 62.50vh;
+}
+
+/* 13. Programming Area */
+
+#interface-button-programming-area {
+    left: 68.09vh;
+    top: 73.68vh;
+}
+
+#interface-vertical-line-programming-area {
+    height: 4.11vh;
+    top: 69.74vh;
+    left: 70.72vh;
+}
+
+#interface-dot-programming-area {
+    top: 69.08vh;
+    left: 70.39vh;
+}
+
+/* 12. Programming Script */
+
+#interface-button-programming-script {
+    left: 76.48vh;
+    top: 73.68vh;
+}
+
+#interface-vertical-line-programming-script-1 {
+    height: 1.64vh;
+    top: 63.32vh;
+    left: 65.79vh;
+}
+
+#interface-vertical-line-programming-script-3 {
+    height: 1.64vh;
+    top: 63.32vh;
+    left: 93.09vh;
+}
+
+#interface-horizontal-line-programming-script {
+    width: 27.47vh;
+    top: 64.97vh;
+    left: 65.79vh;
+}
+
+#interface-vertical-line-programming-script-2 {
+    height: 8.55vh;
+    top: 65.13vh;
+    left: 79.11vh;
+}
+
+/* 11. Undo Redo */
+
+#interface-button-undo-redo {
+    left: 102.80vh;
+    top: 73.68vh;
+}
+
+#interface-vertical-line-undo-redo-1 {
+    height: 1.32vh;
+    top: 50.66vh;
+    left: 100.66vh;
+}
+
+#interface-vertical-line-undo-redo-3 {
+    height: 1.32vh;
+    top: 50.66vh;
+    left: 110.20vh;
+}
+
+#interface-horizontal-line-undo-redo {
+    width: 9.70vh;
+    top: 51.97vh;
+    left: 100.66vh;
+}
+
+#interface-vertical-line-undo-redo-2 {
+    height: 21.88vh;
+    top: 51.97vh;
+    left: 105.43vh;
+}
+
+#right-column {
+	display: block;
+	overflow: visible;
+	width: 34vh;
+	float: left;
+}
+
+#interface-key {
+	width: 31.5vh;
+	min-height: 54vh;
+	height: auto;
+	float: left;
+	margin-left: 2.5vh;
+	background: #FFFFFF;
+	border: 1px solid #DCE5F0;
+	border-radius: 2vh;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+	box-sizing: border-box;
+	padding: 2vh 2.2vh;
+}
+
+#interface-key-header {
+	font-size: 2.8vh;
+	font-weight: 700;
+	padding: 0 0 1.2vh;
+	border-bottom: 1px solid #F1F5F9;
+	color: #2563EB;
+}
+
+#interface-key-description {
+    color: #475569;
+    line-height: 1.75;
+    padding: 1.4vh 0 0;
+    font-size: 2.2vh;
+    margin: 0;
+}
+
+#video-wrapper {
+    margin-top: 1.97vh;
+    float: left;
+    margin-left: 9.05vh;
+}
+
+#ipad-project-view-wrapper {
+	position: relative;
+}
+
+.learn-tab {
+	display: none;
+}
+
+.learn-tab-selected {
+	display: inline;
+}
+
+.ipad-project-view {
+	margin-left: 14.31vh;
+	float: left;
+	height: 72.70vh;
+}
+
+html[dir="rtl"] #ipad-project-view-wrapper {
+	direction: ltr;
+}
+
+html[dir="rtl"] #interface-key {
+	direction: rtl;
+	text-align: right;
+	font-family: var(--font-sans);
+}
+
+html[dir="rtl"] #interface-key-header {
+	padding-left: 1.64vh;
+	padding-right: 1.64vh;
+}
+
+html[dir="rtl"] #interface-key-description {
+	padding-right: 2.47vh;
+	padding-left: 2.47vh;
+	margin-right: 1.64vh;
+	margin-left: 1.64vh;
+}
+
+/* End Guide 3 - Block Descriptions */

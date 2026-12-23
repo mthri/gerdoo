@@ -1,0 +1,623 @@
+/* Paint Editor — Gerdoo Modern Studio */
+
+.paintframe {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--color-bg, #F4F7FB);
+    display: none;
+    width: 100%;
+    height: 100dvh;
+    -webkit-user-select: none;
+    user-select: none;
+    direction: ltr;
+}
+
+.paintframe.appear {
+    display: flex;
+    flex-direction: column;
+}
+
+.paintframe.disappear {
+    display: none;
+}
+
+/* Topbar */
+
+*.paintop {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(var(--ui-scale, 1) * 18px);
+    margin: 0;
+    width: 100%;
+    height: calc(var(--ui-scale, 1) * 68px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+/* Name input */
+
+.spriteform {
+    order: 2;
+    margin: 0 auto;
+    position: relative;
+    width: calc(var(--ui-scale, 1) * 240px);
+    height: calc(var(--ui-scale, 1) * 42px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spriteform input {
+    text-align: center;
+    color: var(--color-text, #1E293B);
+    font-family: var(--font-sans);
+    font-size: calc(var(--ui-scale, 1) * 17px);
+    font-weight: 600;
+    cursor: text;
+    padding: 0 calc(var(--ui-scale, 1) * 14px);
+    border: 1.5px solid #CBD5E1;
+    border-radius: 999px;
+    outline: 0;
+    background: #F8FAFC;
+    width: 100%;
+    height: calc(var(--ui-scale, 1) * 40px);
+    box-sizing: border-box;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.spriteform input:focus {
+    background: #FFFFFF;
+    border-color: var(--color-primary, #4C97FF);
+    box-shadow: 0 0 0 3px rgba(76, 151, 255, 0.2);
+}
+
+spriteform.on { visibility: hidden; }
+spriteform.off { visibility: hidden; }
+
+/* Undo / Redo & Done */
+
+.paintundo {
+    order: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 10px);
+    margin: 0;
+    width: auto;
+    height: auto;
+}
+
+.undocircle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 48px);
+    height: calc(var(--ui-scale, 1) * 48px);
+}
+
+.undo,
+.redo {
+    position: relative;
+    width: calc(var(--ui-scale, 1) * 48px);
+    height: calc(var(--ui-scale, 1) * 48px);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.14s ease;
+    -webkit-user-select: none;
+}
+
+.undo {
+    background: url('../assets/paint/undoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo {
+    background: url('../assets/paint/redoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.undo.on {
+    background: url('../assets/paint/undoOn.svg') no-repeat center;
+    background-size: contain;
+}
+
+.undo.off {
+    background: url('../assets/paint/undoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo.on {
+    background: url('../assets/paint/redoOn.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo.off {
+    background: url('../assets/paint/redoOff.svg') no-repeat center;
+    background-size: contain;
+}
+
+.undo.on:active {
+    background: url('../assets/paint/undoOnPressed.svg') no-repeat center;
+    background-size: contain;
+    transform: scale(0.95);
+}
+
+.undo.off:active {
+    background: url('../assets/paint/undoOffPressed.svg') no-repeat center;
+    background-size: contain;
+}
+
+.redo.on:active {
+    background: url('../assets/paint/redoOnPressed.svg') no-repeat center;
+    background-size: contain;
+    transform: scale(0.95);
+}
+
+.redo.off:active {
+    background: url('../assets/paint/redoOffPressed.svg') no-repeat center;
+    background-size: contain;
+}
+
+.paintdone {
+    order: 3;
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 52px);
+    height: calc(var(--ui-scale, 1) * 52px);
+    background: url('../assets/paint/ok.svg') no-repeat center;
+    background-size: contain;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.14s ease;
+    -webkit-user-select: none;
+    z-index: 1000;
+}
+
+.paintdone:hover {
+    transform: translateY(-1px) scale(1.04);
+}
+
+.paintdone:active {
+    background: url('../assets/paint/okPressed.svg') no-repeat center;
+    background-size: contain;
+    transform: scale(0.96);
+}
+
+/* Camera overlay */
+
+.phototopbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    width: 100%;
+    overflow: hidden;
+    text-shadow: none;
+    background: none;
+    border: 0px solid black;
+}
+
+.actions .photobuttons {
+    float: right;
+    display: block;
+    margin: 0px;
+    padding: 0px;
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+}
+
+.flipcamera {
+    float: right;
+    position: relative;
+    display: block;
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    margin: calc(var(--ui-scale, 1) * 4.99px);
+    background: url('../assets/paint/cameraFlip.svg') no-repeat center;
+    background-size: contain;
+}
+
+.flipcamera:active {
+    background: url('../assets/paint/cameraFlipPressed.svg') no-repeat center;
+    background-size: contain;
+}
+
+.cameraclose {
+    float: left;
+    display: block;
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    margin: calc(var(--ui-scale, 1) * 4.99px);
+    background: url('../assets/paint/cameraExit.svg') no-repeat center;
+    background-size: contain;
+}
+
+.cameraclose:active {
+    background: url('../assets/paint/cameraExitOn.svg') no-repeat center;
+    background-size: contain;
+}
+
+.snapshot-container {
+    position: absolute;
+    bottom: calc(var(--ui-scale, 1) * 9.98px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    width: 100%;
+    pointer-events: auto;
+}
+
+.snapshot {
+    width: calc(var(--ui-scale, 1) * 79.03px);
+    height: calc(var(--ui-scale, 1) * 79.03px);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    background: url('../assets/paint/cameraSnap.svg') no-repeat center;
+    background-size: contain;
+}
+
+.snapshot:active {
+    background: url('../assets/paint/cameraExitOn.svg') no-repeat center;
+    background-size: contain;
+}
+
+/* Main workspace & side toolbars */
+
+*.innerpaint {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: calc(var(--ui-scale, 1) * 14px) calc(var(--ui-scale, 1) * 18px);
+    margin: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-scale, 1) * 16px);
+    box-sizing: border-box;
+}
+
+*.side {
+    order: 3;
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 12px);
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 76px);
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    z-index: 100;
+}
+
+*.side::-webkit-scrollbar {
+    display: none;
+}
+
+*.side.up {
+    order: 1;
+    position: relative;
+}
+
+*.paintpalette {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 10px);
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
+}
+
+*.paintpalette .section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 6px);
+    position: relative;
+    width: 100%;
+    padding: calc(var(--ui-scale, 1) * 8px) calc(var(--ui-scale, 1) * 6px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E2E8F0;
+    border-radius: calc(var(--ui-scale, 1) * 18px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+*.paintpalette .section.space {
+    margin-top: 0;
+    gap: calc(var(--ui-scale, 1) * 4px);
+}
+
+*.paintpalette.short,
+*.paintpalette.medium,
+*.paintpalette.single {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--ui-scale, 1) * 6px);
+    position: relative;
+    margin: 0;
+    padding: calc(var(--ui-scale, 1) * 8px) calc(var(--ui-scale, 1) * 6px);
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E2E8F0;
+    border-radius: calc(var(--ui-scale, 1) * 18px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* Tool items */
+
+*.paintpalette .element {
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 52px);
+    height: calc(var(--ui-scale, 1) * 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--ui-scale, 1) * 12px);
+    cursor: pointer;
+    transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+*.paintpalette .element:hover {
+    background: #F1F5F9;
+}
+
+*.paintpalette .element.on {
+    background: #EFF6FF;
+}
+
+*.tool {
+    position: relative;
+    width: calc(var(--ui-scale, 1) * 46px);
+    height: calc(var(--ui-scale, 1) * 46px);
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+}
+
+*.tool.path.on { background-image: url('../assets/paint/pathOn.svg'); }
+*.tool.path.off { background-image: url('../assets/paint/pathOff.svg'); }
+*.tool.tri.on { background-image: url('../assets/paint/triOn.svg'); }
+*.tool.tri.off { background-image: url('../assets/paint/triOff.svg'); }
+*.tool.rect.on { background-image: url('../assets/paint/rectOn.svg'); }
+*.tool.rect.off { background-image: url('../assets/paint/rectOff.svg'); }
+*.tool.ellipse.on { background-image: url('../assets/paint/ellipseOn.svg'); }
+*.tool.ellipse.off { background-image: url('../assets/paint/ellipseOff.svg'); }
+*.tool.paintbucket.off { background-image: url('../assets/paint/paintbucketOff.svg'); }
+*.tool.paintbucket.on { background-image: url('../assets/paint/paintbucketOn.svg'); }
+*.tool.select.on { background-image: url('../assets/paint/selectOn.svg'); }
+*.tool.select.off { background-image: url('../assets/paint/selectOff.svg'); }
+*.tool.rotate.on { background-image: url('../assets/paint/rotateOn.svg'); }
+*.tool.rotate.off { background-image: url('../assets/paint/rotateOff.svg'); }
+*.tool.stamper.on { background-image: url('../assets/paint/stamperOn.svg'); }
+*.tool.stamper.off { background-image: url('../assets/paint/stamperOff.svg'); }
+*.tool.scissors.off { background-image: url('../assets/paint/scissorsOff.svg'); }
+*.tool.scissors.on { background-image: url('../assets/paint/scissorsOn.svg'); }
+*.tool.camera.off { background-image: url('../assets/paint/snapOff.svg'); }
+*.tool.camera.on { background-image: url('../assets/paint/snapOn.svg'); }
+
+/* Pen thickness selector */
+
+*.paintpalette .pensizeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0;
+    padding: 0 calc(var(--ui-scale, 1) * 8px);
+    width: calc(var(--ui-scale, 1) * 60px);
+    height: calc(var(--ui-scale, 1) * 36px);
+    box-sizing: border-box;
+    border-radius: calc(var(--ui-scale, 1) * 10px);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+*.paintpalette .pensizeholder.off {
+    background: transparent;
+}
+
+*.paintpalette .pensizeholder.off:hover {
+    background: #F1F5F9;
+}
+
+*.paintpalette .pensizeholder.on {
+    background: #EFF6FF;
+    border-color: var(--color-primary, #4C97FF);
+}
+
+*.paintpalette .pensizeholder .line {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    border-radius: 999px;
+    background: #1E293B;
+    box-shadow: none;
+}
+
+*.paintpalette .pensizeholder .line.t0 { height: calc(var(--ui-scale, 1) * 1.5px); }
+*.paintpalette .pensizeholder .line.t1 { height: calc(var(--ui-scale, 1) * 2.5px); }
+*.paintpalette .pensizeholder .line.t2 { height: calc(var(--ui-scale, 1) * 4.5px); }
+*.paintpalette .pensizeholder .line.t3 { height: calc(var(--ui-scale, 1) * 8px); }
+*.paintpalette .pensizeholder .line.t4 { height: calc(var(--ui-scale, 1) * 14px); }
+
+/* Color swatches tray */
+
+.swatchpalette-container {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0 calc(var(--ui-scale, 1) * 18px) calc(var(--ui-scale, 1) * 14px);
+    box-sizing: border-box;
+    pointer-events: auto;
+}
+
+*.swatchpalette {
+    margin: 0 auto;
+    width: min(100%, calc(var(--ui-scale, 1) * 930px));
+    height: auto;
+    padding: calc(var(--ui-scale, 1) * 8px) calc(var(--ui-scale, 1) * 14px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E2E8F0;
+    border-radius: calc(var(--ui-scale, 1) * 22px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-scale, 1) * 3px);
+}
+
+*.swatchbucket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 40px);
+    height: calc(var(--ui-scale, 1) * 40px);
+    cursor: pointer;
+    -webkit-user-select: none;
+}
+
+*.swatchframe {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: calc(var(--ui-scale, 1) * 32px);
+    height: calc(var(--ui-scale, 1) * 32px);
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    -webkit-user-select: none;
+}
+
+*.swatchbucket:hover .swatchframe {
+    transform: scale(1.1);
+}
+
+*.swatchbucket:has(.splasharea.on) .swatchframe {
+    transform: scale(1.16);
+    border-color: var(--color-primary, #4C97FF);
+    box-shadow: 0 0 0 3px rgba(76, 151, 255, 0.28);
+}
+
+.swatchcolor {
+    position: static;
+    width: calc(var(--ui-scale, 1) * 24px);
+    height: calc(var(--ui-scale, 1) * 24px);
+    background: yellow;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+*.splasharea {
+    position: absolute;
+    inset: calc(var(--ui-scale, 1) * -2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+*.splasharea img {
+    height: calc(var(--ui-scale, 1) * 36px);
+}
+
+*.splasharea.off { display: none; }
+*.splasharea.on { display: block; }
+
+/* Workspace */
+
+.workspacebkg-container {
+    order: 2;
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.workspacebkg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #FAFBFD;
+    border: 1.5px solid #DCE5F0;
+    overflow: hidden;
+    border-radius: calc(var(--ui-scale, 1) * 18px);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+}
+
+*.maincanvas {
+    position: absolute;
+    width: 432px;
+    height: 384px;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    cursor: default;
+    background: #F5F2F7;
+    border-radius: calc(var(--ui-scale, 1) * 6px);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.1);
+    transform-style: preserve-3d;
+}
+
+*.active3d {
+    transform-style: preserve-3d;
+}
+
+.canvasbkg {
+    width: calc(var(--ui-scale, 1) * 480px);
+    height: calc(var(--ui-scale, 1) * 360.04px);
+    background-color: #F5F2F7;
+    position: absolute;
+    border: 1px solid #CBD5E1;
+}
+
+div.toolbox {
+    position: absolute;
+    background: #f1f1f2;
+    border: 2px groove #B9BBBD;
+    opacity: 0.5;
+}
+
+div.boxbkg {
+    background-color: #f1f1f2;
+    display: inline-block;
+    vertical-align: top;
+    margin: 1px;
+    padding: 0;
+}

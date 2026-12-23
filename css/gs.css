@@ -1,0 +1,81 @@
+html {
+    color: var(--color-text);
+    direction: ltr;
+    font: 81.25% var(--font-sans);
+    user-select: none;
+    height: 100%;
+}
+
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+body {
+    margin: 0;
+    height: 100%;
+    background: #0F172A;
+}
+
+.tutorial {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.introvideocontainer {
+    width: min(92vw, 1020px);
+    aspect-ratio: 4 / 3;
+    max-height: 84vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background: #000;
+}
+
+.introvideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+video::-webkit-media-controls-fullscreen-button {
+    display: none;
+}
+
+.closehelp {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-pill);
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92) url('../assets/paint/cameraExit.svg') center / 90% no-repeat;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.closehelp:hover {
+    background-color: #FFFFFF;
+    transform: scale(1.08);
+}
+
+.closehelp:active {
+    transform: scale(0.95);
+}
+
+html[dir="rtl"] .closehelp {
+    right: auto;
+    left: 22px;
+}
